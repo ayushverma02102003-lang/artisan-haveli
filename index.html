@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#C84B59">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>GARUD_008 | Royal Digital Haveli & Karigar Bazaar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FDF8F2', cream: '#F9EFE3', sindoor: '#C84B59',
+                        rosepetal: '#FCE7EB', haldi: '#D99B26', marigold: '#F59E0B',
+                        peacock: '#1B5E63', espresso: '#1C1917',
+                    },
+                    fontFamily: {
+                        pookie: ['"Kalam"', 'cursive'],
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'float-slow': 'floatSlow 5s ease-in-out infinite',
+                        'wiggle': 'wiggle 3.5s ease-in-out infinite',
+                        'spin-mandala': 'spin 40s linear infinite',
+                        'pulse-gold': 'pulseGold 2.5s infinite',
+                    },
+                    keyframes: {
+                        floatSlow: { '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' }, '50%': { transform: 'translateY(-10px) rotate(1.5deg)' } },
+                        wiggle: { '0%, 100%': { transform: 'rotate(-2deg)' }, '50%': { transform: 'rotate(2deg)' } },
+                        pulseGold: { '0%, 100%': { boxShadow: '0 0 0 0 rgba(217, 155, 38, 0.6)' }, '50%': { boxShadow: '0 0 0 14px rgba(217, 155, 38, 0)' } }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FDF8F2; color: #1C1917; font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            overflow-x: hidden;
+            background-image: radial-gradient(#D99B26 0.65px, transparent 0.65px), radial-gradient(#C84B59 0.5px, #FDF8F2 0.5px);
+            background-size: 32px 32px; background-position: 0 0, 16px 16px;
+        }
+        #haveli-gate-overlay { position: fixed; inset: 0; z-index: 100; display: flex; overflow: hidden; transition: opacity 0.8s ease, visibility 0.8s ease; }
+        #haveli-gate-overlay.gate-opened { pointer-events: none; opacity: 0; visibility: hidden; }
+        .gate-door { width: 50%; height: 100%; background: radial-gradient(circle at center, #291815 0%, #140B09 100%); border-bottom: 6px solid #D99B26; border-top: 6px solid #D99B26; transition: transform 1.4s cubic-bezier(0.77, 0, 0.175, 1); position: relative; display: flex; align-items: center; }
+        .gate-door-left { border-right: 3px solid #D99B26; justify-content: flex-end; box-shadow: inset -20px 0 50px rgba(0,0,0,0.8); }
+        .gate-door-right { border-left: 3px solid #D99B26; justify-content: flex-start; box-shadow: inset 20px 0 50px rgba(0,0,0,0.8); }
+        .gate-opened .gate-door-left { transform: translateX(-100%); }
+        .gate-opened .gate-door-right { transform: translateX(100%); }
+        .garud-coin-ring { border-radius: 9999px; background: conic-gradient(from 135deg, #996515, #FDE68A, #D4AF37, #78350F, #D4AF37, #FFFBEB, #996515); padding: 3px; box-shadow: 0 10px 25px -5px rgba(212, 175, 55, 0.45); }
+        .garud-coin-inner { width: 100%; height: 100%; border-radius: 9999px; overflow: hidden; background-color: #070709; position: relative; }
+        .haveli-card { background: rgba(255, 255, 255, 0.94); border: 1.5px solid rgba(212, 175, 55, 0.35); transition: all 0.35s ease; }
+        .haveli-card:hover { transform: translateY(-6px); border-color: #D94E67; box-shadow: 0 22px 40px -12px rgba(217, 78, 103, 0.22); }
+        .btn-pookie { background: linear-gradient(135deg, #D94E67 0%, #B8334C 100%); color: #FFF9F2; box-shadow: 0 8px 20px -4px rgba(217, 78, 103, 0.45); transition: all 0.3s ease; }
+        .btn-pookie:hover { transform: translateY(-2px) scale(1.02); }
+        .jharokha-arch { border-radius: 999px 999px 28px 28px; }
+
+        /* Magic Wand Cursor Mode */
+        body.magic-wand-active, body.magic-wand-active * {
+            cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'><text y='28' font-size='26'>🪄</text></svg>") 4 4, auto !important;
+        }
+
+        /* Cross-Device & Touch Compatibility Polish */
+        html {
+            -webkit-text-size-adjust: 100%;
+            scroll-padding-top: 88px;
+        }
+        button, a, input, select, textarea {
+            touch-action: manipulation;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @media (max-width: 640px) {
+            .jharokha-arch {
+                border-radius: 999px 999px 20px 20px;
+            }
+            #potli-drawer .w-full.max-w-md {
+                max-width: 100vw;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .animate-float-slow, .animate-wiggle, .animate-pulse-gold {
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- ROYAL HAVELI GATE -->
+    <div id="haveli-gate-overlay">
+        <div class="gate-door gate-door-left">
+            <div class="w-4 h-36 bg-gradient-to-b from-amber-300 via-haldi to-amber-700 rounded-l-full mr-3 shadow-lg border border-amber-200"></div>
+        </div>
+        <div class="gate-door gate-door-right">
+            <div class="w-4 h-36 bg-gradient-to-b from-amber-300 via-haldi to-amber-700 rounded-r-full ml-3 shadow-lg border border-amber-200"></div>
+        </div>
+        <div id="gate-center-badge" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center z-10 transition-opacity duration-500">
+            <div class="w-28 h-28 sm:w-32 sm:h-32 garud-coin-ring p-1 mb-5 animate-float-slow">
+                <div class="garud-coin-inner flex items-center justify-center">
+                    <img data-brand-logo src="" alt="Logo" class="w-full h-full object-cover rounded-full" style="display:none;"/>
+                    <div class="flex flex-col items-center justify-center text-haldi">
+                        <span class="text-3xl">🪔</span>
+                        <span data-brand-short class="font-serif font-extrabold text-sm tracking-widest mt-1">G_008</span>
+                    </div>
+                </div>
+            </div>
+            <span class="font-pookie text-haldi text-lg sm:text-xl mb-1">✨ Padharo Mhare Digital Haveli ✨</span>
+            <h1 data-brand-name class="font-serif font-extrabold text-3xl sm:text-5xl text-ivory tracking-wide mb-3">GARUD_008</h1>
+            <p class="text-ivory/75 text-xs sm:text-sm max-w-md mb-8">Darwaza kholne ke liye niche click karein — shahi ghanti aur phoolon ki varsha ke saath swagat hai.</p>
+            <button onclick="openHaveliGate()" class="px-8 py-4 rounded-full bg-gradient-to-r from-amber-400 via-haldi to-amber-500 text-espresso font-extrabold text-sm sm:text-base tracking-wide shadow-2xl animate-pulse-gold hover:scale-105 transition cursor-pointer flex items-center gap-2.5">
+                <span>🚪 Haveli Ka Darwaza Kholein</span><span>✨</span>
+            </button>
+            <button onclick="skipHaveliGate()" class="mt-4 text-xs text-ivory/50 hover:text-ivory underline">Seedha Andar Jayein (Mute)</button>
+        </div>
+    </div>
+
+    <canvas id="petal-canvas" class="fixed inset-0 pointer-events-none z-30"></canvas>
+    <canvas id="magic-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-haldi/35">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-16 sm:h-20 py-2 flex items-center justify-between gap-1.5 sm:gap-3">
+            <div onclick="handleSecretLogoTap()" class="flex items-center gap-3 group shrink-0 cursor-pointer select-none" title="Tap 5 times for Owner Admin">
+                <div class="w-12 h-12 garud-coin-ring">
+                    <div class="garud-coin-inner">
+                        <img data-brand-logo src="" alt="Brand Logo" class="w-full h-full object-cover rounded-full" style="display:none;"/>
+                        <div class="w-full h-full flex flex-col items-center justify-center bg-[#09090B] p-1">
+                            <span data-brand-short class="font-serif font-extrabold text-[11px] text-[#D99B26] leading-none">G_008</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span data-brand-name class="font-serif font-extrabold text-xl sm:text-2xl text-espresso leading-none">GARUD_008</span>
+                        <span class="font-pookie px-2.5 py-0.5 text-xs font-bold rounded-full bg-rosepetal text-sindoor border border-sindoor/30 leading-none">हवेली</span>
+                    </div>
+                    <p data-brand-tagline class="text-[11px] sm:text-xs text-peacock font-semibold mt-0.5">Haath Ka Hunar • Dil Se Crafted</p>
+                </div>
+            </div>
+
+            <nav class="hidden md:flex items-center gap-5 text-sm font-semibold text-espresso/85">
+                <a href="#kala-gallery" class="hover:text-sindoor transition">Kala Darshan</a>
+                <a href="#creator-studio" class="hover:text-sindoor transition">Apna Hunar Bechein</a>
+                <button onclick="openTrackerModal()" class="hover:text-sindoor transition font-bold text-peacock">📦 Track Order</button>
+                <button onclick="openSupportModal('human')" class="hover:text-sindoor transition font-bold text-sindoor">🎧 Customer Support</button>
+            </nav>
+
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button onclick="openTrackerModal()" class="px-3 py-2 rounded-full bg-peacock/10 hover:bg-peacock hover:text-white border border-peacock/30 text-peacock text-xs font-bold transition">📦 <span class="hidden sm:inline">Track</span></button>
+
+                <button onclick="toggleSound()" id="sound-btn" title="Sound On/Off" class="p-2.5 rounded-full bg-cream border border-haldi/40 text-xs font-bold">🔔</button>
+                <button onclick="togglePetals()" title="Phool On/Off" class="p-2.5 rounded-full bg-cream border border-haldi/40 text-xs font-bold">🌼</button>
+                <button onclick="togglePotli(true)" class="relative flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-full bg-sindoor text-white font-bold text-xs shadow-md">
+                    <span>🛍️</span><span class="hidden sm:inline">Meri Potli</span>
+                    <span id="potli-count" class="w-5 h-5 rounded-full bg-ivory text-sindoor font-extrabold text-[11px] flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-12 pb-20 lg:pt-16 lg:pb-28 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+                        <span class="animate-wiggle font-pookie px-3.5 py-1 rounded-full bg-rosepetal border border-sindoor/30 text-sindoor font-bold text-sm">✨ 100% Haath Se Bana</span>
+                        <span class="font-pookie px-3.5 py-1 rounded-full bg-amber-100 border border-haldi/40 text-amber-900 font-bold text-sm">🪔 Dil Se Crafted</span>
+                        <span class="font-pookie px-3.5 py-1 rounded-full bg-peacock/10 border border-peacock/30 text-peacock font-bold text-sm">💳 UPI / QR & Bank Transfer</span>
+                    </div>
+                    <h1 class="font-serif font-extrabold text-4xl sm:text-5xl lg:text-[58px] text-espresso leading-[1.12]">
+                        Yahan Kharidari Nahi, <br class="hidden sm:inline"><span class="text-sindoor italic">Kahaniyan</span> Milti Hain.
+                    </h1>
+                    <p class="text-espresso/80 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0">
+                        Swagat hai <strong data-brand-name class="font-bold text-espresso">GARUD_008</strong> ki digital haveli mein — jahan har piece ek karigar ke dil, samay aur parampara se banta hai. Apni pasand ki kalakriti chunein, direct UPI/Bank se pay karein aur apna order live track karein.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#kala-gallery" class="w-full sm:w-auto btn-pookie font-bold text-sm px-8 py-4 rounded-full text-center">🪔 Kala Darshan Karein →</a>
+                        <button onclick="openTrackerModal()" class="w-full sm:w-auto px-7 py-4 rounded-full bg-white border-2 border-peacock text-peacock font-bold text-sm">📦 Apna Order Track Karein</button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 flex justify-center w-full">
+                    <div class="relative w-full max-w-[290px] sm:max-w-sm lg:max-w-md animate-float-slow">
+                        <div class="jharokha-arch p-4 bg-gradient-to-b from-haldi via-amber-200 to-sindoor/40 shadow-2xl">
+                            <div class="jharokha-arch bg-[#0B0B0E] p-7 flex flex-col items-center text-center border-2 border-haldi/70">
+                                <div class="relative w-[190px] h-[190px] garud-coin-ring p-[4px] my-2">
+                                    <div class="garud-coin-inner">
+                                        <img data-brand-logo src="" alt="Brand Medallion" class="w-full h-full object-cover rounded-full" style="display:none;"/>
+                                        <div class="w-full h-full flex flex-col items-center justify-center bg-[#09090B] p-4 border-2 border-dashed border-[#D99B26]/50 rounded-full">
+                                            <span class="text-3xl mb-1">🦅</span>
+                                            <span data-brand-name class="font-serif font-extrabold text-base tracking-[0.15em] text-[#D99B26]">GARUD_008</span>
+                                            <span class="text-[10px] text-ivory/60 mt-1">Royal Digital Haveli</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="font-serif italic text-ivory/95 text-base mt-3">"Kala aur Parampara ka Naya Ghar"</p>
+                                <button onclick="reopenHaveliGate()" class="font-pookie mt-2 px-3.5 py-1 rounded-full bg-haldi/15 border border-haldi/35 text-xs font-bold text-haldi">🚪 Replay Gate Animation</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KALA DARSHAN GALLERY -->
+    <section id="kala-gallery" class="py-16 border-t border-haldi/30 bg-cream/60 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10 space-y-2.5">
+                <span class="font-pookie px-4 py-1 rounded-full bg-rosepetal text-sindoor font-bold text-sm">✨ Kala Darshan & Collection</span>
+                <h2 class="font-serif font-extrabold text-3xl sm:text-5xl text-espresso">Har Creation Ki Ek <span class="text-sindoor italic">Pookie Kahani</span></h2>
+            </div>
+
+            <div id="filter-tabs" class="flex flex-wrap items-center justify-center gap-2.5 mb-12">
+                <button data-filter="ALL" class="tab-btn active px-5 py-2.5 rounded-full text-xs font-bold bg-sindoor text-white shadow-md">🌸 Sabhi Creations</button>
+                <button data-filter="GARUD_ORIGINAL" class="tab-btn px-5 py-2.5 rounded-full text-xs font-bold bg-white text-espresso border border-haldi/40">🦅 Studio Originals</button>
+                <button data-filter="COMMUNITY_KARIGAR" class="tab-btn px-5 py-2.5 rounded-full text-xs font-bold bg-white text-espresso border border-haldi/40">🤝 Community Karigars</button>
+                <button data-filter="HOME_DECOR" class="tab-btn px-5 py-2.5 rounded-full text-xs font-bold bg-white text-espresso border border-haldi/40">🪔 Home & Mandap Decor</button>
+                <button data-filter="WEARABLE_ART" class="tab-btn px-5 py-2.5 rounded-full text-xs font-bold bg-white text-espresso border border-haldi/40">✨ Wearable Virasat</button>
+            </div>
+
+            <div id="creations-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </div>
+    </section>
+
+    <!-- CREATOR MARKETPLACE SECTION -->
+    <section id="creator-studio" class="py-20 border-t border-haldi/30 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-[36px] bg-gradient-to-br from-peacock via-[#0F3F44] to-espresso text-ivory p-8 sm:p-12 lg:p-16 shadow-2xl border-2 border-haldi/50">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-6 space-y-6">
+                        <span class="font-pookie px-4 py-1 rounded-full bg-haldi/20 border border-haldi/40 text-haldi font-bold text-sm">🤝 Open Creator & Karigar Initiative</span>
+                        <h2 class="font-serif font-extrabold text-3xl sm:text-4xl lg:text-5xl">Aapka Unique Product ya Idea, <span class="text-haldi italic">Customers Lana Hamari Zimmedari!</span></h2>
+                        <p class="text-ivory/80 text-sm sm:text-base">Apna product yahan list karein — aapki details seedha hamare Seller Record (Google Sheet) aur WhatsApp par pahunch jayengi!</p>
+                    </div>
+
+                    <div class="lg:col-span-6">
+                        <div class="bg-ivory text-espresso rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-haldi">
+                            <h3 class="font-serif font-extrabold text-2xl text-espresso mb-4">Apni Creation List Karein ✨</h3>
+                            <form id="creator-form" onsubmit="handleCreatorSubmit(event)" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                    <input type="text" id="cr-name" required placeholder="Aapka Naam (Karigar) *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm">
+                                    <input type="text" id="cr-city" required placeholder="Shehar (City) *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm">
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                    <input type="text" id="cr-title" required placeholder="Product / Idea ka Naam *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm">
+                                    <input type="number" id="cr-price" required placeholder="Expected Price (₹) *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm">
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                    <select id="cr-category" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm">
+                                        <option value="HOME_DECOR">🪔 Home & Mandap Decor</option>
+                                        <option value="WEARABLE_ART">✨ Wearable Virasat</option>
+                                        <option value="COMMUNITY_KARIGAR">🎨 Unique Art / Custom Idea</option>
+                                    </select>
+                                    <input type="tel" id="cr-phone" required placeholder="Aapka WhatsApp Number *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm">
+                                </div>
+                                <textarea id="cr-story" rows="2" required placeholder="📖 Kahani: Iske peeche ki emotional story kya hai? *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm"></textarea>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                    <textarea id="cr-desc" rows="2" required placeholder="📋 Description & Specification (Size, material, weight, care) *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm"></textarea>
+                                    <div class="space-y-1.5 p-2.5 rounded-xl bg-rosepetal/40 border border-sindoor/35">
+                                        <label class="block text-[11px] font-bold text-sindoor">🖼️ Product Photo Zaroori Hai (Upload ya Link) *</label>
+                                        <input type="file" id="cr-img-file" accept="image/*" class="block w-full text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-full file:border-0 file:text-[11px] file:font-bold file:bg-peacock file:text-white">
+                                        <input type="url" id="cr-img-url" placeholder="Ya Photo Link (https://...)" class="w-full px-3 py-1.5 rounded-xl bg-white border border-haldi/40 text-xs">
+                                    </div>
+                                </div>
+                                <button type="submit" class="w-full btn-pookie font-bold text-sm py-3.5 rounded-full">📩 Team Review Ke Liye Bhejein</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-espresso text-ivory py-10 border-t-2 border-haldi relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span data-brand-name class="font-serif font-extrabold text-xl text-haldi">GARUD_008</span>
+            <div class="flex items-center gap-4 text-xs text-ivory/65">
+                <button onclick="openTrackerModal()" class="hover:text-haldi underline">Track Order</button>
+                <span>•</span>
+                <button onclick="openSupportModal('human')" class="hover:text-haldi underline">Customer Support</button>
+                <span>•</span><span>Made with 💛 in India</span>
+                <button onclick="promptAdminPin()" title="Owner Login" class="opacity-40 hover:opacity-100 text-sm">🔒</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- KAHANI MODAL -->
+    <div id="kahani-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div onclick="closeKahaniModal()" class="absolute inset-0 bg-espresso/75 backdrop-blur-sm"></div>
+        <div id="kahani-modal-body" class="relative w-full max-w-2xl bg-ivory border-2 border-haldi rounded-[32px] p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto"></div>
+    </div>
+
+    <!-- MERI POTLI DRAWER -->
+    <div id="potli-drawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="togglePotli(false)" class="absolute inset-0 bg-espresso/70 backdrop-blur-sm"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-full sm:max-w-md bg-ivory sm:border-l-2 border-haldi flex flex-col shadow-2xl">
+            <div class="p-6 border-b border-haldi/30 bg-cream flex items-center justify-between">
+                <h3 class="font-serif font-extrabold text-2xl text-espresso">Aapki Pookie Potli 🛍️</h3>
+                <button onclick="togglePotli(false)" class="w-9 h-9 rounded-full bg-white border border-haldi/40 font-bold">✕</button>
+            </div>
+            <div id="potli-items" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+            <div class="p-6 border-t border-haldi/30 bg-cream space-y-4">
+                <input type="text" id="gift-note" placeholder="💌 Pookie Gift Note (Optional)" class="w-full px-3.5 py-2 rounded-xl bg-white border border-haldi/40 text-xs">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-semibold">Kul Yog (Total)</span>
+                    <span id="potli-total" class="font-serif font-extrabold text-2xl text-sindoor">₹0</span>
+                </div>
+                <button id="potli-checkout-btn" onclick="openCheckoutModal()" disabled class="w-full btn-pookie disabled:opacity-40 font-bold text-sm py-4 rounded-full">Aage Badhein (Payment & Checkout) →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAYMENT & CHECKOUT MODAL -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div onclick="closeCheckoutModal()" class="absolute inset-0 bg-espresso/80 backdrop-blur-sm"></div>
+        <div class="relative w-full max-w-lg bg-ivory border-2 border-haldi rounded-[32px] p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div id="checkout-form-step">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-serif font-extrabold text-2xl text-espresso">Order & Payment Details 🪔</h3>
+                    <button onclick="closeCheckoutModal()" class="w-9 h-9 rounded-full bg-cream border border-haldi/40 font-bold">✕</button>
+                </div>
+
+                <form onsubmit="submitOrderToWhatsApp(event)" class="space-y-3.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input type="text" id="ord-name" required placeholder="Shubh Naam *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm">
+                        <input type="tel" id="ord-phone" required placeholder="WhatsApp / Mobile *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <input type="text" id="ord-address" required placeholder="Poora Pata (Address) *" class="sm:col-span-2 w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm">
+                        <input type="text" id="ord-pin" required placeholder="Pincode *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm">
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-cream border-2 border-haldi/50 space-y-3">
+                        <div class="flex items-center justify-between border-b border-haldi/30 pb-2">
+                            <span class="text-xs font-extrabold uppercase">💳 Payment Method Chunein</span>
+                            <span id="checkout-amount-badge" class="font-serif font-extrabold text-xl text-sindoor">₹0</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="pay-mode" value="UPI / QR Scan" checked onchange="togglePaymentDetails('upi')" class="peer hidden">
+                                <div class="p-2.5 rounded-xl bg-white border border-haldi/40 peer-checked:border-sindoor peer-checked:bg-rosepetal/40 text-center text-xs font-bold">📱 UPI ID / QR Scan</div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="pay-mode" value="Bank Transfer (IMPS/NEFT)" onchange="togglePaymentDetails('bank')" class="peer hidden">
+                                <div class="p-2.5 rounded-xl bg-white border border-haldi/40 peer-checked:border-sindoor peer-checked:bg-rosepetal/40 text-center text-xs font-bold">🏦 Bank Account</div>
+                            </label>
+                        </div>
+
+                        <div id="pay-box-upi" class="p-3 rounded-xl bg-white border border-haldi/30 flex flex-col sm:flex-row items-center gap-3">
+                            <img id="checkout-qr-img" src="" alt="UPI QR Code" class="w-24 h-24 rounded-lg border border-haldi/40 object-contain shrink-0 bg-white p-1">
+                            <div class="text-center sm:text-left space-y-1 flex-1">
+                                <p class="text-[11px] text-espresso/65 font-semibold">Scan karein ya UPI ID copy karein:</p>
+                                <div class="flex items-center justify-center sm:justify-start gap-2">
+                                    <code id="checkout-upi-id" class="px-2.5 py-1 rounded bg-cream text-peacock font-bold text-xs border border-peacock/20">garud008@upi</code>
+                                    <button type="button" onclick="copyTextValue('checkout-upi-id', 'UPI ID Copy Ho Gayi!')" class="px-2 py-1 rounded bg-espresso text-haldi text-[10px] font-bold">Copy</button>
+                                </div>
+                                <a id="upi-deep-link" href="#" class="inline-block mt-1 text-[11px] font-bold text-sindoor underline">📲 Direct UPI App Kholein →</a>
+                            </div>
+                        </div>
+
+                        <div id="pay-box-bank" class="hidden p-3 rounded-xl bg-white border border-haldi/30 text-xs space-y-1">
+                            <p><strong>Account Holder:</strong> <span id="checkout-bank-holder">GARUD_008 Creations</span></p>
+                            <p><strong>Bank Name:</strong> <span id="checkout-bank-name">State Bank of India</span></p>
+                            <p><strong>Account No:</strong> <code id="checkout-bank-acc" class="font-bold text-peacock">00001234567890</code></p>
+                            <p><strong>IFSC Code:</strong> <code id="checkout-bank-ifsc" class="font-bold text-sindoor">SBIN0001234</code></p>
+                        </div>
+
+                        <input type="text" id="ord-utr" placeholder="Payment UTR / Transaction Ref No. (Optional)" class="w-full px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs">
+                    </div>
+
+                    <button type="submit" class="w-full btn-pookie font-bold text-sm py-4 rounded-full">Order Confirm Karein & Tracking ID Paayein ✨</button>
+                </form>
+            </div>
+
+            <div id="checkout-receipt-step" class="hidden space-y-4 text-center">
+                <div class="w-16 h-16 rounded-full bg-green-100 border-2 border-green-600 text-green-700 flex items-center justify-center text-3xl mx-auto">🪔</div>
+                <h3 class="font-serif font-extrabold text-2xl text-espresso">Order Book Ho Gaya! 🎉</h3>
+                <div class="p-3 rounded-2xl bg-peacock text-ivory flex items-center justify-between px-5">
+                    <span class="text-xs font-semibold">Tracking ID:</span>
+                    <span id="generated-track-id" class="font-mono font-extrabold text-lg text-haldi">#ORD-0000</span>
+                </div>
+                <pre id="wa-receipt-box" class="text-left p-4 rounded-2xl bg-white border border-haldi/50 text-xs whitespace-pre-wrap max-h-44 overflow-y-auto"></pre>
+                <a id="wa-direct-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-[#25D366] text-white font-bold text-sm shadow-lg">
+                    <span>📲 WhatsApp Par Order Bhejein</span><span>↗</span>
+                </a>
+                <button onclick="copyOrderReceipt()" class="w-full py-2.5 rounded-full bg-cream border border-haldi/50 text-xs font-bold">📋 Receipt Copy Karein</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ORDER TRACKER MODAL -->
+    <div id="tracker-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div onclick="closeTrackerModal()" class="absolute inset-0 bg-espresso/80 backdrop-blur-sm"></div>
+        <div class="relative w-full max-w-md bg-ivory border-2 border-haldi rounded-[32px] p-6 sm:p-8 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between">
+                <h3 class="font-serif font-extrabold text-2xl text-espresso">Apna Order Track Karein 📦</h3>
+                <button onclick="closeTrackerModal()" class="w-9 h-9 rounded-full bg-cream border border-haldi/40 font-bold">✕</button>
+            </div>
+            <div class="flex gap-2">
+                <input type="text" id="track-input" placeholder="Order ID (e.g. ORD-4521)" class="flex-1 px-4 py-3 rounded-xl bg-white border border-haldi/50 text-sm font-bold uppercase">
+                <button onclick="searchOrderTracking()" class="px-5 py-3 rounded-xl bg-sindoor text-white font-bold text-xs">Track</button>
+            </div>
+            <div id="tracker-result"><p class="text-xs text-espresso/65 text-center py-4">Apna Order ID ya mobile number daal kar status check karein.</p></div>
+        </div>
+    </div>
+
+    <!-- ADMIN MODAL -->
+    <div id="owner-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div onclick="closeOwnerModal()" class="absolute inset-0 bg-espresso/80 backdrop-blur-sm"></div>
+        <div class="relative w-full max-w-2xl bg-ivory border-2 border-haldi rounded-[32px] p-6 sm:p-8 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-haldi/30 pb-3">
+                <h3 class="font-serif font-extrabold text-2xl text-espresso">Store Admin Studio ⚙️</h3>
+                <button onclick="closeOwnerModal()" class="w-9 h-9 rounded-full bg-cream border border-haldi/40 font-bold">✕</button>
+            </div>
+
+            <div class="flex flex-wrap gap-2 border-b border-haldi/30 pb-3">
+                <button onclick="switchAdminTab('brand')" id="admin-tab-brand" class="px-3.5 py-2 rounded-full text-xs font-bold bg-espresso text-haldi">1. Brand & PIN</button>
+                <button onclick="switchAdminTab('payment')" id="admin-tab-payment" class="px-3.5 py-2 rounded-full text-xs font-bold bg-cream text-espresso">2. UPI / QR & Bank</button>
+                <button onclick="switchAdminTab('sheets')" id="admin-tab-sheets" class="px-3.5 py-2 rounded-full text-xs font-bold bg-cream text-espresso">3. 2 Google Sheets</button>
+                <button onclick="switchAdminTab('orders')" id="admin-tab-orders" class="px-3.5 py-2 rounded-full text-xs font-bold bg-cream text-espresso">4. Orders</button>
+                <button onclick="switchAdminTab('products')" id="admin-tab-products" class="px-3.5 py-2 rounded-full text-xs font-bold bg-cream text-espresso">5. Products & Approvals <span id="pending-badge" class="ml-1 px-1.5 py-0.5 rounded-full bg-sindoor text-white text-[10px] hidden">0</span></button>
+            </div>
+
+            <div id="admin-panel-brand" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <input type="text" id="set-brand-name" placeholder="Brand Name" class="px-3.5 py-2.5 rounded-xl bg-white border border-haldi/50 text-sm font-semibold">
+                    <input type="text" id="owner-phone-input" placeholder="Owner WhatsApp (91...)" class="px-3.5 py-2.5 rounded-xl bg-white border border-haldi/50 text-sm font-semibold">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <input type="text" id="set-brand-tagline" placeholder="Tagline" class="px-3.5 py-2.5 rounded-xl bg-white border border-haldi/50 text-sm">
+                    <input type="text" id="set-admin-pin" maxlength="6" placeholder="Admin PIN (GARUD08)" class="px-3.5 py-2.5 rounded-xl bg-white border border-haldi/50 text-sm font-bold">
+                </div>
+                <div class="p-3.5 rounded-2xl bg-cream border border-haldi/40 space-y-2.5">
+                    <p class="text-xs font-extrabold text-peacock">🎧 Customer Support Details (24×7 Help & Support Box)</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <input type="text" id="set-support-phone" placeholder="Support Call No. (91...)" class="px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs">
+                        <input type="email" id="set-support-email" placeholder="Support Email" class="px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs">
+                        <input type="text" id="set-support-hours" placeholder="Hours (e.g. 24×7 Live)" class="px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs">
+                    </div>
+                </div>
+                <div class="p-4 rounded-2xl bg-cream border border-haldi/40">
+                    <label class="block text-xs font-extrabold mb-2">Brand Logo Upload Karein</label>
+                    <input type="file" accept="image/*" onchange="handleLogoUpload(event)" class="block w-full text-xs">
+                </div>
+                <button onclick="saveOwnerSettings()" class="w-full btn-pookie font-bold text-xs py-3.5 rounded-full">Settings Save Karein ✅</button>
+            </div>
+
+            <div id="admin-panel-payment" class="hidden space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <input type="text" id="set-upi-id" placeholder="UPI ID (garud008@upi)" class="px-3.5 py-2.5 rounded-xl bg-white border border-haldi/50 text-sm font-bold">
+                    <input type="file" accept="image/*" onchange="handleQrUpload(event)" class="text-xs">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <input type="text" id="set-bank-holder" placeholder="Account Holder Name" class="px-3.5 py-2 rounded-xl bg-white border border-haldi/50 text-xs">
+                    <input type="text" id="set-bank-name" placeholder="Bank Name" class="px-3.5 py-2 rounded-xl bg-white border border-haldi/50 text-xs">
+                    <input type="text" id="set-bank-acc" placeholder="Account Number" class="px-3.5 py-2 rounded-xl bg-white border border-haldi/50 text-xs">
+                    <input type="text" id="set-bank-ifsc" placeholder="IFSC Code" class="px-3.5 py-2 rounded-xl bg-white border border-haldi/50 text-xs">
+                </div>
+                <button onclick="saveOwnerSettings()" class="w-full btn-pookie font-bold text-xs py-3.5 rounded-full">Payment Details Save Karein ✅</button>
+            </div>
+
+            <div id="admin-panel-sheets" class="hidden space-y-4">
+                <div class="p-4 rounded-2xl bg-cream border border-haldi/40 space-y-3">
+                    <div>
+                        <label class="block text-xs font-extrabold mb-1">1️⃣ Customer Orders Google Sheet Link (Buyers)</label>
+                        <input type="url" id="set-customer-sheet" placeholder="https://script.google.com/macros/s/..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/50 text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold mb-1">2️⃣ Karigar / Seller Listings Google Sheet Link (Sellers)</label>
+                        <input type="url" id="set-seller-sheet" placeholder="https://script.google.com/macros/s/..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/50 text-xs">
+                    </div>
+                </div>
+                <button onclick="saveOwnerSettings()" class="w-full btn-pookie font-bold text-xs py-3.5 rounded-full">Dono Sheet Links Save Karein ✅</button>
+            </div>
+
+            <div id="admin-panel-orders" class="hidden space-y-3">
+                <div id="admin-orders-list" class="space-y-2.5 max-h-64 overflow-y-auto"></div>
+            </div>
+
+            <div id="admin-panel-products" class="hidden space-y-4">
+                <!-- PENDING KARIGAR APPROVALS BOX -->
+                <div id="admin-pending-box" class="p-4 rounded-2xl bg-rosepetal/50 border border-sindoor/30 space-y-2.5 hidden">
+                    <h4 class="font-serif font-bold text-sm text-sindoor flex items-center justify-between">
+                        <span>⏳ Pending Karigar Approvals (Approve karke Live karein)</span>
+                    </h4>
+                    <div id="admin-pending-list" class="space-y-2 max-h-44 overflow-y-auto"></div>
+                </div>
+
+
+
+                <form onsubmit="adminAddProduct(event)" class="p-4 rounded-2xl bg-cream border border-haldi/40 space-y-2.5">
+                    <h4 class="font-serif font-bold text-sm text-espresso">+ Naya Product Seedha Live Karein</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <input type="text" id="adm-title" required placeholder="Product Name *" class="px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs">
+                        <input type="number" id="adm-price" required placeholder="Price ₹ *" class="px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <select id="adm-cat" class="px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs">
+                            <option value="HOME_DECOR">🪔 Home & Mandap Decor</option>
+                            <option value="WEARABLE_ART">✨ Wearable Virasat</option>
+                        </select>
+                        <input type="text" id="adm-hours" placeholder="Mehnat (e.g. 10 Ghante)" class="px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs">
+                    </div>
+                    <input type="file" id="adm-img-file" accept="image/*" class="block w-full text-xs">
+                    <textarea id="adm-story" rows="2" required placeholder="Product ki kahani *" class="w-full px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs"></textarea>
+                    <button type="submit" class="w-full btn-pookie font-bold text-xs py-2.5 rounded-full">Product Add Karein 🚀</button>
+                </form>
+                <div id="admin-product-list" class="space-y-2 max-h-40 overflow-y-auto"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CREATOR MODAL -->
+    <div id="creator-wa-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div onclick="closeCreatorWaModal()" class="absolute inset-0 bg-espresso/75 backdrop-blur-sm"></div>
+        <div class="relative w-full max-w-md bg-ivory border-2 border-haldi rounded-[32px] p-6 sm:p-8 shadow-2xl text-center space-y-4">
+            <div class="text-4xl">🎉</div>
+            <h3 class="font-serif font-extrabold text-2xl text-espresso">Request Team Ko Bhej Di Gayi!</h3>
+            <p class="text-xs text-espresso/75 leading-relaxed">Aapke product ki details hamare record mein save ho gayi hain. Team verification ke baad ise gallery mein live kiya jayega. Jaldi approval ke liye niche WhatsApp par bhi bhej dein:</p>
+            <a id="creator-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-[#25D366] text-white font-bold text-sm shadow-lg">📲 WhatsApp Par Details Bhejein ↗</a>
+            <button onclick="closeCreatorWaModal()" class="text-xs font-bold text-peacock underline">Theek Hai, Band Karein</button>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="pookie-toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="px-5 py-3 rounded-full bg-espresso text-haldi border border-haldi font-semibold text-xs shadow-xl flex items-center gap-2">
+            <span>🌼</span><span id="toast-text">Saved!</span>
+        </div>
+    </div>
+
+    <script>
+        const DEFAULT_CREATIONS = [
+            { id: 'G008-101', title: 'Kesar & Gold Leaf Resin Jharokha Frame', type: 'GARUD_ORIGINAL', categoryTag: 'Home & Mandap Decor', filterCat: 'HOME_DECOR', artisan: 'Studio Original', city: 'India', hours: '16 Ghante ki Mehnat', price: 1499, image: 'https://images.unsplash.com/photo-1602872030219-ad2b9a54315c?auto=format&fit=crop&w=600&q=80', emotion: 'Ghar ke mandir ya study table par shahi shanti aur positivity ke liye.', story: 'Is jharokha ko 3 din tak alag-alag layers mein haath se pour kiya gaya hai.' },
+            { id: 'G008-102', title: 'Mayur Pankh Hand-Painted Silk Potli', type: 'GARUD_ORIGINAL', categoryTag: 'Wearable Virasat', filterCat: 'WEARABLE_ART', artisan: 'Studio Original', city: 'Jaipur', hours: '12 Ghante ki Nakshashi', price: 1299, image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80', emotion: 'Har shaadi ya festive outfit mein ek royal pookie touch dene ke liye.', story: 'Raw silk kapde par bareek brush se mor-pankh aur sunehri bel-bute haath se paint kiye gaye hain.' },
+            { id: 'SB-201', title: 'Mitti Ki Khushboo — Hand-Painted Kulhad Set', type: 'COMMUNITY_KARIGAR', categoryTag: 'Community Karigar', filterCat: 'HOME_DECOR', artisan: 'Meera Kumhar', city: 'Jaipur', hours: '9 Ghante ki Chitrakari', price: 749, image: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80', emotion: 'Shaam ki adrak wali chai ko ek tyohaar jaisa mehsoos karane ke liye.', story: 'Chak par mitti ko aakar dene se lekar un par Madhubani kala ke phool banane tak.' }
+        ];
+
+        function escapeHTML(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        // NEW PASSWORD DEFAULT: GARUD08 (v2 config key so old cache never blocks login)
+        const DEFAULT_PIN = 'GARUD08';
+        let creations = JSON.parse(localStorage.getItem('haveli_creations')) || DEFAULT_CREATIONS;
+        let pendingSubmissions = JSON.parse(localStorage.getItem('haveli_pending_sellers')) || [];
+                let potli = JSON.parse(localStorage.getItem('haveli_potli')) || [];
+        let ordersHistory = JSON.parse(localStorage.getItem('haveli_orders')) || [];
+        let storeConfig = JSON.parse(localStorage.getItem('haveli_config_v2')) || {
+            brandName: 'GARUD_008', tagline: 'Haath Ka Hunar • Dil Se Crafted', whatsappNumber: '919876543210',
+            adminPin: DEFAULT_PIN, logoDataUrl: '', upiId: 'garud008@upi', qrDataUrl: '',
+            bankHolder: 'GARUD_008 Creations', bankName: 'State Bank of India',
+            bankAcc: '00001234567890', bankIfsc: 'SBIN0001234', supportPhone: '919876543210', supportEmail: 'support@garud008.in', supportHours: '24×7 Live', customerSheetUrl: '', sellerSheetUrl: ''
+        };
+
+        let activeFilter = 'ALL', petalsRunning = true, soundEnabled = true, logoTapCount = 0;
+        let magicWandMode = false, lastWandSoundTime = 0;
+
+        function saveAll() {
+            try {
+                localStorage.setItem('haveli_creations', JSON.stringify(creations));
+                localStorage.setItem('haveli_pending_sellers', JSON.stringify(pendingSubmissions));
+                                localStorage.setItem('haveli_potli', JSON.stringify(potli));
+                localStorage.setItem('haveli_orders', JSON.stringify(ordersHistory));
+                localStorage.setItem('haveli_config_v2', JSON.stringify(storeConfig));
+            } catch (e) {}
+        }
+
+        const RoyalAudio = {
+            ctx: null,
+            init() {
+                if (!this.ctx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) this.ctx = new AudioCtx();
+                }
+                if (this.ctx && this.ctx.state === 'suspended') {
+                    this.ctx.resume().catch(() => {});
+                }
+            },
+            playTempleBell() {
+                if (!soundEnabled) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                [523.25, 1046.5, 1567.98].forEach((freq, i) => {
+                    const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+                    osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now);
+                    gain.gain.setValueAtTime(0.25 / (i + 1), now);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
+                    osc.connect(gain); gain.connect(this.ctx.destination);
+                    osc.start(now); osc.stop(now + 2.8);
+                });
+            },
+            playSparkleChime() {
+                if (!soundEnabled) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                [880, 1174.66, 1318.5, 1760].forEach((freq, idx) => {
+                    const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+                    osc.type = 'triangle'; osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+                    gain.gain.setValueAtTime(0.12, now + idx * 0.06);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.06 + 0.5);
+                    osc.connect(gain); gain.connect(this.ctx.destination);
+                    osc.start(now + idx * 0.06); osc.stop(now + idx * 0.06 + 0.5);
+                });
+            },
+            // Magic Stick (Wand) Fairy Glissando + Twinkle Sound
+            playMagicWandSpell() {
+                if (!soundEnabled) return;
+                this.init();
+                const now = this.ctx.currentTime;
+                const notes = [1046.50, 1318.51, 1567.98, 2093.00, 2637.02, 3135.96];
+                notes.forEach((freq, idx) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.045);
+                    osc.frequency.exponentialRampToValueAtTime(freq * 1.06, now + idx * 0.045 + 0.35);
+                    gain.gain.setValueAtTime(0.14, now + idx * 0.045);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.045 + 0.45);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now + idx * 0.045);
+                    osc.stop(now + idx * 0.045 + 0.45);
+                });
+            },
+            playWandTrailTick() {
+                if (!soundEnabled) return;
+                const nowMs = Date.now();
+                if (nowMs - lastWandSoundTime < 140) return;
+                lastWandSoundTime = nowMs;
+                this.init();
+                const now = this.ctx.currentTime;
+                const pitches = [1567.98, 1760, 1975.53, 2093, 2349.32, 2637];
+                const freq = pitches[Math.floor(Math.random() * pitches.length)];
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+                gain.gain.setValueAtTime(0.06, now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.25);
+            }
+        };
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-btn').textContent = soundEnabled ? '🔔' : '🔇';
+            if (soundEnabled) RoyalAudio.playSparkleChime();
+            showToast(soundEnabled ? 'Royal Sound On 🔔' : 'Sound Mute 🔇');
+        }
+
+        // MAGIC STICK (WAND) TOGGLE & SPELL
+        function toggleMagicWand() {
+            magicWandMode = !magicWandMode;
+            const btn = document.getElementById('wand-btn');
+            const label = document.getElementById('wand-label');
+            if (magicWandMode) {
+                document.body.classList.add('magic-wand-active');
+                btn.classList.remove('bg-amber-100', 'text-amber-900');
+                btn.classList.add('bg-haldi', 'text-espresso', 'ring-2', 'ring-sindoor');
+                if (label) label.textContent = 'Magic On ✨';
+                RoyalAudio.playMagicWandSpell();
+                triggerMagicBurst(window.innerWidth / 2, window.innerHeight / 3, 55, true);
+                showToast('🪄 Magic Stick Active! Screen par cursor ghumayein ya click karein ✨');
+            } else {
+                document.body.classList.remove('magic-wand-active');
+                btn.classList.add('bg-amber-100', 'text-amber-900');
+                btn.classList.remove('bg-haldi', 'text-espresso', 'ring-2', 'ring-sindoor');
+                if (label) label.textContent = 'Magic Off';
+                showToast('Magic Stick Off');
+            }
+        }
+
+        function castMagicSpell() {
+            if (!magicWandMode) toggleMagicWand();
+            else {
+                RoyalAudio.playMagicWandSpell();
+                triggerMagicBurst(window.innerWidth / 2, window.innerHeight / 2, 75, true);
+            }
+        }
+
+        function openHaveliGate() {
+            RoyalAudio.playTempleBell();
+            triggerMagicBurst(window.innerWidth / 2, window.innerHeight / 2, 65, true);
+            document.getElementById('gate-center-badge').style.opacity = '0';
+            setTimeout(() => document.getElementById('haveli-gate-overlay').classList.add('gate-opened'), 300);
+        }
+
+        function skipHaveliGate() {
+            soundEnabled = false;
+            document.getElementById('sound-btn').textContent = '🔇';
+            document.getElementById('haveli-gate-overlay').classList.add('gate-opened');
+        }
+
+        function reopenHaveliGate() {
+            document.getElementById('gate-center-badge').style.opacity = '1';
+            document.getElementById('haveli-gate-overlay').classList.remove('gate-opened');
+        }
+
+        // ENHANCED MAGIC STAR & SPARKLE PARTICLE SYSTEM
+        let magicParticles = [];
+        function triggerMagicBurst(x, y, count = 30, starMode = false) {
+            const colors = ['#FDE68A', '#F59E0B', '#D94E67', '#FFFBEB', '#38BDF8', '#F472B6'];
+            for (let i = 0; i < count; i++) {
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * (starMode ? 6 : 4) + 1;
+                magicParticles.push({
+                    x, y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 1.2,
+                    size: Math.random() * (starMode ? 6 : 4) + 2,
+                    alpha: 1,
+                    isStar: starMode || Math.random() > 0.45,
+                    rotation: Math.random() * Math.PI * 2,
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                });
+            }
+        }
+
+        function drawStarShape(ctx, cx, cy, spikes, outerRadius, innerRadius) {
+            let rot = Math.PI / 2 * 3;
+            let step = Math.PI / spikes;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy - outerRadius);
+            for (let i = 0; i < spikes; i++) {
+                ctx.lineTo(cx + Math.cos(rot) * outerRadius, cy + Math.sin(rot) * outerRadius);
+                rot += step;
+                ctx.lineTo(cx + Math.cos(rot) * innerRadius, cy + Math.sin(rot) * innerRadius);
+                rot += step;
+            }
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        function initMagicCanvas() {
+            const canvas = document.getElementById('magic-canvas'), ctx = canvas.getContext('2d');
+            function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+            window.addEventListener('resize', resize); resize();
+
+            const spawnTrail = (x, y) => {
+                const count = magicWandMode ? 4 : 1;
+                if (!magicWandMode && Math.random() > 0.35) return;
+                const colors = ['#FDE68A', '#F59E0B', '#D94E67', '#FFFFFF'];
+                for (let i = 0; i < count; i++) {
+                    magicParticles.push({
+                        x: x + (Math.random() - 0.5) * 10,
+                        y: y + (Math.random() - 0.5) * 10,
+                        vx: (Math.random() - 0.5) * 2.2,
+                        vy: -Math.random() * 2.2 - 0.5,
+                        size: Math.random() * (magicWandMode ? 5 : 3) + 2,
+                        alpha: 1,
+                        isStar: magicWandMode ? true : Math.random() > 0.6,
+                        rotation: Math.random() * Math.PI,
+                        color: colors[Math.floor(Math.random() * colors.length)]
+                    });
+                }
+                if (magicWandMode) RoyalAudio.playWandTrailTick();
+            };
+
+            window.addEventListener('mousemove', (e) => spawnTrail(e.clientX, e.clientY));
+            window.addEventListener('touchmove', (e) => {
+                if (e.touches[0]) spawnTrail(e.touches[0].clientX, e.touches[0].clientY);
+            }, { passive: true });
+
+            window.addEventListener('click', (e) => {
+                triggerMagicBurst(e.clientX, e.clientY, magicWandMode ? 45 : 16, magicWandMode);
+                if (magicWandMode) RoyalAudio.playMagicWandSpell();
+            });
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = magicParticles.length - 1; i >= 0; i--) {
+                    const p = magicParticles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.03;
+                    p.rotation += 0.08;
+                    p.alpha -= 0.022;
+                    if (p.alpha <= 0) { magicParticles.splice(i, 1); continue; }
+                    ctx.save();
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillStyle = p.color;
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = p.color;
+                    if (p.isStar) {
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate(p.rotation);
+                        drawStarShape(ctx, 0, 0, 4, p.size * 1.5, p.size * 0.55);
+                    } else {
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.restore();
+                }
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        function handleSecretLogoTap() {
+            logoTapCount++;
+            if (logoTapCount >= 5) { logoTapCount = 0; promptAdminPin(); }
+            setTimeout(() => { logoTapCount = 0; }, 2500);
+        }
+
+        function promptAdminPin() {
+            const currentPin = storeConfig.adminPin || DEFAULT_PIN;
+            const entered = prompt('🔐 Owner Admin Password Daalein (New Password: GARUD08):');
+            if (entered === null) return;
+            if (entered.trim().toUpperCase() === currentPin.toUpperCase()) {
+                openOwnerModal();
+            } else {
+                showToast('❌ Galat Password!');
+            }
+        }
+
+        function applyBrandAssets() {
+            document.title = storeConfig.brandName + ' | Royal Digital Haveli';
+            document.querySelectorAll('[data-brand-name]').forEach(el => el.textContent = storeConfig.brandName);
+            document.querySelectorAll('[data-brand-tagline]').forEach(el => el.textContent = storeConfig.tagline);
+            document.querySelectorAll('[data-brand-short]').forEach(el => el.textContent = storeConfig.brandName.slice(0, 5));
+            document.querySelectorAll('[data-brand-logo]').forEach(img => {
+                if (storeConfig.logoDataUrl) {
+                    img.src = storeConfig.logoDataUrl; img.style.display = 'block';
+                    if (img.nextElementSibling) img.nextElementSibling.style.display = 'none';
+                } else {
+                    img.style.display = 'none';
+                    if (img.nextElementSibling) img.nextElementSibling.style.display = 'flex';
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            applyBrandAssets(); renderCreations(); updatePotliUI(); setupFilters(); initMarigoldPetals(); initMagicCanvas();
+        });
+
+        function renderCreations() {
+            const grid = document.getElementById('creations-grid');
+            const list = creations.filter(item => {
+                if (activeFilter === 'ALL') return true;
+                if (activeFilter === 'GARUD_ORIGINAL' || activeFilter === 'COMMUNITY_KARIGAR') return item.type === activeFilter;
+                return item.filterCat === activeFilter;
+            });
+
+            grid.innerHTML = list.map(item => `
+                <div onclick="openKahaniModal('${escapeHTML(item.id)}')" class="haveli-card rounded-[28px] overflow-hidden cursor-pointer flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-64 bg-gradient-to-br from-rosepetal/70 via-cream to-amber-100/70 flex items-center justify-center overflow-hidden border-b border-haldi/25">
+                            <span class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full text-[10px] font-bold shadow-md ${item.type === 'COMMUNITY_KARIGAR' ? 'bg-peacock text-ivory' : 'bg-espresso text-haldi'}">
+                                ${item.type === 'COMMUNITY_KARIGAR' ? '🤝 ' + escapeHTML(item.artisan) : '🦅 ' + escapeHTML(storeConfig.brandName)}
+                            </span>
+                            <span class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full bg-white/95 text-[10px] font-bold text-sindoor">⏳ ${escapeHTML(item.hours)}</span>
+                            ${item.image ? `<img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.title)}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">` : `<div class="text-6xl">🪔</div>`}
+                            <span class="absolute bottom-3 z-10 px-3.5 py-1 rounded-full bg-white/95 text-[11px] font-bold text-espresso shadow-md">📖 Kahani Padhein</span>
+                        </div>
+                        <div class="p-6 space-y-2">
+                            <div class="flex items-center justify-between text-[11px] font-semibold text-peacock"><span>${escapeHTML(item.categoryTag)}</span><span>📍 ${escapeHTML(item.city)}</span></div>
+                            <h3 class="font-serif font-extrabold text-xl text-espresso">${escapeHTML(item.title)}</h3>
+                            <p class="text-xs text-espresso/70 italic">"${escapeHTML(item.emotion)}"</p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-3 border-t border-haldi/20 flex items-center justify-between">
+                        <div><span class="block text-[10px] text-espresso/50 uppercase">Price</span><span class="font-serif font-extrabold text-xl">₹${Number(item.price).toLocaleString('en-IN')}</span></div>
+                        <button onclick="event.stopPropagation(); addToPotli('${escapeHTML(item.id)}', event)" class="px-4 py-2.5 rounded-full bg-rosepetal hover:bg-sindoor text-sindoor hover:text-white font-bold text-xs border border-sindoor/30 transition">+ Potli Mein Rakhein</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function setupFilters() {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('bg-sindoor', 'text-white', 'shadow-md'); b.classList.add('bg-white', 'text-espresso'); });
+                    btn.classList.remove('bg-white', 'text-espresso'); btn.classList.add('bg-sindoor', 'text-white', 'shadow-md');
+                    activeFilter = btn.dataset.filter; renderCreations();
+                });
+            });
+        }
+
+        function openKahaniModal(id) {
+            const item = creations.find(c => c.id === id);
+            if (!item) return;
+            RoyalAudio.playSparkleChime();
+            document.getElementById('kahani-modal-body').innerHTML = `
+                <button onclick="closeKahaniModal()" class="absolute top-5 right-5 z-20 w-9 h-9 rounded-full bg-cream border border-haldi/40 font-bold">✕</button>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    <div class="md:col-span-5 h-64 rounded-3xl bg-cream border border-haldi/40 overflow-hidden flex items-center justify-center">
+                        ${item.image ? `<img src="${escapeHTML(item.image)}" class="w-full h-full object-cover">` : `<span class="text-6xl">🪔</span>`}
+                    </div>
+                    <div class="md:col-span-7 space-y-4">
+                        <span class="px-3 py-1 rounded-full bg-espresso text-haldi text-[10px] font-bold">${escapeHTML(item.artisan)} (${escapeHTML(item.city)})</span>
+                        <h3 class="font-serif font-extrabold text-2xl sm:text-3xl text-espresso">${escapeHTML(item.title)}</h3>
+                        <div class="p-4 rounded-2xl bg-cream border border-haldi/35 space-y-1">
+                            <p class="text-[11px] font-bold text-peacock uppercase">📖 Kahani</p>
+                            <p class="text-sm text-espresso/85">${escapeHTML(item.story)}</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white border border-sindoor/25 space-y-1">
+                            <p class="text-[11px] font-bold text-sindoor uppercase">📋 Description & Specification</p>
+                            <p class="text-xs sm:text-sm text-espresso/85 whitespace-pre-line">${escapeHTML(item.description || item.materials || 'Handcrafted Original Piece')}</p>
+                        </div>
+                        <div class="pt-3 border-t border-haldi/30 flex items-center justify-between">
+                            <span class="font-serif font-extrabold text-2xl text-sindoor">₹${Number(item.price).toLocaleString('en-IN')}</span>
+                            <button onclick="addToPotli('${escapeHTML(item.id)}', event); closeKahaniModal();" class="btn-pookie px-6 py-3.5 rounded-full font-bold text-xs">🛍️ Potli Mein Rakhein</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('kahani-modal').classList.remove('hidden');
+        }
+        function closeKahaniModal() { document.getElementById('kahani-modal').classList.add('hidden'); }
+
+        function handleCreatorSubmit(e) {
+            e.preventDefault();
+            triggerProductMagicWand(window.innerWidth / 2, window.innerHeight / 2);
+            const artisan = document.getElementById('cr-name').value.trim();
+            const city = document.getElementById('cr-city').value.trim();
+            const title = document.getElementById('cr-title').value.trim();
+            const price = parseInt(document.getElementById('cr-price').value, 10) || 599;
+            const filterCat = document.getElementById('cr-category').value;
+            const phone = document.getElementById('cr-phone').value.trim();
+            const story = document.getElementById('cr-story').value.trim();
+            const description = document.getElementById('cr-desc').value.trim();
+            const imgUrlInput = document.getElementById('cr-img-url').value.trim();
+            const fileInput = document.getElementById('cr-img-file').files[0];
+            if (!fileInput && !imgUrlInput) {
+                showToast('⚠️ Bina photo ke request nahi bhej sakte! Photo upload karein ya link daalein.');
+                const fileEl = document.getElementById('cr-img-file');
+                if (fileEl) fileEl.focus();
+                return;
+            }
+            const now = new Date();
+            const reqId = 'REQ-' + Math.floor(1000 + Math.random() * 8999);
+
+            const finalizeSubmission = (finalImg) => {
+                pendingSubmissions.unshift({
+                    id: reqId,
+                    title, type: 'COMMUNITY_KARIGAR', categoryTag: 'Community Karigar ✨',
+                    filterCat, artisan, city, phone, hours: 'Handcrafted by ' + artisan,
+                    price, image: finalImg || '',
+                    emotion: story.slice(0, 75) + (story.length > 75 ? '...' : ''),
+                    story, description,
+                    submittedAt: now.toLocaleDateString('en-IN')
+                });
+                saveAll();
+
+                const formatted12Hr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+                const formattedDateYr = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+                if (storeConfig.sellerSheetUrl) {
+                    fetch(storeConfig.sellerSheetUrl, {
+                        method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            type: 'SELLER_LISTING',
+                            requestId: reqId,
+                            date: formattedDateYr,
+                            time: formatted12Hr,
+                            year: now.getFullYear(),
+                            karigarName: artisan,
+                            city,
+                            phone,
+                            productName: title,
+                            expectedPrice: price,
+                            category: filterCat,
+                            story,
+                            description,
+                            approvalStatus: 'Pending Review ⏳',
+                            rejectionReason: '-'
+                        })
+                    }).catch(() => {});
+                }
+
+                const waText = `🎨 *NAYA KARIGAR APPROVAL REQUEST — ${storeConfig.brandName}* 🎨\n*Karigar:* ${artisan} (${city})\n*Phone:* ${phone}\n*Product:* ${title}\n*Expected Price:* ₹${price}\n*Kahani:* ${story}\n*Description / Spec:* ${description}\n\nKripya review karke ise website par approve karein!`;
+                document.getElementById('creator-wa-link').href = `https://wa.me/${storeConfig.whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(waText)}`;
+                document.getElementById('creator-wa-modal').classList.remove('hidden');
+                document.getElementById('creator-form').reset();
+                showToast('Request Team ko bhej di gayi hai! Approval ke baad live hogi ✨');
+            };
+
+            if (fileInput) {
+                const reader = new FileReader();
+                reader.onload = (ev) => finalizeSubmission(ev.target.result);
+                reader.readAsDataURL(fileInput);
+            } else {
+                finalizeSubmission(imgUrlInput);
+            }
+        }
+        function closeCreatorWaModal() { document.getElementById('creator-wa-modal').classList.add('hidden'); }
+
+        function triggerProductMagicWand(x, y) {
+            RoyalAudio.playMagicWandSpell();
+            const cx = x || window.innerWidth / 2;
+            const cy = y || window.innerHeight / 2;
+            triggerMagicBurst(cx, cy, 55, true);
+            const overlay = document.getElementById('magic-wand-celebration');
+            const wand = document.getElementById('wand-sprite');
+            if (overlay && wand) {
+                overlay.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    wand.classList.remove('scale-0', '-rotate-45');
+                    wand.classList.add('scale-125', 'rotate-12');
+                });
+                setTimeout(() => {
+                    wand.classList.remove('scale-125', 'rotate-12');
+                    wand.classList.add('scale-0', '-rotate-45');
+                    setTimeout(() => overlay.classList.add('hidden'), 400);
+                }, 850);
+            }
+        }
+
+        function addToPotli(id, ev) {
+            const item = creations.find(c => c.id === id);
+            if (!item) return;
+            const x = ev && ev.clientX ? ev.clientX : window.innerWidth / 2;
+            const y = ev && ev.clientY ? ev.clientY : window.innerHeight / 2;
+            triggerProductMagicWand(x, y);
+            const found = potli.find(p => p.id === id);
+            if (found) found.qty += 1; else potli.push({ ...item, qty: 1 });
+            saveAll(); updatePotliUI(); showToast(`🪄 "${item.title}" Potli mein rakh liya gaya! ✨`);
+        }
+
+        function changePotliQty(id, delta) {
+            const idx = potli.findIndex(p => p.id === id);
+            if (idx > -1) { potli[idx].qty += delta; if (potli[idx].qty <= 0) potli.splice(idx, 1); }
+            saveAll(); updatePotliUI();
+        }
+
+        function updatePotliUI() {
+            const totalItems = potli.reduce((s, i) => s + i.qty, 0), totalCost = potli.reduce((s, i) => s + (i.price * i.qty), 0);
+            document.getElementById('potli-count').textContent = totalItems;
+            document.getElementById('potli-total').textContent = `₹${totalCost.toLocaleString('en-IN')}`;
+            document.getElementById('potli-checkout-btn').disabled = potli.length === 0;
+            const listEl = document.getElementById('potli-items');
+            if (potli.length === 0) { listEl.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center py-12"><span class="text-4xl">🛍️</span><p class="font-serif font-bold text-lg mt-2">Aapki Potli Khali Hai</p></div>`; return; }
+            listEl.innerHTML = potli.map(item => `
+                <div class="p-4 rounded-2xl bg-white border border-haldi/35 flex items-center justify-between gap-3 shadow-sm">
+                    <div class="flex-1"><h4 class="font-serif font-bold text-sm">${escapeHTML(item.title)}</h4><p class="text-xs font-bold text-sindoor">₹${Number(item.price).toLocaleString('en-IN')}</p></div>
+                    <div class="flex items-center gap-2 bg-cream rounded-full px-2 py-1 border border-haldi/40">
+                        <button onclick="changePotliQty('${escapeHTML(item.id)}', -1)" class="w-6 h-6 font-bold text-xs">-</button>
+                        <span class="text-xs font-bold px-1">${item.qty}</span>
+                        <button onclick="changePotliQty('${escapeHTML(item.id)}', 1)" class="w-6 h-6 font-bold text-xs">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function togglePotli(open) {
+            const drawer = document.getElementById('potli-drawer');
+            if (open) { updatePotliUI(); drawer.classList.remove('hidden'); } else drawer.classList.add('hidden');
+        }
+
+        function togglePaymentDetails(mode) {
+            document.getElementById('pay-box-upi').classList.toggle('hidden', mode !== 'upi');
+            document.getElementById('pay-box-bank').classList.toggle('hidden', mode === 'upi');
+        }
+
+        function openCheckoutModal() {
+            togglePotli(false);
+            const totalCost = potli.reduce((s, i) => s + (i.price * i.qty), 0);
+            document.getElementById('checkout-amount-badge').textContent = `₹${totalCost.toLocaleString('en-IN')}`;
+            document.getElementById('checkout-upi-id').textContent = storeConfig.upiId;
+            document.getElementById('checkout-bank-holder').textContent = storeConfig.bankHolder;
+            document.getElementById('checkout-bank-name').textContent = storeConfig.bankName;
+            document.getElementById('checkout-bank-acc').textContent = storeConfig.bankAcc;
+            document.getElementById('checkout-bank-ifsc').textContent = storeConfig.bankIfsc;
+
+            const upiUri = `upi://pay?pa=${encodeURIComponent(storeConfig.upiId)}&pn=${encodeURIComponent(storeConfig.brandName)}&am=${totalCost}&cu=INR`;
+            document.getElementById('upi-deep-link').href = upiUri;
+            document.getElementById('checkout-qr-img').src = storeConfig.qrDataUrl || `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(upiUri)}`;
+
+            document.getElementById('checkout-form-step').classList.remove('hidden');
+            document.getElementById('checkout-receipt-step').classList.add('hidden');
+            document.getElementById('checkout-modal').classList.remove('hidden');
+        }
+        function closeCheckoutModal() { document.getElementById('checkout-modal').classList.add('hidden'); }
+
+        function submitOrderToWhatsApp(e) {
+            e.preventDefault();
+            RoyalAudio.playTempleBell();
+            const name = document.getElementById('ord-name').value.trim();
+            const phone = document.getElementById('ord-phone').value.trim();
+            const addr = document.getElementById('ord-address').value.trim();
+            const pin = document.getElementById('ord-pin').value.trim();
+            const utr = document.getElementById('ord-utr').value.trim() || 'Pending / Screenshot on WA';
+            const payMode = document.querySelector('input[name="pay-mode"]:checked').value;
+            const giftNote = document.getElementById('gift-note').value.trim();
+
+            const now = new Date();
+            const dateWithYear = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+            const purchaseTime = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+            const orderNo = 'ORD-' + Math.floor(1000 + Math.random() * 9000);
+            const totalCost = potli.reduce((s, i) => s + (i.price * i.qty), 0);
+            const totalQty = potli.reduce((s, i) => s + i.qty, 0);
+
+            const itemsSummary = potli.map((item, idx) => `${idx + 1}. ${item.title} (x${item.qty}) = ₹${(item.price * item.qty).toLocaleString('en-IN')}`).join(' | ');
+            const itemsMultiline = potli.map((item, idx) => `${idx + 1}. ${item.title} x${item.qty} = ₹${(item.price * item.qty).toLocaleString('en-IN')}`).join('\n');
+
+            ordersHistory.unshift({ orderId: orderNo, customerName: name, phone, address: `${addr} - ${pin}`, date: dateWithYear, time: purchaseTime, items: itemsSummary, totalItems: totalQty, amount: totalCost, paymentMode: payMode, utr, status: 'Order Confirmed & Crafting Started 🪔' });
+
+            if (storeConfig.customerSheetUrl) {
+                fetch(storeConfig.customerSheetUrl, {
+                    method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        type: 'CUSTOMER_ORDER',
+                        orderId: orderNo,
+                        customerName: name,
+                        phone: phone,
+                        address: `${addr} - ${pin}`,
+                        purchaseDateWithYear: dateWithYear,
+                        purchaseTime: purchaseTime,
+                        year: now.getFullYear(),
+                        itemsList: itemsSummary,
+                        totalItemsCount: totalQty,
+                        totalAmount: totalCost,
+                        paymentMode: payMode,
+                        utrNumber: utr,
+                        giftNote: giftNote
+                    })
+                }).catch(() => {});
+            }
+
+            const receipt = `🪔 *NAYA ORDER — ${storeConfig.brandName}* 🪔\n━━━━━━━━━━━━━━━━━━━━\n*Tracking ID:* #${orderNo}\n*Date & Time:* ${dateWithYear}, ${purchaseTime}\n*Customer:* ${name}\n*Phone:* ${phone}\n*Address:* ${addr} - ${pin}\n*Payment:* ${payMode} (Ref: ${utr})\n${giftNote ? `*Gift Note:* "${giftNote}"\n` : ''}━━━━━━━━━━━━━━━━━━━━\n*ITEMS (${totalQty}):*\n${itemsMultiline}\n━━━━━━━━━━━━━━━━━━━━\n*TOTAL AMOUNT:* ₹${totalCost.toLocaleString('en-IN')}`;
+
+            document.getElementById('generated-track-id').textContent = `#${orderNo}`;
+            document.getElementById('wa-receipt-box').textContent = receipt;
+            document.getElementById('wa-direct-btn').href = `https://wa.me/${storeConfig.whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(receipt)}`;
+
+            document.getElementById('checkout-form-step').classList.add('hidden');
+            document.getElementById('checkout-receipt-step').classList.remove('hidden');
+
+            potli = []; saveAll(); updatePotliUI();
+        }
+
+        function copyTextValue(elId, msg) {
+            const text = document.getElementById(elId).textContent;
+            if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => showToast(msg));
+        }
+        function copyOrderReceipt() { copyTextValue('wa-receipt-box', 'Order parchi copy ho gayi! 📋'); }
+
+        function openTrackerModal() {
+            document.getElementById('tracker-modal').classList.remove('hidden');
+            if (ordersHistory.length > 0) { document.getElementById('track-input').value = ordersHistory[0].orderId; searchOrderTracking(); }
+        }
+        function closeTrackerModal() { document.getElementById('tracker-modal').classList.add('hidden'); }
+
+        function searchOrderTracking() {
+            const q = document.getElementById('track-input').value.trim().replace('#', '').toUpperCase();
+            const resBox = document.getElementById('tracker-result');
+            if (!q) return;
+            const found = ordersHistory.find(o => o.orderId.toUpperCase() === q || o.phone.includes(q));
+            if (!found) { resBox.innerHTML = `<div class="p-4 rounded-2xl bg-rosepetal/50 text-center text-xs text-sindoor font-bold">❌ Koi order nahi mila. Sahi Order ID ya Mobile Number daalein.</div>`; return; }
+            resBox.innerHTML = `
+                <div class="p-4 rounded-2xl bg-white border-2 border-peacock/40 space-y-2 text-xs">
+                    <div class="flex items-center justify-between border-b border-haldi/30 pb-2">
+                        <span class="font-mono font-extrabold text-sm text-peacock">#${escapeHTML(found.orderId)}</span>
+                        <span class="px-2.5 py-1 rounded-full bg-green-100 text-green-800 font-bold text-[11px]">${escapeHTML(found.status)}</span>
+                    </div>
+                    <p><strong>Customer:</strong> ${escapeHTML(found.customerName)}</p>
+                    <p><strong>Date & Time:</strong> ${escapeHTML(found.date)} at ${escapeHTML(found.time)}</p>
+                    <p><strong>Items:</strong> ${escapeHTML(found.items)}</p>
+                    <p><strong>Amount:</strong> <span class="font-bold text-sindoor">₹${Number(found.amount).toLocaleString('en-IN')}</span></p>
+                </div>
+            `;
+        }
+
+        function openOwnerModal() {
+            document.getElementById('set-brand-name').value = storeConfig.brandName;
+            document.getElementById('set-brand-tagline').value = storeConfig.tagline;
+            document.getElementById('owner-phone-input').value = storeConfig.whatsappNumber;
+            document.getElementById('set-admin-pin').value = storeConfig.adminPin;
+            document.getElementById('set-support-phone').value = storeConfig.supportPhone || storeConfig.whatsappNumber;
+            document.getElementById('set-support-email').value = storeConfig.supportEmail || 'support@garud008.in';
+            document.getElementById('set-support-hours').value = storeConfig.supportHours || '24×7 Live';
+            document.getElementById('set-upi-id').value = storeConfig.upiId;
+            document.getElementById('set-bank-holder').value = storeConfig.bankHolder;
+            document.getElementById('set-bank-name').value = storeConfig.bankName;
+            document.getElementById('set-bank-acc').value = storeConfig.bankAcc;
+            document.getElementById('set-bank-ifsc').value = storeConfig.bankIfsc;
+            document.getElementById('set-customer-sheet').value = storeConfig.customerSheetUrl || '';
+            document.getElementById('set-seller-sheet').value = storeConfig.sellerSheetUrl || '';
+            renderAdminProductList(); renderAdminOrdersList();
+            document.getElementById('owner-modal').classList.remove('hidden');
+        }
+        function closeOwnerModal() { document.getElementById('owner-modal').classList.add('hidden'); }
+
+        function switchAdminTab(tab) {
+            ['brand', 'payment', 'sheets', 'orders', 'products'].forEach(t => {
+                document.getElementById(`admin-panel-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`admin-tab-${t}`);
+                btn.classList.remove('bg-espresso', 'text-haldi'); btn.classList.add('bg-cream', 'text-espresso');
+            });
+            document.getElementById(`admin-panel-${tab}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`admin-tab-${tab}`);
+            activeBtn.classList.remove('bg-cream', 'text-espresso'); activeBtn.classList.add('bg-espresso', 'text-haldi');
+        }
+
+        function handleLogoUpload(e) {
+            const file = e.target.files[0]; if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => { storeConfig.logoDataUrl = ev.target.result; saveAll(); applyBrandAssets(); showToast('Logo updated! ✨'); };
+            reader.readAsDataURL(file);
+        }
+        function handleQrUpload(e) {
+            const file = e.target.files[0]; if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => { storeConfig.qrDataUrl = ev.target.result; saveAll(); showToast('Custom QR uploaded! 📱'); };
+            reader.readAsDataURL(file);
+        }
+
+        function saveOwnerSettings() {
+            storeConfig.brandName = document.getElementById('set-brand-name').value.trim() || storeConfig.brandName;
+            storeConfig.tagline = document.getElementById('set-brand-tagline').value.trim() || storeConfig.tagline;
+            const rawPhone = document.getElementById('owner-phone-input').value.trim().replace(/\D/g, '');
+            if (rawPhone.length >= 10) storeConfig.whatsappNumber = rawPhone.startsWith('91') ? rawPhone : '91' + rawPhone;
+            storeConfig.adminPin = document.getElementById('set-admin-pin').value.trim() || DEFAULT_PIN;
+            storeConfig.supportPhone = document.getElementById('set-support-phone').value.trim() || storeConfig.whatsappNumber;
+            storeConfig.supportEmail = document.getElementById('set-support-email').value.trim() || 'support@garud008.in';
+            storeConfig.supportHours = document.getElementById('set-support-hours').value.trim() || '24×7 Live';
+            storeConfig.upiId = document.getElementById('set-upi-id').value.trim() || storeConfig.upiId;
+            storeConfig.bankHolder = document.getElementById('set-bank-holder').value.trim() || storeConfig.bankHolder;
+            storeConfig.bankName = document.getElementById('set-bank-name').value.trim() || storeConfig.bankName;
+            storeConfig.bankAcc = document.getElementById('set-bank-acc').value.trim() || storeConfig.bankAcc;
+            storeConfig.bankIfsc = document.getElementById('set-bank-ifsc').value.trim() || storeConfig.bankIfsc;
+            storeConfig.customerSheetUrl = document.getElementById('set-customer-sheet').value.trim();
+            storeConfig.sellerSheetUrl = document.getElementById('set-seller-sheet').value.trim();
+            saveAll(); applyBrandAssets(); renderCreations(); showToast('Saari Settings Save Ho Gayi! ✅');
+        }
+
+        function renderAdminOrdersList() {
+            const box = document.getElementById('admin-orders-list');
+            if (ordersHistory.length === 0) { box.innerHTML = `<p class="text-xs text-espresso/60 text-center py-4">Abhi tak koi order nahi aaya hai.</p>`; return; }
+            box.innerHTML = ordersHistory.map((o, idx) => `
+                <div class="p-3 rounded-xl bg-white border border-haldi/40 text-xs space-y-1.5">
+                    <div class="flex justify-between font-bold"><span class="text-peacock">#${escapeHTML(o.orderId)} — ${escapeHTML(o.customerName)}</span><span class="text-sindoor">₹${o.amount}</span></div>
+                    <select onchange="updateOrderStatus(${idx}, this.value)" class="w-full px-2.5 py-1.5 rounded-lg bg-cream border border-haldi/40 text-xs font-bold">
+                        <option ${o.status.includes('Confirmed') ? 'selected' : ''}>Order Confirmed & Crafting Started 🪔</option>
+                        <option ${o.status.includes('Packed') ? 'selected' : ''}>Packed with Love 🎁</option>
+                        <option ${o.status.includes('Shipped') ? 'selected' : ''}>Shipped / Out for Delivery 🚚</option>
+                        <option ${o.status.includes('Delivered') ? 'selected' : ''}>Delivered Successfully ✅</option>
+                    </select>
+                </div>
+            `).join('');
+        }
+        function updateOrderStatus(idx, newStatus) { ordersHistory[idx].status = newStatus; saveAll(); showToast('Status Updated! 📦'); }
+
+        function adminAddProduct(e) {
+            e.preventDefault();
+            const title = document.getElementById('adm-title').value.trim(), price = parseInt(document.getElementById('adm-price').value, 10) || 499;
+            const filterCat = document.getElementById('adm-cat').value, hours = document.getElementById('adm-hours').value.trim() || 'Handcrafted';
+            const story = document.getElementById('adm-story').value.trim(), fileInput = document.getElementById('adm-img-file').files[0];
+            const finish = (img) => {
+                creations.unshift({ id: 'PRD-' + Math.floor(100 + Math.random() * 899), title, type: 'GARUD_ORIGINAL', categoryTag: filterCat === 'HOME_DECOR' ? 'Home & Mandap Decor' : 'Wearable Virasat', filterCat, artisan: storeConfig.brandName, city: 'India', hours, price, image: img, emotion: story.slice(0, 75) + '...', story });
+                saveAll(); renderCreations(); renderAdminProductList(); e.target.reset(); triggerProductMagicWand(window.innerWidth / 2, window.innerHeight / 2); showToast('🪄 Product Added! 🎉');
+            };
+            if (fileInput) { const reader = new FileReader(); reader.onload = (ev) => finish(ev.target.result); reader.readAsDataURL(fileInput); } else finish('');
+        }
+
+        function renderAdminProductList() {
+            const pendingBox = document.getElementById('admin-pending-box');
+            const pendingList = document.getElementById('admin-pending-list');
+            const badge = document.getElementById('pending-badge');
+
+            if (pendingSubmissions.length > 0) {
+                pendingBox.classList.remove('hidden');
+                badge.textContent = pendingSubmissions.length;
+                badge.classList.remove('hidden');
+                pendingList.innerHTML = pendingSubmissions.map(req => `
+                    <div class="p-3 rounded-2xl bg-white border border-sindoor/35 text-xs space-y-2 shadow-sm">
+                        <div class="flex items-center justify-between gap-2 border-b border-haldi/25 pb-1.5">
+                            <div class="flex items-center gap-2 min-w-0">
+                                ${req.image ? `<img src="${escapeHTML(req.image)}" class="w-11 h-11 rounded-lg object-cover border border-haldi/40 shrink-0">` : `<div class="w-11 h-11 rounded-lg bg-cream border border-dashed border-haldi flex items-center justify-center text-base shrink-0">🖼️</div>`}
+                                <div class="truncate">
+                                    <p class="font-bold text-espresso truncate">${escapeHTML(req.title)} <span class="text-sindoor">(₹${req.price})</span></p>
+                                    <p class="text-[10px] text-peacock font-semibold">${escapeHTML(req.artisan)} • ${escapeHTML(req.city)}</p>
+                                </div>
+                            </div>
+                            <label class="px-2.5 py-1 rounded-lg bg-peacock text-white text-[10px] font-bold cursor-pointer shrink-0 hover:bg-peacock/90">
+                                📷 Edit Photo
+                                <input type="file" accept="image/*" onchange="editPendingPhoto('${escapeHTML(req.id)}', event)" class="hidden">
+                            </label>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <div>
+                                <label class="block text-[10px] font-bold text-peacock uppercase">📖 Kahani (Edit Karein)</label>
+                                <textarea id="edit-kahani-${escapeHTML(req.id)}" rows="2" class="w-full px-2.5 py-1.5 rounded-lg bg-cream/70 border border-haldi/40 text-[11px] focus:outline-none focus:border-peacock">${escapeHTML(req.story || '')}</textarea>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-sindoor uppercase">📋 Description & Specification (Edit Karein)</label>
+                                <textarea id="edit-desc-${escapeHTML(req.id)}" rows="2" placeholder="Size, material, weight, specifications..." class="w-full px-2.5 py-1.5 rounded-lg bg-cream/70 border border-haldi/40 text-[11px] focus:outline-none focus:border-sindoor">${escapeHTML(req.description || '')}</textarea>
+                            </div>
+                        </div>
+
+                        <div class="pt-1 space-y-1.5">
+                            <input type="text" id="approver-name-${escapeHTML(req.id)}" placeholder="Approve/Reject karne wale agent ka naam (e.g. Rohan) *" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-peacock/40 text-[11px] font-semibold focus:outline-none focus:border-peacock">
+                            <input type="text" id="rej-reason-${escapeHTML(req.id)}" placeholder="Reject karne ka reason likhein (Reject ke liye zaroori *)..." class="w-full px-2.5 py-1.5 rounded-lg bg-cream border border-sindoor/40 text-[11px] focus:outline-none focus:border-sindoor">
+                            <div class="flex gap-2">
+                                <button onclick="approvePendingProduct('${escapeHTML(req.id)}')" class="flex-1 py-1.5 rounded-lg bg-green-600 text-white font-bold hover:bg-green-700">✅ Save Edits & Approve Live</button>
+                                <button onclick="rejectPendingProduct('${escapeHTML(req.id)}')" class="px-3 py-1.5 rounded-lg bg-red-600 text-white font-bold hover:bg-red-700">❌ Reject</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                pendingBox.classList.add('hidden');
+                badge.classList.add('hidden');
+            }
+
+            document.getElementById('admin-product-list').innerHTML = creations.map(p => `
+                <div class="flex items-center justify-between p-2 rounded-xl bg-white border border-haldi/30 text-xs">
+                    <span class="font-bold truncate pr-2">${escapeHTML(p.title)} (₹${p.price})</span>
+                    <button onclick="adminDeleteProduct('${escapeHTML(p.id)}')" class="px-2 py-1 rounded bg-red-100 text-red-700 font-bold">Delete</button>
+                </div>
+            `).join('');
+        }
+
+        function syncSellerDecisionToSheet(requestId, statusText, reasonText, agentName) {
+            if (!storeConfig.sellerSheetUrl) return;
+            fetch(storeConfig.sellerSheetUrl, {
+                method: 'POST', mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    type: 'SELLER_DECISION',
+                    requestId: requestId,
+                    approvalStatus: statusText,
+                    rejectionReason: reasonText,
+                    approvedBy: agentName
+                })
+            }).catch(() => {});
+        }
+
+        function editPendingPhoto(id, ev) {
+            const file = ev.target.files[0];
+            if (!file) return;
+            const item = pendingSubmissions.find(r => r.id === id);
+            if (!item) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                item.image = e.target.result;
+                saveAll();
+                renderAdminProductList();
+                showToast('🖼️ Pending product ki photo update ho gayi!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function approvePendingProduct(id) {
+            const agentInput = document.getElementById('approver-name-' + id);
+            const agentName = agentInput ? agentInput.value.trim() : '';
+            if (!agentName || agentName.length < 2) {
+                if (agentInput) {
+                    agentInput.focus();
+                    agentInput.classList.add('ring-2', 'ring-red-600');
+                }
+                showToast('⚠️ Approve karne se pehle Agent/Reviewer ka naam likhna zaroori hai!');
+                return;
+            }
+
+            const idx = pendingSubmissions.findIndex(r => r.id === id);
+            if (idx === -1) return;
+            const approved = pendingSubmissions.splice(idx, 1)[0];
+            const origReqId = approved.id;
+
+            const kahaniEl = document.getElementById('edit-kahani-' + id);
+            const descEl = document.getElementById('edit-desc-' + id);
+            if (kahaniEl && kahaniEl.value.trim()) {
+                approved.story = kahaniEl.value.trim();
+                approved.emotion = approved.story.slice(0, 75) + (approved.story.length > 75 ? '...' : '');
+            }
+            if (descEl) {
+                approved.description = descEl.value.trim();
+            }
+
+            approved.id = 'SB-' + Math.floor(300 + Math.random() * 699);
+            approved.approvedBy = agentName;
+            creations.unshift(approved);
+            saveAll();
+            renderCreations();
+            renderAdminProductList();
+            syncSellerDecisionToSheet(origReqId, 'Approved ✅', '-', 'Approved by ' + agentName);
+            triggerProductMagicWand(window.innerWidth / 2, window.innerHeight / 2);
+            showToast(`✅ Edited & Approved by ${agentName}! Product Gallery mein live ho gaya.`);
+        }
+
+        function rejectPendingProduct(id) {
+            const agentInput = document.getElementById('approver-name-' + id);
+            const agentName = agentInput ? agentInput.value.trim() : '';
+            if (!agentName || agentName.length < 2) {
+                if (agentInput) {
+                    agentInput.focus();
+                    agentInput.classList.add('ring-2', 'ring-red-600');
+                }
+                showToast('⚠️ Reject karne se pehle Agent/Reviewer ka naam likhna zaroori hai!');
+                return;
+            }
+
+            const reasonInput = document.getElementById('rej-reason-' + id);
+            const reason = reasonInput ? reasonInput.value.trim() : '';
+            if (!reason || reason.length < 3) {
+                if (reasonInput) {
+                    reasonInput.focus();
+                    reasonInput.classList.add('ring-2', 'ring-red-600');
+                }
+                showToast('⚠️ Reject karne se pehle Reason likhna zaroori hai!');
+                return;
+            }
+
+            pendingSubmissions = pendingSubmissions.filter(r => r.id !== id);
+            saveAll();
+            renderAdminProductList();
+            syncSellerDecisionToSheet(id, 'Rejected by ' + agentName + ' ❌', reason, 'Rejected by ' + agentName);
+            showToast(`❌ Rejected by ${agentName} — Details Google Sheet mein save ho gayi!`);
+        }
+        function adminDeleteProduct(id) { creations = creations.filter(c => c.id !== id); saveAll(); renderCreations(); renderAdminProductList(); showToast('Deleted.'); }
+
+        function showToast(msg) {
+            const t = document.getElementById('pookie-toast'); document.getElementById('toast-text').textContent = msg;
+            t.classList.remove('opacity-0', 'translate-y-4'); setTimeout(() => t.classList.add('opacity-0', 'translate-y-4'), 2800);
+        }
+
+        function initMarigoldPetals() {
+            const canvas = document.getElementById('petal-canvas'), ctx = canvas.getContext('2d'); let petals = [];
+            function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+            window.addEventListener('resize', resize); resize();
+            const colors = ['#F59E0B', '#FBBF24', '#D94E67', '#F97316'];
+            for (let i = 0; i < 24; i++) petals.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, size: Math.random() * 5 + 4, speedY: Math.random() * 0.8 + 0.35, speedX: (Math.random() - 0.5) * 0.6, angle: Math.random() * Math.PI * 2, spin: (Math.random() - 0.5) * 0.03, color: colors[Math.floor(Math.random() * colors.length)] });
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                if (petalsRunning) {
+                    petals.forEach(p => {
+                        p.y += p.speedY; p.x += p.speedX + Math.sin(p.angle) * 0.3; p.angle += p.spin;
+                        if (p.y > canvas.height) { p.y = -10; p.x = Math.random() * canvas.width; }
+                        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle); ctx.beginPath();
+                        ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+                        ctx.fillStyle = p.color; ctx.globalAlpha = 0.55; ctx.fill(); ctx.restore();
+                    });
+                }
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        // ==========================================================
+        // 24*7 HELP WIDGET (AI SAHAYAK BOT + HUMAN SUPPORT)
+        // ==========================================================
+        function toggleHelpWidget() {
+            const panel = document.getElementById('help-widget-panel');
+            panel.classList.toggle('hidden');
+            if (!panel.classList.contains('hidden')) {
+                RoyalAudio.playSparkleChime();
+                syncSupportContactLinks();
+            }
+        }
+
+        function switchHelpTab(tab) {
+            const aiBody = document.getElementById('help-body-ai');
+            const humanBody = document.getElementById('help-body-human');
+            const aiBtn = document.getElementById('help-tab-ai');
+            const humanBtn = document.getElementById('help-tab-human');
+
+            if (tab === 'ai') {
+                aiBody.classList.remove('hidden');
+                humanBody.classList.add('hidden');
+                aiBtn.className = 'py-2 rounded-xl text-xs font-bold bg-sindoor text-white shadow-sm transition';
+                humanBtn.className = 'py-2 rounded-xl text-xs font-bold bg-white text-espresso border border-haldi/30 transition';
+            } else {
+                aiBody.classList.add('hidden');
+                humanBody.classList.remove('hidden');
+                humanBtn.className = 'py-2 rounded-xl text-xs font-bold bg-peacock text-white shadow-sm transition';
+                aiBtn.className = 'py-2 rounded-xl text-xs font-bold bg-white text-espresso border border-haldi/30 transition';
+            }
+        }
+
+        function appendBotMessage(sender, htmlText) {
+            const box = document.getElementById('ai-chat-messages');
+            const div = document.createElement('div');
+            if (sender === 'user') {
+                div.className = 'p-2.5 rounded-2xl rounded-tr-none bg-sindoor text-white ml-8 shadow-sm';
+                div.textContent = htmlText;
+            } else {
+                div.className = 'p-3 rounded-2xl rounded-tl-none bg-white border border-haldi/35 text-espresso mr-4 shadow-sm leading-relaxed';
+                div.innerHTML = htmlText;
+            }
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function generateSmartAiReply(query) {
+            const q = query.toLowerCase();
+
+            // Check if user entered an Order ID like ORD-1234
+            const ordMatch = query.match(/ord[-\s]?(\d{3,5})/i);
+            if (ordMatch) {
+                const searchId = 'ORD-' + ordMatch[1];
+                const found = ordersHistory.find(o => o.orderId.toUpperCase() === searchId);
+                if (found) {
+                    return `📦 <strong>Order #${escapeHTML(found.orderId)} mil gaya!</strong><br>• <strong>Status:</strong> ${escapeHTML(found.status)}<br>• <strong>Items:</strong> ${escapeHTML(found.items)}<br>• <strong>Amount:</strong> ₹${found.amount}`;
+                }
+                return `🔍 Mujhe <strong>#${searchId}</strong> is device par nahi mila. Kripya upar <strong>"Track Order"</strong> button par click karein ya Human Support se poochein.`;
+            }
+
+            if (q.includes('track') || q.includes('status') || q.includes('kaha') || q.includes('order')) {
+                return `📦 Apna order track karne ke liye upar navbar mein <strong>"📦 Track"</strong> button par click karein aur apni <strong>Order ID (e.g. ORD-4521)</strong> ya Mobile Number daalein!`;
+            }
+            if (q.includes('pay') || q.includes('upi') || q.includes('qr') || q.includes('bank') || q.includes('cod')) {
+                return `💳 Hum <strong>UPI / QR Scan</strong> (<code>${escapeHTML(storeConfig.upiId)}</code>) aur <strong>Bank Transfer (IMPS/NEFT)</strong> accept karte hain. Checkout ke waqt QR scan karke payment UTR daalein aur WhatsApp par screenshot bhej dein.`;
+            }
+            if (q.includes('deliver') || q.includes('shipping') || q.includes('time') || q.includes('din')) {
+                return `🚚 Har product haath se banta hai! Crafting aur dispatch mein <strong>3 se 5 working days</strong> lagte hain, aur all-India delivery <strong>5-7 din</strong> mein ho jati hai.`;
+            }
+            if (q.includes('sell') || q.includes('bech') || q.includes('karigar') || q.includes('list')) {
+                return `🎨 Aap apna handmade product bilkul free mein list kar sakte hain! Niche <strong>"Apni Creation List Karein"</strong> form bharein — hamari team verify karke use gallery mein live kar degi.`;
+            }
+            if (q.includes('return') || q.includes('refund') || q.includes('damage') || q.includes('toot')) {
+                return `🛡️ Agar parcel damaged mile toh delivery ke 24 ghante ke andar unboxing video ke saath <strong>Human Support</strong> tab mein message karein — hum free replacement denge!`;
+            }
+            if (q.includes('human') || q.includes('agent') || q.includes('baat') || q.includes('call') || q.includes('owner')) {
+                setTimeout(() => switchHelpTab('human'), 900);
+                return `👨‍💼 Bilkul! Main aapko abhi <strong>Human Support</strong> tab par le ja raha hoon jahan se aap seedha hamari team se WhatsApp ya Call par baat kar sakte hain.`;
+            }
+            return `🪔 Main aapki madad ke liye hoon! Aap mujhse <strong>Order ID (jaise ORD-1234)</strong>, <strong>Payment/UPI</strong>, <strong>Delivery</strong>, ya <strong>Return</strong> ke baare mein pooch sakte hain — ya upar <strong>"Human Support"</strong> tab par click karke seedha team se baat karein.`;
+        }
+
+        function askQuickBot(question) {
+            appendBotMessage('user', question);
+            RoyalAudio.playSparkleChime();
+            setTimeout(() => {
+                appendBotMessage('bot', generateSmartAiReply(question));
+            }, 350);
+        }
+
+        function handleAiChatSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('ai-chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+            input.value = '';
+            askQuickBot(text);
+        }
+
+        function openSupportModal(tabMode = 'human') {
+            const panel = document.getElementById('help-widget-panel');
+            panel.classList.remove('hidden');
+            syncSupportContactLinks();
+            switchHelpTab(tabMode);
+            RoyalAudio.playSparkleChime();
+        }
+
+        function syncSupportContactLinks() {
+            const cleanPhone = (storeConfig.supportPhone || storeConfig.whatsappNumber).replace(/\D/g, '');
+            const callEl = document.getElementById('human-call-link');
+            const emailEl = document.getElementById('human-email-link');
+            const hoursEl = document.getElementById('support-hours-badge');
+            if (callEl) callEl.href = 'tel:+' + cleanPhone;
+            if (emailEl) emailEl.href = 'mailto:' + (storeConfig.supportEmail || 'support@garud008.in');
+            if (hoursEl) hoursEl.textContent = storeConfig.supportHours || '24×7 Live';
+        }
+
+        function connectHumanWhatsApp() {
+            const name = document.getElementById('human-help-name').value.trim() || 'Customer';
+            const ordId = document.getElementById('human-help-order') ? document.getElementById('human-help-order').value.trim() : '';
+            const issue = document.getElementById('human-help-issue').value.trim() || 'Mujhe help chahiye.';
+            const cleanOwner = (storeConfig.supportPhone || storeConfig.whatsappNumber).replace(/\D/g, '');
+            const msg = `🎧 *CUSTOMER SUPPORT — ${storeConfig.brandName}* 🎧\n*Naam:* ${name}\n${ordId ? `*Order ID:* ${ordId}\n` : ''}*Sawal / Issue:* ${issue}\n\nKripya jaldi madad karein!`;
+            window.open(`https://wa.me/${cleanOwner}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function togglePetals() { petalsRunning = !petalsRunning; showToast(petalsRunning ? 'Genda Phool On 🌼' : 'Genda Phool Off'); }
+    </script>
+
+    <!-- MAGIC WAND PRODUCT-ADD CELEBRATION OVERLAY -->
+    <div id="magic-wand-celebration" class="fixed inset-0 pointer-events-none z-50 hidden flex items-center justify-center">
+        <div id="wand-sprite" class="text-6xl sm:text-7xl drop-shadow-[0_0_25px_rgba(245,158,11,0.9)] transition-all duration-700 transform scale-0 -rotate-45">
+            🪄
+        </div>
+    </div>
+
+
+    <!-- ========================================================== -->
+    <!-- 24*7 HELP & SUPPORT WIDGET (AI BOT + HUMAN SUPPORT)        -->
+    <!-- ========================================================== -->
+    <button onclick="toggleHelpWidget()" id="help-float-btn" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center gap-1.5 sm:gap-2 px-3.5 py-3 sm:px-4 sm:py-3.5 rounded-full bg-gradient-to-r from-peacock to-espresso text-ivory border-2 border-haldi shadow-2xl hover:scale-105 transition cursor-pointer">
+        <span class="text-lg">🎧</span>
+        <span class="font-bold text-xs sm:text-sm tracking-wide">24×7 Help</span>
+        <span class="w-2.5 h-2.5 rounded-full bg-green-400 animate-ping"></span>
+    </button>
+
+    <div id="help-widget-panel" class="fixed bottom-20 sm:bottom-24 right-3 left-3 sm:left-auto sm:right-6 z-50 hidden w-auto sm:w-full sm:max-w-sm bg-ivory border-2 border-haldi rounded-[24px] sm:rounded-[28px] shadow-2xl overflow-hidden flex flex-col max-h-[78dvh]">
+        <!-- Header -->
+        <div class="p-4 bg-gradient-to-r from-peacock to-espresso text-ivory flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-full bg-haldi text-espresso font-extrabold flex items-center justify-center text-base">🪔</div>
+                <div>
+                    <h4 class="font-serif font-extrabold text-sm leading-tight"><span data-brand-name>GARUD_008</span> 24×7 Sahayata</h4>
+                    <p class="text-[10px] text-haldi font-semibold">AI Bot Instant Help • Human Team Online</p>
+                </div>
+            </div>
+            <button onclick="toggleHelpWidget()" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold">✕</button>
+        </div>
+
+        <!-- Mode Switch Tabs: AI Bot vs Human Support -->
+        <div class="grid grid-cols-2 bg-cream border-b border-haldi/30 p-1.5 gap-1.5">
+            <button onclick="switchHelpTab('ai')" id="help-tab-ai" class="py-2 rounded-xl text-xs font-bold bg-sindoor text-white shadow-sm transition">
+                🤖 AI Sahayak Bot
+            </button>
+            <button onclick="switchHelpTab('human')" id="help-tab-human" class="py-2 rounded-xl text-xs font-bold bg-white text-espresso border border-haldi/30 transition">
+                👨‍💼 Human Support
+            </button>
+        </div>
+
+        <!-- TAB 1: SMART AI CHATBOT -->
+        <div id="help-body-ai" class="flex flex-col h-80">
+            <div id="ai-chat-messages" class="flex-1 p-3.5 overflow-y-auto space-y-2.5 text-xs bg-ivory/70">
+                <div class="p-3 rounded-2xl rounded-tl-none bg-white border border-haldi/35 text-espresso shadow-sm">
+                    Namaste! Main <strong data-brand-name>GARUD_008</strong> ka 24×7 AI Sahayak hoon ✨<br>
+                    Aap mujhse <strong>Order Tracking, Payment (UPI/Bank), Delivery, Custom Order</strong> ya <strong>Apna Hunar Bechne</strong> ke baare mein kuch bhi pooch sakte hain!
+                </div>
+            </div>
+
+            <!-- Quick Question Chips -->
+            <div class="px-3 py-2 bg-cream/80 border-t border-haldi/25 flex gap-1.5 overflow-x-auto no-scrollbar">
+                <button onclick="askQuickBot('Order track kaise karein?')" class="shrink-0 px-2.5 py-1 rounded-full bg-white border border-haldi/40 text-[10px] font-bold text-peacock hover:bg-peacock hover:text-white transition">📦 Track Order</button>
+                <button onclick="askQuickBot('Payment kaise karna hai?')" class="shrink-0 px-2.5 py-1 rounded-full bg-white border border-haldi/40 text-[10px] font-bold text-sindoor hover:bg-sindoor hover:text-white transition">💳 Payment Help</button>
+                <button onclick="askQuickBot('Delivery kitne din mein hoti hai?')" class="shrink-0 px-2.5 py-1 rounded-full bg-white border border-haldi/40 text-[10px] font-bold text-espresso hover:bg-espresso hover:text-haldi transition">🚚 Delivery Time</button>
+                <button onclick="askQuickBot('Apna product kaise bechein?')" class="shrink-0 px-2.5 py-1 rounded-full bg-white border border-haldi/40 text-[10px] font-bold text-amber-900 hover:bg-haldi transition">🎨 Sell With Us</button>
+            </div>
+
+            <!-- Chat Input -->
+            <form onsubmit="handleAiChatSubmit(event)" class="p-2.5 bg-white border-t border-haldi/30 flex gap-2">
+                <input type="text" id="ai-chat-input" placeholder="Apna sawal likhein..." class="flex-1 px-3 py-2 rounded-xl bg-cream/60 border border-haldi/40 text-xs focus:outline-none focus:border-sindoor">
+                <button type="submit" class="px-3.5 py-2 rounded-xl bg-sindoor text-white font-bold text-xs">Send</button>
+            </form>
+        </div>
+
+        <!-- TAB 2: DIRECT HUMAN CUSTOMER SUPPORT -->
+        <div id="help-body-human" class="hidden p-4 space-y-3 bg-ivory h-80 overflow-y-auto">
+            <div class="p-3 rounded-2xl bg-cream border border-haldi/40 space-y-1">
+                <div class="flex items-center justify-between">
+                    <p class="text-xs font-extrabold text-espresso">👨‍💼 Customer Support Team</p>
+                    <span id="support-hours-badge" class="px-2 py-0.5 rounded-full bg-green-100 text-green-800 text-[10px] font-bold">24×7 Live</span>
+                </div>
+                <p class="text-[11px] text-espresso/75 leading-relaxed">Order, payment, return ya custom request ke liye hamari team se seedha sampark karein.</p>
+            </div>
+
+            <form onsubmit="event.preventDefault(); connectHumanWhatsApp();" class="space-y-2">
+                <input type="text" id="human-help-name" required placeholder="Aapka Naam *" class="w-full px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs">
+                <input type="text" id="human-help-order" placeholder="Order ID (Optional, e.g. ORD-1234)" class="w-full px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs">
+                <textarea id="human-help-issue" rows="2" required placeholder="Apni problem ya sawal likhein *" class="w-full px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs"></textarea>
+                <button type="submit" class="w-full py-2.5 px-4 rounded-full bg-[#25D366] hover:bg-[#1fb858] text-white font-bold text-xs shadow-md flex items-center justify-center gap-2 transition">
+                    <span>💬 WhatsApp Par Live Human Chat</span><span>↗</span>
+                </button>
+            </form>
+
+            <div class="pt-2 border-t border-haldi/30 grid grid-cols-2 gap-2 text-xs">
+                <a id="human-call-link" href="tel:+919876543210" class="py-2 px-3 rounded-full bg-espresso text-haldi font-bold text-[11px] text-center">📞 Call Support</a>
+                <a id="human-email-link" href="mailto:support@garud008.in" class="py-2 px-3 rounded-full bg-white border border-haldi/50 text-espresso font-bold text-[11px] text-center">✉️ Email Support</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
