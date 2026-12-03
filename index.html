@@ -2,16 +2,11 @@
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#C84B59">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="description" content="Handcrafted Luxury Artisan Marketplace & Heritage Boutique — Direct from Master Craftsmen.">
     <title>ARTISAN HAVELI | Royal Handcrafted Marketplace</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
@@ -25,85 +20,58 @@
                         pookie: ['"Kalam"', 'cursive'],
                         serif: ['"Playfair Display"', 'Georgia', 'serif'],
                         sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-                    },
-                    animation: {
-                        'float-slow': 'floatSlow 5s ease-in-out infinite',
-                        'wiggle': 'wiggle 3.5s ease-in-out infinite',
-                        'pulse-gold': 'pulseGold 2.5s infinite',
-                    },
-                    keyframes: {
-                        floatSlow: { '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' }, '50%': { transform: 'translateY(-10px) rotate(1.5deg)' } },
-                        wiggle: { '0%, 100%': { transform: 'rotate(-2deg)' }, '50%': { transform: 'rotate(2deg)' } },
-                        pulseGold: { '0%, 100%': { boxShadow: '0 0 0 0 rgba(217, 155, 38, 0.6)' }, '50%': { boxShadow: '0 0 0 14px rgba(217, 155, 38, 0)' } }
                     }
                 }
             }
         }
     </script>
-
     <style>
+        html, body { width: 100%; max-width: 100vw; overflow-x: hidden !important; margin: 0; padding: 0; position: relative; }
+        * { box-sizing: border-box; }
         body {
-            background-color: #FDF8F2; color: #1C1917; font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-            overflow-x: hidden;
+            background-color: #FDF8F2; color: #1C1917; font-family: 'Plus Jakarta Sans', sans-serif;
             background-image: radial-gradient(#D99B26 0.65px, transparent 0.65px), radial-gradient(#C84B59 0.5px, #FDF8F2 0.5px);
             background-size: 32px 32px; background-position: 0 0, 16px 16px;
         }
         #haveli-gate-overlay { position: fixed; inset: 0; z-index: 100; display: flex; overflow: hidden; transition: opacity 0.8s ease, visibility 0.8s ease; }
         #haveli-gate-overlay.gate-opened { pointer-events: none; opacity: 0; visibility: hidden; }
-        .gate-door { width: 50%; height: 100%; background: radial-gradient(circle at center, #291815 0%, #140B09 100%); border-bottom: 6px solid #D99B26; border-top: 6px solid #D99B26; transition: transform 1.4s cubic-bezier(0.77, 0, 0.175, 1); position: relative; display: flex; align-items: center; }
-        .gate-door-left { border-right: 3px solid #D99B26; justify-content: flex-end; box-shadow: inset -20px 0 50px rgba(0,0,0,0.8); }
-        .gate-door-right { border-left: 3px solid #D99B26; justify-content: flex-start; box-shadow: inset 20px 0 50px rgba(0,0,0,0.8); }
+        .gate-door { width: 50%; height: 100%; background: radial-gradient(circle at center, #291815 0%, #140B09 100%); border-top: 6px solid #D99B26; border-bottom: 6px solid #D99B26; transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1); display: flex; align-items: center; }
+        .gate-door-left { border-right: 3px solid #D99B26; justify-content: flex-end; }
+        .gate-door-right { border-left: 3px solid #D99B26; justify-content: flex-start; }
         .gate-opened .gate-door-left { transform: translateX(-100%); }
         .gate-opened .gate-door-right { transform: translateX(100%); }
         .garud-coin-ring { border-radius: 9999px; background: conic-gradient(from 135deg, #996515, #FDE68A, #D4AF37, #78350F, #D4AF37, #FFFBEB, #996515); padding: 3px; box-shadow: 0 10px 25px -5px rgba(212, 175, 55, 0.45); }
-        .garud-coin-inner { width: 100%; height: 100%; border-radius: 9999px; overflow: hidden; background-color: #070709; position: relative; }
-        .haveli-card { background: rgba(255, 255, 255, 0.96); border: 1.5px solid rgba(212, 175, 55, 0.35); transition: all 0.35s ease; }
-        .haveli-card:hover { transform: translateY(-6px); border-color: #D94E67; box-shadow: 0 22px 40px -12px rgba(217, 78, 103, 0.22); }
-        .btn-pookie { background: linear-gradient(135deg, #D94E67 0%, #B8334C 100%); color: #FFF9F2; box-shadow: 0 8px 20px -4px rgba(217, 78, 103, 0.45); transition: all 0.3s ease; }
-        .btn-pookie:hover { transform: translateY(-2px) scale(1.02); }
-        .jharokha-arch { border-radius: 999px 999px 28px 28px; }
-        body.magic-wand-active, body.magic-wand-active * {
-            cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'><text y='28' font-size='26'>🪄</text></svg>") 4 4, auto !important;
-        }
-        html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
-        button, a, input, select, textarea { touch-action: manipulation; }
+        .garud-coin-inner { width: 100%; height: 100%; border-radius: 9999px; overflow: hidden; background-color: #070709; }
+        .haveli-card { background: rgba(255, 255, 255, 0.96); border: 1.5px solid rgba(212, 175, 55, 0.35); transition: all 0.3s ease; }
+        .haveli-card:hover { transform: translateY(-5px); border-color: #D94E67; box-shadow: 0 20px 35px -10px rgba(217, 78, 103, 0.2); }
+        .btn-pookie { background: linear-gradient(135deg, #D94E67 0%, #B8334C 100%); color: #FFF9F2; box-shadow: 0 8px 20px -4px rgba(217, 78, 103, 0.45); transition: all 0.25s ease; }
+        .btn-pookie:hover { transform: translateY(-2px); }
+        .jharokha-arch { border-radius: 999px 999px 24px 24px; }
+        body.magic-wand-active, body.magic-wand-active * { cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'><text y='28' font-size='26'>🪄</text></svg>") 4 4, auto !important; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        @media (max-width: 640px) {
-            .jharokha-arch { border-radius: 999px 999px 20px 20px; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .animate-float-slow, .animate-wiggle, .animate-pulse-gold { animation: none !important; }
-        }
     </style>
 </head>
-<body class="font-sans antialiased">
+<body class="antialiased overflow-x-hidden w-full">
 
-    <!-- ROYAL HAVELI GATE -->
+    <!-- ROYAL GATE OVERLAY -->
     <div id="haveli-gate-overlay">
-        <div class="gate-door gate-door-left">
-            <div class="w-4 h-36 bg-gradient-to-b from-amber-300 via-haldi to-amber-700 rounded-l-full mr-3 shadow-lg border border-amber-200"></div>
-        </div>
-        <div class="gate-door gate-door-right">
-            <div class="w-4 h-36 bg-gradient-to-b from-amber-300 via-haldi to-amber-700 rounded-r-full ml-3 shadow-lg border border-amber-200"></div>
-        </div>
-        <div id="gate-center-badge" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center z-10 transition-opacity duration-500">
-            <div class="w-28 h-28 sm:w-32 sm:h-32 garud-coin-ring p-1 mb-5 animate-float-slow">
+        <div class="gate-door gate-door-left"><div class="w-3 sm:w-4 h-32 bg-gradient-to-b from-amber-300 via-haldi to-amber-700 rounded-l-full mr-2 border border-amber-200"></div></div>
+        <div class="gate-door gate-door-right"><div class="w-3 sm:w-4 h-32 bg-gradient-to-b from-amber-300 via-haldi to-amber-700 rounded-r-full ml-2 border border-amber-200"></div></div>
+        <div id="gate-center-badge" class="absolute inset-0 flex flex-col items-center justify-center p-5 text-center z-10 transition-opacity duration-500">
+            <div class="w-24 h-24 sm:w-28 sm:h-28 garud-coin-ring p-1 mb-4">
                 <div class="garud-coin-inner flex items-center justify-center">
-                    <img data-brand-logo src="" alt="Logo" class="w-full h-full object-cover rounded-full" style="display:none;"/>
-                    <div class="flex flex-col items-center justify-center text-haldi">
-                        <span class="text-3xl">🪔</span>
-                        <span data-brand-short class="font-serif font-extrabold text-sm tracking-widest mt-1">HAVELI</span>
-                    </div>
+                    <img data-brand-logo src="" alt="Logo" class="w-full h-full object-cover rounded-full hidden"/>
+                    <div class="flex flex-col items-center justify-center text-haldi"><span class="text-3xl">🪔</span><span data-brand-short class="font-serif font-extrabold text-xs tracking-widest mt-1">HAVELI</span></div>
                 </div>
             </div>
-            <span data-i18n="gateWelcome" class="font-pookie text-haldi text-lg sm:text-xl mb-1">✨ Welcome to the Royal Artisan Boutique ✨</span>
-            <h1 data-brand-name class="font-serif font-extrabold text-3xl sm:text-5xl text-ivory tracking-wide mb-3">ARTISAN HAVELI</h1>
-            <p data-i18n="gateSub" class="text-ivory/75 text-xs sm:text-sm max-w-md mb-8">Step inside our curated heritage gallery — greeted with a royal temple chime and marigold petals.</p>
-            <button onclick="openHaveliGate()" class="px-8 py-4 rounded-full bg-gradient-to-r from-amber-400 via-haldi to-amber-500 text-espresso font-extrabold text-sm sm:text-base tracking-wide shadow-2xl animate-pulse-gold hover:scale-105 transition cursor-pointer flex items-center gap-2.5">
+            <span data-i18n="gateWelcome" class="font-pookie text-haldi text-base sm:text-xl mb-1">✨ Welcome to the Royal Artisan Boutique ✨</span>
+            <h1 data-brand-name class="font-serif font-extrabold text-2xl sm:text-5xl text-ivory tracking-wide mb-3">ARTISAN HAVELI</h1>
+            <p data-i18n="gateSub" class="text-ivory/75 text-xs sm:text-sm max-w-md mb-6 px-2">Step inside our curated heritage gallery — greeted with a royal temple chime and marigold petals.</p>
+            <button onclick="openHaveliGate()" class="px-6 py-3.5 sm:px-8 sm:py-4 rounded-full bg-gradient-to-r from-amber-400 via-haldi to-amber-500 text-espresso font-extrabold text-xs sm:text-base shadow-2xl hover:scale-105 transition flex items-center gap-2">
                 <span data-i18n="gateBtn">🚪 Enter the Royal Boutique</span><span>✨</span>
             </button>
-            <button onclick="skipHaveliGate()" data-i18n="gateSkip" class="mt-4 text-xs text-ivory/55 hover:text-ivory underline">Enter Silently (Mute)</button>
+            <button onclick="skipHaveliGate()" data-i18n="gateSkip" class="mt-4 text-xs text-ivory/60 hover:text-ivory underline">Enter Silently (Mute)</button>
         </div>
     </div>
 
@@ -111,23 +79,21 @@
     <canvas id="magic-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
 
     <!-- NAVBAR -->
-    <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-haldi/35">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-16 sm:h-20 py-2 flex items-center justify-between gap-1.5 sm:gap-3">
-            <div onclick="handleSecretLogoTap()" class="flex items-center gap-2.5 sm:gap-3 group shrink-0 cursor-pointer select-none" title="Tap 5 times for Store Admin">
-                <div class="w-11 h-11 sm:w-12 sm:h-12 garud-coin-ring">
+    <header class="sticky top-0 z-40 w-full bg-ivory/95 backdrop-blur-md border-b border-haldi/35">
+        <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-1.5">
+            <div onclick="handleSecretLogoTap()" class="flex items-center gap-2 sm:gap-3 min-w-0 cursor-pointer select-none" title="Tap 5 times for Owner Admin">
+                <div class="w-9 h-9 sm:w-12 sm:h-12 garud-coin-ring shrink-0">
                     <div class="garud-coin-inner">
-                        <img data-brand-logo src="" alt="Brand Logo" class="w-full h-full object-cover rounded-full" style="display:none;"/>
-                        <div class="w-full h-full flex flex-col items-center justify-center bg-[#09090B] p-1">
-                            <span data-brand-short class="font-serif font-extrabold text-[10px] text-[#D99B26] leading-none">HAVELI</span>
-                        </div>
+                        <img data-brand-logo src="" alt="Logo" class="w-full h-full object-cover rounded-full hidden"/>
+                        <div class="w-full h-full flex items-center justify-center bg-[#09090B]"><span data-brand-short class="font-serif font-extrabold text-[8px] sm:text-[10px] text-[#D99B26]">HAVELI</span></div>
                     </div>
                 </div>
-                <div>
-                    <div class="flex items-center gap-2">
-                        <span data-brand-name class="font-serif font-extrabold text-lg sm:text-2xl text-espresso leading-none">ARTISAN HAVELI</span>
-                        <span class="hidden sm:inline-block font-pookie px-2.5 py-0.5 text-xs font-bold rounded-full bg-rosepetal text-sindoor border border-sindoor/30 leading-none">Heritage</span>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                        <span data-brand-name class="font-serif font-extrabold text-sm sm:text-2xl text-espresso leading-none truncate">ARTISAN HAVELI</span>
+                        <span class="hidden md:inline-block font-pookie px-2.5 py-0.5 text-xs font-bold rounded-full bg-rosepetal text-sindoor border border-sindoor/30">Heritage</span>
                     </div>
-                    <p data-brand-tagline class="text-[10px] sm:text-xs text-peacock font-semibold mt-0.5">Handcrafted Luxury • Crafted with Soul</p>
+                    <p data-brand-tagline class="hidden sm:block text-xs text-peacock font-semibold mt-0.5 truncate">Handcrafted Luxury • Crafted with Soul</p>
                 </div>
             </div>
 
@@ -138,81 +104,59 @@
                 <button onclick="openTrackerModal()" data-i18n="navTrack" class="hover:text-sindoor transition font-bold text-peacock">📦 Track Order</button>
             </nav>
 
-            <div class="flex items-center gap-1.5 shrink-0">
-                <!-- LANGUAGE SWITCHER -->
-                <button onclick="toggleLanguage()" id="lang-btn" title="Switch Language (English / Hinglish)" class="px-2.5 py-2 rounded-full bg-espresso text-haldi border border-haldi/50 text-[11px] font-extrabold tracking-wide hover:scale-105 transition">
-                    🌐 EN
-                </button>
-                <button onclick="toggleMagicWand()" id="wand-btn" title="Magic Wand Mode" class="hidden sm:flex items-center gap-1 px-2.5 py-2 rounded-full bg-amber-100 text-amber-900 border border-haldi/40 text-xs font-bold transition">
-                    <span>🪄</span><span id="wand-label" class="hidden xl:inline">Magic</span>
-                </button>
-                <button onclick="openTrackerModal()" class="lg:hidden px-2.5 py-2 rounded-full bg-peacock/10 hover:bg-peacock hover:text-white border border-peacock/30 text-peacock text-xs font-bold transition">📦</button>
-                <button onclick="toggleSound()" id="sound-btn" title="Sound On/Off" class="p-2 sm:p-2.5 rounded-full bg-cream border border-haldi/40 text-xs font-bold">🔔</button>
-                <button onclick="togglePetals()" title="Petals On/Off" class="hidden sm:inline-block p-2.5 rounded-full bg-cream border border-haldi/40 text-xs font-bold">🌼</button>
-                <button onclick="togglePotli(true)" class="relative flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 rounded-full bg-sindoor text-white font-bold text-xs shadow-md hover:opacity-95 transition">
+            <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+                <button onclick="toggleLanguage()" id="lang-btn" class="px-2 py-1.5 sm:px-2.5 sm:py-2 rounded-full bg-espresso text-haldi border border-haldi/50 text-[10px] sm:text-[11px] font-extrabold">🌐 EN</button>
+                <button onclick="toggleMagicWand()" id="wand-btn" class="hidden sm:flex items-center gap-1 px-2.5 py-2 rounded-full bg-amber-100 text-amber-900 border border-haldi/40 text-xs font-bold"><span>🪄</span><span id="wand-label" class="hidden xl:inline">Magic</span></button>
+                <button onclick="openTrackerModal()" class="lg:hidden p-1.5 rounded-full bg-peacock/10 border border-peacock/30 text-peacock text-xs font-bold">📦</button>
+                <button onclick="toggleSound()" id="sound-btn" class="p-1.5 sm:p-2 rounded-full bg-cream border border-haldi/40 text-xs font-bold">🔔</button>
+                <button onclick="togglePetals()" class="hidden sm:inline-block p-2 rounded-full bg-cream border border-haldi/40 text-xs font-bold">🌼</button>
+                <button onclick="togglePotli(true)" class="relative flex items-center gap-1 sm:gap-2 px-2.5 py-1.5 sm:px-4 sm:py-2.5 rounded-full bg-sindoor text-white font-bold text-xs shadow-md">
                     <span>🛍️</span><span data-i18n="navBag" class="hidden sm:inline">My Bag</span>
-                    <span id="potli-count" class="w-5 h-5 rounded-full bg-ivory text-sindoor font-extrabold text-[11px] flex items-center justify-center">0</span>
+                    <span id="potli-count" class="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-ivory text-sindoor font-extrabold text-[10px] flex items-center justify-center">0</span>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- HERO SECTION -->
-    <section class="relative pt-10 pb-16 lg:pt-16 lg:pb-24 overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
-                        <span data-i18n="badge1" class="animate-wiggle font-pookie px-3.5 py-1 rounded-full bg-rosepetal border border-sindoor/30 text-sindoor font-bold text-sm">✨ 100% Handcrafted</span>
-                        <span data-i18n="badge2" class="font-pookie px-3.5 py-1 rounded-full bg-amber-100 border border-haldi/40 text-amber-900 font-bold text-sm">🪔 Ethically Sourced</span>
-                        <span data-i18n="badge3" class="font-pookie px-3.5 py-1 rounded-full bg-peacock/10 border border-peacock/30 text-peacock font-bold text-sm">💳 Instant Checkout & Live Tracking</span>
-                    </div>
-                    <h1 data-i18n="heroTitle" class="font-serif font-extrabold text-4xl sm:text-5xl lg:text-[56px] text-espresso leading-[1.12]">
-                        Here You Don’t Just Shop, <br class="hidden sm:inline"><span class="text-sindoor italic">You Collect Stories.</span>
-                    </h1>
-                    <p data-i18n="heroDesc" class="text-espresso/80 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0">
-                        Welcome to <strong data-brand-name class="font-bold text-espresso">ARTISAN HAVELI</strong> — a curated boutique where master craftsmen pour heart, heritage, and hours of devotion into every piece. Explore authentic creations, checkout seamlessly, and track your order live.
-                    </p>
-                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-                        <a href="#kala-gallery" data-i18n="heroCta1" class="w-full sm:w-auto btn-pookie font-bold text-sm px-8 py-4 rounded-full text-center">🪔 Explore Collection →</a>
-                        <button onclick="openTrackerModal()" data-i18n="heroCta2" class="w-full sm:w-auto px-7 py-4 rounded-full bg-white border-2 border-peacock text-peacock font-bold text-sm hover:bg-peacock hover:text-white transition">📦 Track Your Order</button>
-                    </div>
-                    <!-- Trust Metrics -->
-                    <div class="pt-4 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 border-t border-haldi/30">
-                        <div>
-                            <p class="font-serif font-extrabold text-xl sm:text-2xl text-espresso">100%</p>
-                            <p data-i18n="stat1" class="text-[11px] text-espresso/65 font-semibold">Artisan Verified</p>
-                        </div>
-                        <div>
-                            <p class="font-serif font-extrabold text-xl sm:text-2xl text-sindoor">24×7</p>
-                            <p data-i18n="stat2" class="text-[11px] text-espresso/65 font-semibold">AI + Human Help</p>
-                        </div>
-                        <div>
-                            <p class="font-serif font-extrabold text-xl sm:text-2xl text-peacock">Direct</p>
-                            <p data-i18n="stat3" class="text-[11px] text-espresso/65 font-semibold">Zero Middlemen</p>
-                        </div>
-                    </div>
+    <!-- HERO -->
+    <section class="relative pt-8 pb-14 sm:pt-14 sm:pb-20 w-full overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-5 text-center lg:text-left">
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+                    <span data-i18n="badge1" class="font-pookie px-3 py-1 rounded-full bg-rosepetal border border-sindoor/30 text-sindoor font-bold text-xs sm:text-sm">✨ 100% Handcrafted</span>
+                    <span data-i18n="badge2" class="font-pookie px-3 py-1 rounded-full bg-amber-100 border border-haldi/40 text-amber-900 font-bold text-xs sm:text-sm">🪔 Ethically Sourced</span>
+                    <span data-i18n="badge3" class="font-pookie px-3 py-1 rounded-full bg-peacock/10 border border-peacock/30 text-peacock font-bold text-xs sm:text-sm">💳 Instant Checkout & Live Tracking</span>
                 </div>
+                <h1 data-i18n="heroTitle" class="font-serif font-extrabold text-3xl sm:text-5xl lg:text-[54px] text-espresso leading-tight">
+                    Here You Don’t Just Shop, <br class="hidden sm:inline"><span class="text-sindoor italic">You Collect Stories.</span>
+                </h1>
+                <p data-i18n="heroDesc" class="text-espresso/80 text-sm sm:text-lg max-w-2xl mx-auto lg:mx-0">
+                    Welcome to <strong data-brand-name class="font-bold text-espresso">ARTISAN HAVELI</strong> — a curated boutique where master craftsmen pour heart, heritage, and hours of devotion into every piece.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
+                    <a href="#kala-gallery" data-i18n="heroCta1" class="w-full sm:w-auto btn-pookie font-bold text-sm px-8 py-3.5 rounded-full text-center">🪔 Explore Collection →</a>
+                    <button onclick="openTrackerModal()" data-i18n="heroCta2" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white border-2 border-peacock text-peacock font-bold text-sm hover:bg-peacock hover:text-white transition">📦 Track Your Order</button>
+                </div>
+            </div>
 
-                <div class="lg:col-span-5 flex justify-center w-full">
-                    <div class="relative w-full max-w-[290px] sm:max-w-sm lg:max-w-md animate-float-slow">
-                        <div class="jharokha-arch p-4 bg-gradient-to-b from-haldi via-amber-200 to-sindoor/40 shadow-2xl">
-                            <div class="jharokha-arch bg-[#0B0B0E] p-7 flex flex-col items-center text-center border-2 border-haldi/70">
-                                <div class="relative w-[190px] h-[190px] garud-coin-ring p-[4px] my-2">
-                                    <div class="garud-coin-inner">
-                                        <img data-brand-logo src="" alt="Brand Medallion" class="w-full h-full object-cover rounded-full" style="display:none;"/>
-                                        <div class="w-full h-full flex flex-col items-center justify-center bg-[#09090B] p-4 border-2 border-dashed border-[#D99B26]/50 rounded-full">
-                                            <span class="text-3xl mb-1">🪔</span>
-                                            <span data-brand-name class="font-serif font-extrabold text-sm tracking-[0.12em] text-[#D99B26]">ARTISAN HAVELI</span>
-                                            <span class="text-[10px] text-ivory/60 mt-1">Royal Digital Boutique</span>
-                                        </div>
+            <div class="lg:col-span-5 flex justify-center w-full">
+                <div class="w-full max-w-[270px] sm:max-w-sm mx-auto">
+                    <div class="jharokha-arch p-3.5 bg-gradient-to-b from-haldi via-amber-200 to-sindoor/40 shadow-2xl">
+                        <div class="jharokha-arch bg-[#0B0B0E] p-6 flex flex-col items-center text-center border-2 border-haldi/70">
+                            <div class="w-[160px] h-[160px] sm:w-[185px] sm:h-[185px] garud-coin-ring p-[4px] my-2">
+                                <div class="garud-coin-inner">
+                                    <img data-brand-logo src="" alt="Medallion" class="w-full h-full object-cover rounded-full hidden"/>
+                                    <div class="w-full h-full flex flex-col items-center justify-center bg-[#09090B] p-4 border-2 border-dashed border-[#D99B26]/50 rounded-full">
+                                        <span class="text-3xl mb-1">🪔</span>
+                                        <span data-brand-name class="font-serif font-extrabold text-xs sm:text-sm tracking-widest text-[#D99B26]">ARTISAN HAVELI</span>
+                                        <span class="text-[10px] text-ivory/60 mt-1">Royal Digital Boutique</span>
                                     </div>
                                 </div>
-                                <p data-i18n="archQuote" class="font-serif italic text-ivory/95 text-base mt-3">"Where Heritage Meets Modern Luxury"</p>
-                                <div class="flex items-center gap-2 mt-2">
-                                    <button onclick="reopenHaveliGate()" data-i18n="replayGate" class="font-pookie px-3.5 py-1 rounded-full bg-haldi/15 border border-haldi/35 text-xs font-bold text-haldi hover:bg-haldi hover:text-espresso transition">🚪 Replay Gate</button>
-                                    <button onclick="promptAdminPin()" class="font-pookie px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-bold text-ivory/80 hover:text-haldi transition">⚙️ Admin Demo</button>
-                                </div>
+                            </div>
+                            <p data-i18n="archQuote" class="font-serif italic text-ivory/95 text-sm sm:text-base mt-3">"Where Heritage Meets Modern Luxury"</p>
+                            <div class="flex flex-wrap justify-center gap-2 mt-2">
+                                <button onclick="reopenHaveliGate()" data-i18n="replayGate" class="font-pookie px-3 py-1 rounded-full bg-haldi/15 border border-haldi/35 text-xs font-bold text-haldi">🚪 Replay Gate</button>
+                                <button onclick="promptAdminPin()" class="font-pookie px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs font-bold text-ivory/80">⚙️ Admin</button>
                             </div>
                         </div>
                     </div>
@@ -221,110 +165,95 @@
         </div>
     </section>
 
-    <!-- KALA DARSHAN GALLERY -->
-    <section id="kala-gallery" class="py-16 border-t border-haldi/30 bg-cream/60 relative z-10">
+    <!-- GALLERY -->
+    <section id="kala-gallery" class="py-14 border-t border-haldi/30 bg-cream/60 relative z-10 w-full">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-8 space-y-2.5">
+            <div class="text-center max-w-2xl mx-auto mb-8 space-y-2">
                 <span data-i18n="galTag" class="font-pookie px-4 py-1 rounded-full bg-rosepetal text-sindoor font-bold text-sm">✨ Curated Gallery & Boutique</span>
-                <h2 data-i18n="galTitle" class="font-serif font-extrabold text-3xl sm:text-5xl text-espresso">Every Creation Holds a <span class="text-sindoor italic">Timeless Story</span></h2>
+                <h2 data-i18n="galTitle" class="font-serif font-extrabold text-2xl sm:text-5xl text-espresso">Every Creation Holds a <span class="text-sindoor italic">Timeless Story</span></h2>
             </div>
 
-            <!-- SEARCH & SORT BAR -->
             <div class="max-w-3xl mx-auto mb-8 flex flex-col sm:flex-row gap-3">
                 <div class="relative flex-1">
                     <span class="absolute left-4 top-1/2 -translate-y-1/2 text-sm">🔍</span>
-                    <input type="text" id="gallery-search" oninput="renderCreations()" placeholder="Search handcrafted art, city, or artisan..." class="w-full pl-10 pr-4 py-3 rounded-full bg-white border border-haldi/50 text-xs sm:text-sm focus:outline-none focus:border-sindoor shadow-sm">
+                    <input type="text" id="gallery-search" oninput="renderCreations()" placeholder="Search handcrafted art, city, or artisan..." class="w-full pl-10 pr-4 py-3 rounded-full bg-white border border-haldi/50 text-xs sm:text-sm focus:outline-none focus:border-sindoor">
                 </div>
-                <select id="gallery-sort" onchange="renderCreations()" class="px-5 py-3 rounded-full bg-white border border-haldi/50 text-xs sm:text-sm font-bold text-espresso focus:outline-none focus:border-peacock shadow-sm">
+                <select id="gallery-sort" onchange="renderCreations()" class="px-5 py-3 rounded-full bg-white border border-haldi/50 text-xs sm:text-sm font-bold text-espresso">
                     <option value="DEFAULT">Sort: Featured</option>
                     <option value="LOW_HIGH">Price: Low to High</option>
                     <option value="HIGH_LOW">Price: High to Low</option>
                 </select>
             </div>
 
-            <!-- CATEGORY FILTER TABS -->
-            <div id="filter-tabs" class="flex flex-wrap items-center justify-center gap-2.5 mb-12">
-                <button data-filter="ALL" data-i18n="tabAll" class="tab-btn active px-5 py-2.5 rounded-full text-xs font-bold bg-sindoor text-white shadow-md">🌸 All Creations</button>
-                <button data-filter="GARUD_ORIGINAL" data-i18n="tabOrig" class="tab-btn px-5 py-2.5 rounded-full text-xs font-bold bg-white text-espresso border border-haldi/40">👑 Studio Originals</button>
-                <button data-filter="COMMUNITY_KARIGAR" data-i18n="tabComm" class="tab-btn px-5 py-2.5 rounded-full text-xs font-bold bg-white text-espresso border border-haldi/40">🤝 Partner Artisans</button>
-                <button data-filter="HOME_DECOR" data-i18n="tabHome" class="tab-btn px-5 py-2.5 rounded-full text-xs font-bold bg-white text-espresso border border-haldi/40">🪔 Home & Sacred Decor</button>
-                <button data-filter="WEARABLE_ART" data-i18n="tabWear" class="tab-btn px-5 py-2.5 rounded-full text-xs font-bold bg-white text-espresso border border-haldi/40">✨ Wearable Heritage</button>
+            <div id="filter-tabs" class="flex flex-wrap items-center justify-center gap-2 mb-10">
+                <button data-filter="ALL" data-i18n="tabAll" class="tab-btn active px-4 py-2 rounded-full text-xs font-bold bg-sindoor text-white shadow-md">🌸 All Creations</button>
+                <button data-filter="GARUD_ORIGINAL" data-i18n="tabOrig" class="tab-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-espresso border border-haldi/40">👑 Studio Originals</button>
+                <button data-filter="COMMUNITY_KARIGAR" data-i18n="tabComm" class="tab-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-espresso border border-haldi/40">🤝 Partner Artisans</button>
+                <button data-filter="HOME_DECOR" data-i18n="tabHome" class="tab-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-espresso border border-haldi/40">🪔 Home & Sacred Decor</button>
+                <button data-filter="WEARABLE_ART" data-i18n="tabWear" class="tab-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-espresso border border-haldi/40">✨ Wearable Heritage</button>
             </div>
 
-            <div id="creations-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+            <div id="creations-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
         </div>
     </section>
 
-    <!-- CREATOR MARKETPLACE SECTION -->
-    <section id="creator-studio" class="py-20 border-t border-haldi/30 relative z-10">
+    <!-- CREATOR MARKETPLACE -->
+    <section id="creator-studio" class="py-16 border-t border-haldi/30 relative z-10 w-full">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="rounded-[36px] bg-gradient-to-br from-peacock via-[#0F3F44] to-espresso text-ivory p-8 sm:p-12 lg:p-16 shadow-2xl border-2 border-haldi/50">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                    <div class="lg:col-span-6 space-y-6">
-                        <span data-i18n="sellBadge" class="font-pookie px-4 py-1 rounded-full bg-haldi/20 border border-haldi/40 text-haldi font-bold text-sm">🤝 Open Creator & Artisan Marketplace</span>
-                        <h2 data-i18n="sellTitle" class="font-serif font-extrabold text-3xl sm:text-4xl lg:text-5xl">Your Unique Craft, <span class="text-haldi italic">Global Buyers Brought by Us!</span></h2>
-                        <p data-i18n="sellDesc" class="text-ivory/80 text-sm sm:text-base">Submit your handcrafted piece below — your listing goes directly to our Admin Approval Queue, Seller Google Sheet, and WhatsApp for quick verification.</p>
-                        <div class="grid grid-cols-2 gap-3 pt-2 text-xs">
-                            <div class="p-3.5 rounded-2xl bg-white/10 border border-haldi/30">
-                                <p class="font-bold text-haldi">01. Zero Listing Fee</p>
-                                <p class="text-ivory/75 mt-1">Submit your product story & photos for free.</p>
-                            </div>
-                            <div class="p-3.5 rounded-2xl bg-white/10 border border-haldi/30">
-                                <p class="font-bold text-haldi">02. Instant Store Approval</p>
-                                <p class="text-ivory/75 mt-1">Admin reviews and publishes live in 1 click.</p>
-                            </div>
-                        </div>
-                    </div>
+            <div class="rounded-[28px] sm:rounded-[36px] bg-gradient-to-br from-peacock via-[#0F3F44] to-espresso text-ivory p-6 sm:p-12 shadow-2xl border-2 border-haldi/50 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-6 space-y-5">
+                    <span data-i18n="sellBadge" class="font-pookie px-3.5 py-1 rounded-full bg-haldi/20 border border-haldi/40 text-haldi font-bold text-xs sm:text-sm inline-block">🤝 Open Creator & Artisan Marketplace</span>
+                    <h2 data-i18n="sellTitle" class="font-serif font-extrabold text-2xl sm:text-4xl lg:text-5xl">Your Unique Craft, <span class="text-haldi italic">Global Buyers Brought by Us!</span></h2>
+                    <p data-i18n="sellDesc" class="text-ivory/80 text-xs sm:text-base">Submit your handcrafted piece below — your listing goes directly to our Admin Approval Queue, Seller Google Sheet, and WhatsApp.</p>
+                </div>
 
-                    <div class="lg:col-span-6">
-                        <div class="bg-ivory text-espresso rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-haldi">
-                            <h3 data-i18n="sellFormTitle" class="font-serif font-extrabold text-2xl text-espresso mb-4">List Your Creation ✨</h3>
-                            <form id="creator-form" onsubmit="handleCreatorSubmit(event)" class="space-y-4">
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                                    <input type="text" id="cr-name" required placeholder="Your Name (Artisan / Brand) *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm">
-                                    <input type="text" id="cr-city" required placeholder="City / Origin *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm">
+                <div class="lg:col-span-6 w-full">
+                    <div class="bg-ivory text-espresso rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-xl border-2 border-haldi">
+                        <h3 data-i18n="sellFormTitle" class="font-serif font-extrabold text-xl sm:text-2xl text-espresso mb-4">List Your Creation ✨</h3>
+                        <form id="creator-form" onsubmit="handleCreatorSubmit(event)" class="space-y-3">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <input type="text" id="cr-name" required placeholder="Your Name (Artisan / Brand) *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm">
+                                <input type="text" id="cr-city" required placeholder="City / Origin *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <input type="text" id="cr-title" required placeholder="Product Title *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm">
+                                <input type="number" id="cr-price" required placeholder="Expected Price (₹) *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <select id="cr-category" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm">
+                                    <option value="HOME_DECOR">🪔 Home & Sacred Decor</option>
+                                    <option value="WEARABLE_ART">✨ Wearable Heritage</option>
+                                    <option value="COMMUNITY_KARIGAR">🎨 Custom Art / Gift</option>
+                                </select>
+                                <input type="tel" id="cr-phone" required placeholder="WhatsApp Number *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm">
+                            </div>
+                            <textarea id="cr-story" rows="2" required placeholder="📖 The Story behind this piece *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm"></textarea>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <textarea id="cr-desc" rows="2" required placeholder="📋 Specifications (Size, material) *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm"></textarea>
+                                <div class="space-y-1.5 p-2.5 rounded-xl bg-rosepetal/40 border border-sindoor/35">
+                                    <label class="block text-[11px] font-bold text-sindoor">🖼️ Product Photo Required *</label>
+                                    <input type="file" id="cr-img-file" accept="image/*" class="block w-full text-xs">
+                                    <input type="url" id="cr-img-url" placeholder="Or Image URL (https://...)" class="w-full px-3 py-1.5 rounded-xl bg-white border border-haldi/40 text-xs">
                                 </div>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                                    <input type="text" id="cr-title" required placeholder="Product Title *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm">
-                                    <input type="number" id="cr-price" required placeholder="Expected Price (₹) *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm">
-                                </div>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                                    <select id="cr-category" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm">
-                                        <option value="HOME_DECOR">🪔 Home & Sacred Decor</option>
-                                        <option value="WEARABLE_ART">✨ Wearable Heritage</option>
-                                        <option value="COMMUNITY_KARIGAR">🎨 Custom Art / Gift</option>
-                                    </select>
-                                    <input type="tel" id="cr-phone" required placeholder="WhatsApp / Contact Number *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm">
-                                </div>
-                                <textarea id="cr-story" rows="2" required placeholder="📖 The Story: What is the inspiration behind this piece? *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm"></textarea>
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                                    <textarea id="cr-desc" rows="2" required placeholder="📋 Specifications (Dimensions, material, care) *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm"></textarea>
-                                    <div class="space-y-1.5 p-2.5 rounded-xl bg-rosepetal/40 border border-sindoor/35">
-                                        <label class="block text-[11px] font-bold text-sindoor">🖼️ Product Photo Required (Upload or URL) *</label>
-                                        <input type="file" id="cr-img-file" accept="image/*" class="block w-full text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-full file:border-0 file:text-[11px] file:font-bold file:bg-peacock file:text-white">
-                                        <input type="url" id="cr-img-url" placeholder="Or Image URL (https://...)" class="w-full px-3 py-1.5 rounded-xl bg-white border border-haldi/40 text-xs">
-                                    </div>
-                                </div>
-                                <button type="submit" data-i18n="sellSubmitBtn" class="w-full btn-pookie font-bold text-sm py-3.5 rounded-full">📩 Submit for Curation Review</button>
-                            </form>
-                        </div>
+                            </div>
+                            <button type="submit" data-i18n="sellSubmitBtn" class="w-full btn-pookie font-bold text-sm py-3.5 rounded-full">📩 Submit for Curation Review</button>
+                        </form>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- FOOTER WITH MANDATORY TRUST & LEGAL LINKS -->
-    <footer class="bg-espresso text-ivory py-12 border-t-2 border-haldi relative z-10">
+    <!-- FOOTER -->
+    <footer class="bg-espresso text-ivory py-12 border-t-2 border-haldi relative z-10 w-full">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8 border-b border-ivory/15 pb-8">
                 <div class="space-y-2">
-                    <span data-brand-name class="font-serif font-extrabold text-2xl text-haldi">ARTISAN HAVELI</span>
+                    <span data-brand-name class="font-serif font-extrabold text-xl sm:text-2xl text-haldi">ARTISAN HAVELI</span>
                     <p data-brand-tagline class="text-xs text-ivory/70">Handcrafted Luxury • Crafted with Soul</p>
-                    <p class="text-xs text-ivory/55 leading-relaxed pt-1">Empowering independent artisans and heritage studios to showcase authentic, handmade masterpieces directly to global collectors.</p>
                 </div>
                 <div class="space-y-2 text-xs">
-                    <p class="font-bold text-haldi uppercase tracking-wider">Customer Care</p>
+                    <p class="font-bold text-haldi uppercase">Customer Care</p>
                     <div class="flex flex-col space-y-1.5 text-ivory/75">
                         <button onclick="openTrackerModal()" class="text-left hover:text-haldi">📦 Track Your Order</button>
                         <button onclick="openSupportModal('human')" class="text-left hover:text-haldi">🎧 24×7 Customer Support</button>
@@ -332,7 +261,7 @@
                     </div>
                 </div>
                 <div class="space-y-2 text-xs">
-                    <p class="font-bold text-haldi uppercase tracking-wider">Company & Legal</p>
+                    <p class="font-bold text-haldi uppercase">Company & Legal</p>
                     <div class="flex flex-col space-y-1.5 text-ivory/75">
                         <button onclick="openLegalModal('about')" class="text-left hover:text-haldi">🏛️ About Us</button>
                         <button onclick="openLegalModal('privacy')" class="text-left hover:text-haldi">🔒 Privacy Policy</button>
@@ -342,389 +271,267 @@
             </div>
             <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ivory/60">
                 <p>© <span id="footer-year">2026</span> <span data-brand-name>ARTISAN HAVELI</span>. All Rights Reserved.</p>
-                <div class="flex items-center gap-3">
-                    <span>Crafted with 💛</span>
-                    <button onclick="promptAdminPin()" title="Store Owner Login (PIN: GARUD08)" class="px-2.5 py-1 rounded bg-white/10 hover:bg-haldi hover:text-espresso text-[11px] font-bold transition">🔒 Owner Admin</button>
-                </div>
+                <button onclick="promptAdminPin()" class="px-3 py-1.5 rounded bg-white/10 hover:bg-haldi hover:text-espresso text-[11px] font-bold">🔒 Owner Admin</button>
             </div>
         </div>
     </footer>
 
-    <!-- LEGAL & POLICY MODAL (About, Shipping, Privacy, Terms) -->
+    <!-- MODALS -->
     <div id="legal-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
         <div onclick="closeLegalModal()" class="absolute inset-0 bg-espresso/80 backdrop-blur-sm"></div>
-        <div class="relative w-full max-w-2xl bg-ivory border-2 border-haldi rounded-[32px] p-6 sm:p-8 shadow-2xl max-h-[85vh] overflow-y-auto space-y-4">
+        <div class="relative w-full max-w-2xl bg-ivory border-2 border-haldi rounded-[28px] p-6 shadow-2xl max-h-[85vh] overflow-y-auto space-y-4">
             <div class="flex items-center justify-between border-b border-haldi/30 pb-3">
-                <h3 id="legal-modal-title" class="font-serif font-extrabold text-2xl text-espresso">About Us</h3>
-                <button onclick="closeLegalModal()" class="w-9 h-9 rounded-full bg-cream border border-haldi/40 font-bold">✕</button>
+                <h3 id="legal-modal-title" class="font-serif font-extrabold text-xl text-espresso">About Us</h3>
+                <button onclick="closeLegalModal()" class="w-8 h-8 rounded-full bg-cream border border-haldi/40 font-bold">✕</button>
             </div>
-            <div id="legal-modal-content" class="text-xs sm:text-sm text-espresso/85 space-y-3 leading-relaxed"></div>
+            <div id="legal-modal-content" class="text-xs sm:text-sm text-espresso/85 space-y-3"></div>
         </div>
     </div>
 
-    <!-- KAHANI / STORY MODAL -->
     <div id="kahani-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
         <div onclick="closeKahaniModal()" class="absolute inset-0 bg-espresso/75 backdrop-blur-sm"></div>
-        <div id="kahani-modal-body" class="relative w-full max-w-2xl bg-ivory border-2 border-haldi rounded-[32px] p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto"></div>
+        <div id="kahani-modal-body" class="relative w-full max-w-2xl bg-ivory border-2 border-haldi rounded-[28px] p-6 shadow-2xl max-h-[90vh] overflow-y-auto"></div>
     </div>
 
-    <!-- MERI POTLI / SHOPPING BAG DRAWER -->
     <div id="potli-drawer" class="fixed inset-0 z-50 hidden">
         <div onclick="togglePotli(false)" class="absolute inset-0 bg-espresso/70 backdrop-blur-sm"></div>
         <div class="absolute right-0 top-0 bottom-0 w-full sm:max-w-md bg-ivory sm:border-l-2 border-haldi flex flex-col shadow-2xl">
-            <div class="p-6 border-b border-haldi/30 bg-cream flex items-center justify-between">
-                <h3 data-i18n="bagTitle" class="font-serif font-extrabold text-2xl text-espresso">Your Royal Bag 🛍️</h3>
-                <button onclick="togglePotli(false)" class="w-9 h-9 rounded-full bg-white border border-haldi/40 font-bold">✕</button>
+            <div class="p-5 border-b border-haldi/30 bg-cream flex items-center justify-between">
+                <h3 data-i18n="bagTitle" class="font-serif font-extrabold text-xl text-espresso">Your Royal Bag 🛍️</h3>
+                <button onclick="togglePotli(false)" class="w-8 h-8 rounded-full bg-white border border-haldi/40 font-bold">✕</button>
             </div>
-            <div id="potli-items" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
-            <div class="p-6 border-t border-haldi/30 bg-cream space-y-4">
-                <input type="text" id="gift-note" placeholder="💌 Add a Personalized Gift Note (Optional)" class="w-full px-3.5 py-2 rounded-xl bg-white border border-haldi/40 text-xs">
+            <div id="potli-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+            <div class="p-5 border-t border-haldi/30 bg-cream space-y-3">
+                <input type="text" id="gift-note" placeholder="💌 Personalized Gift Note (Optional)" class="w-full px-3.5 py-2 rounded-xl bg-white border border-haldi/40 text-xs">
                 <div class="flex items-center justify-between">
                     <span data-i18n="bagTotal" class="text-sm font-semibold">Subtotal</span>
                     <span id="potli-total" class="font-serif font-extrabold text-2xl text-sindoor">₹0</span>
                 </div>
-                <button id="potli-checkout-btn" onclick="openCheckoutModal()" disabled data-i18n="bagCheckout" class="w-full btn-pookie disabled:opacity-40 font-bold text-sm py-4 rounded-full">Proceed to Checkout →</button>
+                <button id="potli-checkout-btn" onclick="openCheckoutModal()" disabled data-i18n="bagCheckout" class="w-full btn-pookie disabled:opacity-40 font-bold text-sm py-3.5 rounded-full">Proceed to Checkout →</button>
             </div>
         </div>
     </div>
 
-    <!-- PAYMENT & CHECKOUT MODAL -->
     <div id="checkout-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
         <div onclick="closeCheckoutModal()" class="absolute inset-0 bg-espresso/80 backdrop-blur-sm"></div>
-        <div class="relative w-full max-w-lg bg-ivory border-2 border-haldi rounded-[32px] p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+        <div class="relative w-full max-w-lg bg-ivory border-2 border-haldi rounded-[28px] p-5 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div id="checkout-form-step">
                 <div class="flex items-center justify-between mb-4">
-                    <h3 class="font-serif font-extrabold text-2xl text-espresso">Order & Payment Details 🪔</h3>
-                    <button onclick="closeCheckoutModal()" class="w-9 h-9 rounded-full bg-cream border border-haldi/40 font-bold">✕</button>
+                    <h3 class="font-serif font-extrabold text-xl text-espresso">Order & Payment Details 🪔</h3>
+                    <button onclick="closeCheckoutModal()" class="w-8 h-8 rounded-full bg-cream border border-haldi/40 font-bold">✕</button>
                 </div>
-
-                <form onsubmit="submitOrderToWhatsApp(event)" class="space-y-3.5">
+                <form onsubmit="submitOrderToWhatsApp(event)" class="space-y-3">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <input type="text" id="ord-name" required placeholder="Full Name *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm">
                         <input type="tel" id="ord-phone" required placeholder="WhatsApp / Mobile *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm">
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <input type="text" id="ord-address" required placeholder="Complete Shipping Address *" class="sm:col-span-2 w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm">
-                        <input type="text" id="ord-pin" required placeholder="Postal / PIN *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm">
+                        <input type="text" id="ord-address" required placeholder="Complete Address *" class="sm:col-span-2 w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm">
+                        <input type="text" id="ord-pin" required placeholder="PIN Code *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/40 text-sm">
                     </div>
-
-                    <div class="p-4 rounded-2xl bg-cream border-2 border-haldi/50 space-y-3">
+                    <div class="p-3.5 rounded-2xl bg-cream border-2 border-haldi/50 space-y-3">
                         <div class="flex items-center justify-between border-b border-haldi/30 pb-2">
-                            <span class="text-xs font-extrabold uppercase">💳 Select Payment Method</span>
+                            <span class="text-xs font-extrabold uppercase">💳 Payment Method</span>
                             <span id="checkout-amount-badge" class="font-serif font-extrabold text-xl text-sindoor">₹0</span>
                         </div>
-
                         <div class="grid grid-cols-2 gap-2">
-                            <label class="cursor-pointer">
-                                <input type="radio" name="pay-mode" value="UPI / QR Scan" checked onchange="togglePaymentDetails('upi')" class="peer hidden">
-                                <div class="p-2.5 rounded-xl bg-white border border-haldi/40 peer-checked:border-sindoor peer-checked:bg-rosepetal/40 text-center text-xs font-bold">📱 UPI ID / QR Scan</div>
-                            </label>
-                            <label class="cursor-pointer">
-                                <input type="radio" name="pay-mode" value="Bank Transfer (IMPS/NEFT)" onchange="togglePaymentDetails('bank')" class="peer hidden">
-                                <div class="p-2.5 rounded-xl bg-white border border-haldi/40 peer-checked:border-sindoor peer-checked:bg-rosepetal/40 text-center text-xs font-bold">🏦 Bank Transfer</div>
-                            </label>
+                            <label class="cursor-pointer"><input type="radio" name="pay-mode" value="UPI / QR Scan" checked onchange="togglePaymentDetails('upi')" class="peer hidden"><div class="p-2 rounded-xl bg-white border border-haldi/40 peer-checked:border-sindoor peer-checked:bg-rosepetal/40 text-center text-xs font-bold">📱 UPI / QR</div></label>
+                            <label class="cursor-pointer"><input type="radio" name="pay-mode" value="Bank Transfer" onchange="togglePaymentDetails('bank')" class="peer hidden"><div class="p-2 rounded-xl bg-white border border-haldi/40 peer-checked:border-sindoor peer-checked:bg-rosepetal/40 text-center text-xs font-bold">🏦 Bank Transfer</div></label>
                         </div>
-
                         <div id="pay-box-upi" class="p-3 rounded-xl bg-white border border-haldi/30 flex flex-col sm:flex-row items-center gap-3">
-                            <img id="checkout-qr-img" src="" alt="UPI QR Code" class="w-24 h-24 rounded-lg border border-haldi/40 object-contain shrink-0 bg-white p-1">
-                            <div class="text-center sm:text-left space-y-1 flex-1">
-                                <p class="text-[11px] text-espresso/65 font-semibold">Scan QR or copy UPI ID to pay:</p>
-                                <div class="flex items-center justify-center sm:justify-start gap-2">
-                                    <code id="checkout-upi-id" class="px-2.5 py-1 rounded bg-cream text-peacock font-bold text-xs border border-peacock/20">store@upi</code>
-                                    <button type="button" onclick="copyTextValue('checkout-upi-id', 'UPI ID Copied!')" class="px-2 py-1 rounded bg-espresso text-haldi text-[10px] font-bold">Copy</button>
+                            <img id="checkout-qr-img" src="" alt="QR" class="w-24 h-24 rounded-lg border border-haldi/40 object-contain shrink-0">
+                            <div class="text-center sm:text-left space-y-1 flex-1 min-w-0">
+                                <p class="text-[11px] text-espresso/65 font-semibold">Scan QR or copy UPI ID:</p>
+                                <div class="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
+                                    <code id="checkout-upi-id" class="px-2 py-1 rounded bg-cream text-peacock font-bold text-xs break-all">artisanhaveli@upi</code>
+                                    <button type="button" onclick="copyTextValue('checkout-upi-id', 'UPI Copied!')" class="px-2 py-1 rounded bg-espresso text-haldi text-[10px] font-bold">Copy</button>
                                 </div>
-                                <a id="upi-deep-link" href="#" class="inline-block mt-1 text-[11px] font-bold text-sindoor underline">📲 Open Direct UPI App →</a>
+                                <a id="upi-deep-link" href="#" class="inline-block text-[11px] font-bold text-sindoor underline">📲 Open UPI App →</a>
                             </div>
                         </div>
-
-                        <div id="pay-box-bank" class="hidden p-3 rounded-xl bg-white border border-haldi/30 text-xs space-y-1">
-                            <p><strong>Account Holder:</strong> <span id="checkout-bank-holder">Artisan Haveli Studio</span></p>
-                            <p><strong>Bank Name:</strong> <span id="checkout-bank-name">State Bank of India</span></p>
-                            <p><strong>Account No:</strong> <code id="checkout-bank-acc" class="font-bold text-peacock">00001234567890</code></p>
-                            <p><strong>IFSC / Swift:</strong> <code id="checkout-bank-ifsc" class="font-bold text-sindoor">SBIN0001234</code></p>
+                        <div id="pay-box-bank" class="hidden p-3 rounded-xl bg-white border border-haldi/30 text-xs space-y-1 break-words">
+                            <p><strong>Holder:</strong> <span id="checkout-bank-holder">Artisan Haveli Studio</span></p>
+                            <p><strong>Bank:</strong> <span id="checkout-bank-name">State Bank of India</span></p>
+                            <p><strong>A/C No:</strong> <code id="checkout-bank-acc" class="font-bold text-peacock">00001234567890</code></p>
+                            <p><strong>IFSC:</strong> <code id="checkout-bank-ifsc" class="font-bold text-sindoor">SBIN0001234</code></p>
                         </div>
-
                         <input type="text" id="ord-utr" placeholder="Transaction Ref / UTR No. (Optional)" class="w-full px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs">
                     </div>
-
-                    <button type="submit" class="w-full btn-pookie font-bold text-sm py-4 rounded-full">Confirm Order & Get Tracking ID ✨</button>
+                    <button type="submit" class="w-full btn-pookie font-bold text-sm py-3.5 rounded-full">Confirm Order & Get Tracking ID ✨</button>
                 </form>
             </div>
-
             <div id="checkout-receipt-step" class="hidden space-y-4 text-center">
-                <div class="w-16 h-16 rounded-full bg-green-100 border-2 border-green-600 text-green-700 flex items-center justify-center text-3xl mx-auto">🪔</div>
+                <div class="w-14 h-14 rounded-full bg-green-100 border-2 border-green-600 text-green-700 flex items-center justify-center text-2xl mx-auto">🪔</div>
                 <h3 class="font-serif font-extrabold text-2xl text-espresso">Order Confirmed! 🎉</h3>
-                <div class="p-3 rounded-2xl bg-peacock text-ivory flex items-center justify-between px-5">
+                <div class="p-3 rounded-2xl bg-peacock text-ivory flex items-center justify-between px-4">
                     <span class="text-xs font-semibold">Tracking ID:</span>
-                    <span id="generated-track-id" class="font-mono font-extrabold text-lg text-haldi">#ORD-0000</span>
+                    <span id="generated-track-id" class="font-mono font-extrabold text-base text-haldi">#ORD-0000</span>
                 </div>
-                <pre id="wa-receipt-box" class="text-left p-4 rounded-2xl bg-white border border-haldi/50 text-xs whitespace-pre-wrap max-h-44 overflow-y-auto"></pre>
-                <a id="wa-direct-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-[#25D366] text-white font-bold text-sm shadow-lg">
-                    <span>📲 Send Order on WhatsApp</span><span>↗</span>
-                </a>
+                <pre id="wa-receipt-box" class="text-left p-3.5 rounded-2xl bg-white border border-haldi/50 text-xs whitespace-pre-wrap break-words max-h-40 overflow-y-auto"></pre>
+                <a id="wa-direct-btn" href="#" target="_blank" class="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-[#25D366] text-white font-bold text-sm shadow-lg">📲 Send Order on WhatsApp ↗</a>
                 <button onclick="copyOrderReceipt()" class="w-full py-2.5 rounded-full bg-cream border border-haldi/50 text-xs font-bold">📋 Copy Receipt</button>
             </div>
         </div>
     </div>
 
-    <!-- ORDER TRACKER MODAL -->
     <div id="tracker-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
         <div onclick="closeTrackerModal()" class="absolute inset-0 bg-espresso/80 backdrop-blur-sm"></div>
-        <div class="relative w-full max-w-md bg-ivory border-2 border-haldi rounded-[32px] p-6 sm:p-8 shadow-2xl space-y-5">
+        <div class="relative w-full max-w-md bg-ivory border-2 border-haldi rounded-[28px] p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between">
-                <h3 class="font-serif font-extrabold text-2xl text-espresso">Track Your Order 📦</h3>
-                <button onclick="closeTrackerModal()" class="w-9 h-9 rounded-full bg-cream border border-haldi/40 font-bold">✕</button>
+                <h3 class="font-serif font-extrabold text-xl text-espresso">Track Your Order 📦</h3>
+                <button onclick="closeTrackerModal()" class="w-8 h-8 rounded-full bg-cream border border-haldi/40 font-bold">✕</button>
             </div>
             <div class="flex gap-2">
-                <input type="text" id="track-input" placeholder="Order ID (e.g. ORD-4521)" class="flex-1 px-4 py-3 rounded-xl bg-white border border-haldi/50 text-sm font-bold uppercase">
-                <button onclick="searchOrderTracking()" class="px-5 py-3 rounded-xl bg-sindoor text-white font-bold text-xs">Track</button>
+                <input type="text" id="track-input" placeholder="Order ID (e.g. ORD-4521)" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-white border border-haldi/50 text-sm font-bold uppercase">
+                <button onclick="searchOrderTracking()" class="px-4 py-2.5 rounded-xl bg-sindoor text-white font-bold text-xs shrink-0">Track</button>
             </div>
-            <div id="tracker-result"><p class="text-xs text-espresso/65 text-center py-4">Enter your Order ID or registered phone number to view live status.</p></div>
+            <div id="tracker-result"><p class="text-xs text-espresso/65 text-center py-3">Enter your Order ID or phone number.</p></div>
         </div>
     </div>
 
-    <!-- ADMIN MODAL -->
+    <!-- ADMIN STUDIO -->
     <div id="owner-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
         <div onclick="closeOwnerModal()" class="absolute inset-0 bg-espresso/80 backdrop-blur-sm"></div>
-        <div class="relative w-full max-w-2xl bg-ivory border-2 border-haldi rounded-[32px] p-6 sm:p-8 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+        <div class="relative w-full max-w-2xl bg-ivory border-2 border-haldi rounded-[28px] p-5 sm:p-7 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-haldi/30 pb-3">
-                <h3 class="font-serif font-extrabold text-2xl text-espresso">Store Admin Studio ⚙️</h3>
-                <button onclick="closeOwnerModal()" class="w-9 h-9 rounded-full bg-cream border border-haldi/40 font-bold">✕</button>
+                <h3 class="font-serif font-extrabold text-xl text-espresso">Store Admin Studio ⚙️</h3>
+                <button onclick="closeOwnerModal()" class="w-8 h-8 rounded-full bg-cream border border-haldi/40 font-bold">✕</button>
             </div>
-
-            <div class="flex flex-wrap gap-2 border-b border-haldi/30 pb-3">
-                <button onclick="switchAdminTab('brand')" id="admin-tab-brand" class="px-3.5 py-2 rounded-full text-xs font-bold bg-espresso text-haldi">1. Brand & PIN</button>
-                <button onclick="switchAdminTab('payment')" id="admin-tab-payment" class="px-3.5 py-2 rounded-full text-xs font-bold bg-cream text-espresso">2. UPI / QR & Bank</button>
-                <button onclick="switchAdminTab('sheets')" id="admin-tab-sheets" class="px-3.5 py-2 rounded-full text-xs font-bold bg-cream text-espresso">3. Google Sheets</button>
-                <button onclick="switchAdminTab('orders')" id="admin-tab-orders" class="px-3.5 py-2 rounded-full text-xs font-bold bg-cream text-espresso">4. Orders</button>
-                <button onclick="switchAdminTab('products')" id="admin-tab-products" class="px-3.5 py-2 rounded-full text-xs font-bold bg-cream text-espresso">5. Products & Approvals <span id="pending-badge" class="ml-1 px-1.5 py-0.5 rounded-full bg-sindoor text-white text-[10px] hidden">0</span></button>
+            <div class="flex flex-wrap gap-1.5 border-b border-haldi/30 pb-3">
+                <button onclick="switchAdminTab('brand')" id="admin-tab-brand" class="px-3 py-1.5 rounded-full text-xs font-bold bg-espresso text-haldi">1. Brand & PIN</button>
+                <button onclick="switchAdminTab('payment')" id="admin-tab-payment" class="px-3 py-1.5 rounded-full text-xs font-bold bg-cream text-espresso">2. UPI & Bank</button>
+                <button onclick="switchAdminTab('sheets')" id="admin-tab-sheets" class="px-3 py-1.5 rounded-full text-xs font-bold bg-cream text-espresso">3. Google Sheets</button>
+                <button onclick="switchAdminTab('orders')" id="admin-tab-orders" class="px-3 py-1.5 rounded-full text-xs font-bold bg-cream text-espresso">4. Orders</button>
+                <button onclick="switchAdminTab('products')" id="admin-tab-products" class="px-3 py-1.5 rounded-full text-xs font-bold bg-cream text-espresso">5. Products <span id="pending-badge" class="ml-1 px-1.5 rounded-full bg-sindoor text-white text-[10px] hidden">0</span></button>
             </div>
-
-            <div id="admin-panel-brand" class="space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <input type="text" id="set-brand-name" placeholder="Brand Name" class="px-3.5 py-2.5 rounded-xl bg-white border border-haldi/50 text-sm font-semibold">
-                    <input type="text" id="owner-phone-input" placeholder="Owner WhatsApp (91...)" class="px-3.5 py-2.5 rounded-xl bg-white border border-haldi/50 text-sm font-semibold">
+            <div id="admin-panel-brand" class="space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input type="text" id="set-brand-name" placeholder="Brand Name" class="px-3.5 py-2 rounded-xl bg-white border border-haldi/50 text-sm font-semibold">
+                    <input type="text" id="owner-phone-input" placeholder="Owner WhatsApp (91...)" class="px-3.5 py-2 rounded-xl bg-white border border-haldi/50 text-sm font-semibold">
+                    <input type="text" id="set-brand-tagline" placeholder="Tagline" class="px-3.5 py-2 rounded-xl bg-white border border-haldi/50 text-sm">
+                    <input type="text" id="set-admin-pin" maxlength="10" placeholder="Admin PIN (GARUD08)" class="px-3.5 py-2 rounded-xl bg-white border border-haldi/50 text-sm font-bold">
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <input type="text" id="set-brand-tagline" placeholder="Tagline" class="px-3.5 py-2.5 rounded-xl bg-white border border-haldi/50 text-sm">
-                    <input type="text" id="set-admin-pin" maxlength="10" placeholder="Admin PIN (GARUD08)" class="px-3.5 py-2.5 rounded-xl bg-white border border-haldi/50 text-sm font-bold">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                    <input type="text" id="set-support-phone" placeholder="Support Call No." class="px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs">
+                    <input type="email" id="set-support-email" placeholder="Support Email" class="px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs">
+                    <input type="text" id="set-support-hours" placeholder="Hours (24×7 Live)" class="px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs">
                 </div>
-                <div class="p-3.5 rounded-2xl bg-cream border border-haldi/40 space-y-2.5">
-                    <p class="text-xs font-extrabold text-peacock">🎧 Customer Support Details (24×7 Help & Support Widget)</p>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                        <input type="text" id="set-support-phone" placeholder="Support Call No. (91...)" class="px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs">
-                        <input type="email" id="set-support-email" placeholder="Support Email" class="px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs">
-                        <input type="text" id="set-support-hours" placeholder="Hours (e.g. 24×7 Live)" class="px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs">
-                    </div>
-                </div>
-                <div class="p-4 rounded-2xl bg-cream border border-haldi/40">
-                    <label class="block text-xs font-extrabold mb-2">Upload Brand Logo</label>
-                    <input type="file" accept="image/*" onchange="handleLogoUpload(event)" class="block w-full text-xs">
-                </div>
-                <button onclick="saveOwnerSettings()" class="w-full btn-pookie font-bold text-xs py-3.5 rounded-full">Save Settings ✅</button>
+                <div class="p-3 rounded-xl bg-cream border border-haldi/40"><label class="block text-xs font-bold mb-1">Upload Brand Logo</label><input type="file" accept="image/*" onchange="handleLogoUpload(event)" class="block w-full text-xs"></div>
+                <button onclick="saveOwnerSettings()" class="w-full btn-pookie font-bold text-xs py-3 rounded-full">Save Settings ✅</button>
             </div>
-
-            <div id="admin-panel-payment" class="hidden space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <input type="text" id="set-upi-id" placeholder="UPI ID (store@upi)" class="px-3.5 py-2.5 rounded-xl bg-white border border-haldi/50 text-sm font-bold">
+            <div id="admin-panel-payment" class="hidden space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input type="text" id="set-upi-id" placeholder="UPI ID" class="px-3.5 py-2 rounded-xl bg-white border border-haldi/50 text-sm font-bold">
                     <input type="file" accept="image/*" onchange="handleQrUpload(event)" class="text-xs">
+                    <input type="text" id="set-bank-holder" placeholder="Account Holder" class="px-3.5 py-2 rounded-xl bg-white border border-haldi/50 text-xs">
+                    <input type="text" id="set-bank-name" placeholder="Bank Name" class="px-3.5 py-2 rounded-xl bg-white border border-haldi/50 text-xs">
+                    <input type="text" id="set-bank-acc" placeholder="Account No." class="px-3.5 py-2 rounded-xl bg-white border border-haldi/50 text-xs">
+                    <input type="text" id="set-bank-ifsc" placeholder="IFSC / Swift" class="px-3.5 py-2 rounded-xl bg-white border border-haldi/50 text-xs">
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <input type="text" id="set-bank-holder" placeholder="Account Holder Name" class="px-3.5 py-2.5 rounded-xl bg-white border border-haldi/50 text-xs">
-                    <input type="text" id="set-bank-name" placeholder="Bank Name" class="px-3.5 py-2.5 rounded-xl bg-white border border-haldi/50 text-xs">
-                    <input type="text" id="set-bank-acc" placeholder="Account Number" class="px-3.5 py-2.5 rounded-xl bg-white border border-haldi/50 text-xs">
-                    <input type="text" id="set-bank-ifsc" placeholder="IFSC / Swift Code" class="px-3.5 py-2.5 rounded-xl bg-white border border-haldi/50 text-xs">
-                </div>
-                <button onclick="saveOwnerSettings()" class="w-full btn-pookie font-bold text-xs py-3.5 rounded-full">Save Payment Details ✅</button>
+                <button onclick="saveOwnerSettings()" class="w-full btn-pookie font-bold text-xs py-3 rounded-full">Save Payment Details ✅</button>
             </div>
-
-            <div id="admin-panel-sheets" class="hidden space-y-4">
-                <div class="p-4 rounded-2xl bg-cream border border-haldi/40 space-y-3">
-                    <div>
-                        <label class="block text-xs font-extrabold mb-1">1️⃣ Customer Orders Google Sheet WebApp URL</label>
-                        <input type="url" id="set-customer-sheet" placeholder="https://script.google.com/macros/s/..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/50 text-xs">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-extrabold mb-1">2️⃣ Artisan / Seller Listings Google Sheet WebApp URL</label>
-                        <input type="url" id="set-seller-sheet" placeholder="https://script.google.com/macros/s/..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-haldi/50 text-xs">
-                    </div>
+            <div id="admin-panel-sheets" class="hidden space-y-3">
+                <div class="p-3.5 rounded-2xl bg-cream border border-haldi/40 space-y-3">
+                    <div><label class="block text-xs font-bold mb-1">1️⃣ Customer Orders Google Sheet WebApp URL</label><input type="url" id="set-customer-sheet" placeholder="https://script.google.com/macros/s/..." class="w-full px-3 py-2 rounded-xl bg-white border border-haldi/50 text-xs"></div>
+                    <div><label class="block text-xs font-bold mb-1">2️⃣ Artisan / Seller Listings Google Sheet WebApp URL</label><input type="url" id="set-seller-sheet" placeholder="https://script.google.com/macros/s/..." class="w-full px-3 py-2 rounded-xl bg-white border border-haldi/50 text-xs"></div>
                 </div>
-                <button onclick="saveOwnerSettings()" class="w-full btn-pookie font-bold text-xs py-3.5 rounded-full">Save Sheet URLs ✅</button>
+                <button onclick="saveOwnerSettings()" class="w-full btn-pookie font-bold text-xs py-3 rounded-full">Save Sheet URLs ✅</button>
             </div>
-
-            <div id="admin-panel-orders" class="hidden space-y-3">
-                <div id="admin-orders-list" class="space-y-2.5 max-h-64 overflow-y-auto"></div>
-            </div>
-
-            <div id="admin-panel-products" class="hidden space-y-4">
-                <div id="admin-pending-box" class="p-4 rounded-2xl bg-rosepetal/50 border border-sindoor/30 space-y-2.5 hidden">
-                    <h4 class="font-serif font-bold text-sm text-sindoor">⏳ Pending Artisan Submissions (Review & Approve Live)</h4>
-                    <div id="admin-pending-list" class="space-y-2 max-h-44 overflow-y-auto"></div>
+            <div id="admin-panel-orders" class="hidden"><div id="admin-orders-list" class="space-y-2 max-h-60 overflow-y-auto"></div></div>
+            <div id="admin-panel-products" class="hidden space-y-3">
+                <div id="admin-pending-box" class="p-3 rounded-2xl bg-rosepetal/50 border border-sindoor/30 space-y-2 hidden">
+                    <h4 class="font-serif font-bold text-xs text-sindoor">⏳ Pending Artisan Approvals</h4>
+                    <div id="admin-pending-list" class="space-y-2 max-h-40 overflow-y-auto"></div>
                 </div>
-
-                <form onsubmit="adminAddProduct(event)" class="p-4 rounded-2xl bg-cream border border-haldi/40 space-y-2.5">
-                    <h4 class="font-serif font-bold text-sm text-espresso">+ Publish New Product Directly</h4>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <form onsubmit="adminAddProduct(event)" class="p-3.5 rounded-2xl bg-cream border border-haldi/40 space-y-2">
+                    <h4 class="font-serif font-bold text-xs text-espresso">+ Publish New Product</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <input type="text" id="adm-title" required placeholder="Product Title *" class="px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs">
                         <input type="number" id="adm-price" required placeholder="Price ₹ *" class="px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs">
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <select id="adm-cat" class="px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs">
-                            <option value="HOME_DECOR">🪔 Home & Sacred Decor</option>
-                            <option value="WEARABLE_ART">✨ Wearable Heritage</option>
-                        </select>
-                        <input type="text" id="adm-hours" placeholder="Crafting Time (e.g. 12 Hours)" class="px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs">
+                        <select id="adm-cat" class="px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs"><option value="HOME_DECOR">🪔 Home Decor</option><option value="WEARABLE_ART">✨ Wearable Heritage</option></select>
+                        <input type="text" id="adm-hours" placeholder="Hours (e.g. 12 Hours)" class="px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs">
                     </div>
                     <input type="file" id="adm-img-file" accept="image/*" class="block w-full text-xs">
-                    <textarea id="adm-story" rows="2" required placeholder="Product Story & Craftsmanship *" class="w-full px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs"></textarea>
+                    <textarea id="adm-story" rows="2" required placeholder="Product Story *" class="w-full px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs"></textarea>
                     <button type="submit" class="w-full btn-pookie font-bold text-xs py-2.5 rounded-full">Publish Product 🚀</button>
                 </form>
-                <div id="admin-product-list" class="space-y-2 max-h-40 overflow-y-auto"></div>
+                <div id="admin-product-list" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
             </div>
         </div>
     </div>
 
-    <!-- CREATOR SUBMISSION MODAL -->
     <div id="creator-wa-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
         <div onclick="closeCreatorWaModal()" class="absolute inset-0 bg-espresso/75 backdrop-blur-sm"></div>
-        <div class="relative w-full max-w-md bg-ivory border-2 border-haldi rounded-[32px] p-6 sm:p-8 shadow-2xl text-center space-y-4">
+        <div class="relative w-full max-w-md bg-ivory border-2 border-haldi rounded-[28px] p-6 shadow-2xl text-center space-y-3">
             <div class="text-4xl">🎉</div>
-            <h3 class="font-serif font-extrabold text-2xl text-espresso">Submission Received!</h3>
-            <p class="text-xs text-espresso/75 leading-relaxed">Your product has been saved to our Admin Approval Queue and Seller Sheet. For priority verification, send details directly on WhatsApp:</p>
-            <a id="creator-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-[#25D366] text-white font-bold text-sm shadow-lg">📲 Fast-Track on WhatsApp ↗</a>
-            <button onclick="closeCreatorWaModal()" class="text-xs font-bold text-peacock underline">Close Window</button>
+            <h3 class="font-serif font-extrabold text-xl text-espresso">Submission Received!</h3>
+            <p class="text-xs text-espresso/75">Saved to Admin Approval Queue & Seller Sheet.</p>
+            <a id="creator-wa-link" href="#" target="_blank" class="w-full flex items-center justify-center gap-2 py-3 px-5 rounded-full bg-[#25D366] text-white font-bold text-sm">📲 Fast-Track on WhatsApp ↗</a>
+            <button onclick="closeCreatorWaModal()" class="text-xs font-bold text-peacock underline">Close</button>
         </div>
     </div>
 
-    <!-- TOAST -->
-    <div id="pookie-toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
-        <div class="px-5 py-3 rounded-full bg-espresso text-haldi border border-haldi font-semibold text-xs shadow-xl flex items-center gap-2">
-            <span>🌼</span><span id="toast-text">Saved!</span>
+    <!-- 24*7 HELP WIDGET -->
+    <button onclick="toggleHelpWidget()" class="fixed bottom-4 right-4 z-40 flex items-center gap-1.5 px-3.5 py-3 rounded-full bg-gradient-to-r from-peacock to-espresso text-ivory border-2 border-haldi shadow-2xl">
+        <span class="text-base">🎧</span><span class="font-bold text-xs">24×7 Help</span><span class="w-2 h-2 rounded-full bg-green-400 animate-ping"></span>
+    </button>
+
+    <div id="help-widget-panel" class="fixed bottom-20 right-3 left-3 sm:left-auto sm:right-6 z-50 hidden sm:w-96 bg-ivory border-2 border-haldi rounded-[24px] shadow-2xl overflow-hidden flex flex-col max-h-[75dvh]">
+        <div class="p-3.5 bg-gradient-to-r from-peacock to-espresso text-ivory flex items-center justify-between">
+            <div class="flex items-center gap-2"><span class="text-lg">🪔</span><div><h4 class="font-serif font-extrabold text-sm"><span data-brand-name>ARTISAN HAVELI</span> Support</h4><p class="text-[10px] text-haldi">AI Concierge • Human Desk</p></div></div>
+            <button onclick="toggleHelpWidget()" class="w-7 h-7 rounded-full bg-white/15 text-white text-xs font-bold">✕</button>
         </div>
+        <div class="grid grid-cols-2 bg-cream border-b border-haldi/30 p-1.5 gap-1.5">
+            <button onclick="switchHelpTab('ai')" id="help-tab-ai" class="py-1.5 rounded-xl text-xs font-bold bg-sindoor text-white">🤖 AI Bot</button>
+            <button onclick="switchHelpTab('human')" id="help-tab-human" class="py-1.5 rounded-xl text-xs font-bold bg-white text-espresso border border-haldi/30">👨‍💼 Human</button>
+        </div>
+        <div id="help-body-ai" class="flex flex-col h-72">
+            <div id="ai-chat-messages" class="flex-1 p-3 overflow-y-auto space-y-2 text-xs">
+                <div class="p-2.5 rounded-2xl bg-white border border-haldi/35 text-espresso">Welcome! Ask me about <strong>Order Tracking, Payments, Shipping</strong>, or <strong>Selling With Us</strong>.</div>
+            </div>
+            <div class="px-3 py-1.5 bg-cream/80 border-t border-haldi/25 flex gap-1.5 overflow-x-auto no-scrollbar">
+                <button onclick="askQuickBot('Track my order')" class="shrink-0 px-2.5 py-1 rounded-full bg-white border border-haldi/40 text-[10px] font-bold text-peacock">📦 Track</button>
+                <button onclick="askQuickBot('Payment methods')" class="shrink-0 px-2.5 py-1 rounded-full bg-white border border-haldi/40 text-[10px] font-bold text-sindoor">💳 Payment</button>
+                <button onclick="askQuickBot('Shipping time')" class="shrink-0 px-2.5 py-1 rounded-full bg-white border border-haldi/40 text-[10px] font-bold text-espresso">🚚 Shipping</button>
+            </div>
+            <form onsubmit="handleAiChatSubmit(event)" class="p-2 bg-white border-t border-haldi/30 flex gap-2">
+                <input type="text" id="ai-chat-input" placeholder="Ask a question..." class="flex-1 px-3 py-1.5 rounded-xl bg-cream/60 border border-haldi/40 text-xs">
+                <button type="submit" class="px-3 py-1.5 rounded-xl bg-sindoor text-white font-bold text-xs">Send</button>
+            </form>
+        </div>
+        <div id="help-body-human" class="hidden p-3.5 space-y-2.5 bg-ivory h-72 overflow-y-auto">
+            <form onsubmit="event.preventDefault(); connectHumanWhatsApp();" class="space-y-2">
+                <input type="text" id="human-help-name" required placeholder="Your Name *" class="w-full px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs">
+                <input type="text" id="human-help-order" placeholder="Order ID (Optional)" class="w-full px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs">
+                <textarea id="human-help-issue" rows="2" required placeholder="How can we help? *" class="w-full px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs"></textarea>
+                <button type="submit" class="w-full py-2.5 rounded-full bg-[#25D366] text-white font-bold text-xs">💬 Chat on WhatsApp ↗</button>
+            </form>
+            <div class="pt-2 border-t border-haldi/30 grid grid-cols-2 gap-2 text-xs">
+                <a id="human-call-link" href="tel:+919876543210" class="py-2 rounded-full bg-espresso text-haldi font-bold text-[11px] text-center">📞 Call</a>
+                <a id="human-email-link" href="mailto:concierge@artisanhaveli.com" class="py-2 rounded-full bg-white border border-haldi/50 text-espresso font-bold text-[11px] text-center">✉️ Email</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="pookie-toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 max-w-[90vw]">
+        <div class="px-4 py-2.5 rounded-full bg-espresso text-haldi border border-haldi font-semibold text-xs shadow-xl flex items-center gap-2"><span>🌼</span><span id="toast-text">Saved!</span></div>
     </div>
 
     <script>
-        // ==========================================================
-        // BILINGUAL DICTIONARY (GLOBAL ENGLISH + ROYAL HINGLISH)
-        // ==========================================================
         let currentLang = 'en';
         const I18N = {
-            en: {
-                gateWelcome: "✨ Welcome to the Royal Artisan Boutique ✨",
-                gateSub: "Step inside our curated heritage gallery — greeted with a royal temple chime and marigold petals.",
-                gateBtn: "🚪 Enter the Royal Boutique",
-                gateSkip: "Enter Silently (Mute)",
-                navGallery: "Gallery",
-                navSell: "Sell With Us",
-                navAbout: "Our Story",
-                navTrack: "📦 Track Order",
-                navBag: "My Bag",
-                badge1: "✨ 100% Handcrafted",
-                badge2: "🪔 Ethically Sourced",
-                badge3: "💳 Instant Checkout & Live Tracking",
-                heroTitle: `Here You Don’t Just Shop, <br class="hidden sm:inline"><span class="text-sindoor italic">You Collect Stories.</span>`,
-                heroDesc: `Welcome to <strong data-brand-name class="font-bold text-espresso">ARTISAN HAVELI</strong> — a curated boutique where master craftsmen pour heart, heritage, and hours of devotion into every piece. Explore authentic creations, checkout seamlessly, and track your order live.`,
-                heroCta1: "🪔 Explore Collection →",
-                heroCta2: "📦 Track Your Order",
-                stat1: "Artisan Verified",
-                stat2: "AI + Human Help",
-                stat3: "Zero Middlemen",
-                archQuote: `"Where Heritage Meets Modern Luxury"`,
-                replayGate: "🚪 Replay Gate",
-                galTag: "✨ Curated Gallery & Boutique",
-                galTitle: `Every Creation Holds a <span class="text-sindoor italic">Timeless Story</span>`,
-                tabAll: "🌸 All Creations",
-                tabOrig: "👑 Studio Originals",
-                tabComm: "🤝 Partner Artisans",
-                tabHome: "🪔 Home & Sacred Decor",
-                tabWear: "✨ Wearable Heritage",
-                sellBadge: "🤝 Open Creator & Artisan Marketplace",
-                sellTitle: `Your Unique Craft, <span class="text-haldi italic">Global Buyers Brought by Us!</span>`,
-                sellDesc: "Submit your handcrafted piece below — your listing goes directly to our Admin Approval Queue, Seller Google Sheet, and WhatsApp for quick verification.",
-                sellFormTitle: "List Your Creation ✨",
-                sellSubmitBtn: "📩 Submit for Curation Review",
-                bagTitle: "Your Royal Bag 🛍️",
-                bagTotal: "Subtotal",
-                bagCheckout: "Proceed to Checkout →",
-                readStoryBtn: "📖 Read Story",
-                addToBagBtn: "+ Add to Bag"
-            },
-            hi: {
-                gateWelcome: "✨ Padharo Mhare Digital Haveli ✨",
-                gateSub: "Darwaza kholne ke liye niche click karein — shahi ghanti aur phoolon ki varsha ke saath swagat hai.",
-                gateBtn: "🚪 Haveli Ka Darwaza Kholein",
-                gateSkip: "Seedha Andar Jayein (Mute)",
-                navGallery: "Kala Darshan",
-                navSell: "Apna Hunar Bechein",
-                navAbout: "Hamari Kahani",
-                navTrack: "📦 Track Order",
-                navBag: "Meri Potli",
-                badge1: "✨ 100% Haath Se Bana",
-                badge2: "🪔 Dil Se Crafted",
-                badge3: "💳 UPI / QR & Bank Transfer",
-                heroTitle: `Yahan Kharidari Nahi, <br class="hidden sm:inline"><span class="text-sindoor italic">Kahaniyan</span> Milti Hain.`,
-                heroDesc: `Swagat hai <strong data-brand-name class="font-bold text-espresso">ARTISAN HAVELI</strong> ki digital haveli mein — jahan har piece ek karigar ke dil, samay aur parampara se banta hai. Apni pasand ki kalakriti chunein aur apna order live track karein.`,
-                heroCta1: "🪔 Kala Darshan Karein →",
-                heroCta2: "📦 Apna Order Track Karein",
-                stat1: "Verified Karigar",
-                stat2: "AI + Human Sahayata",
-                stat3: "Seedha Karigar Se",
-                archQuote: `"Kala aur Parampara ka Naya Ghar"`,
-                replayGate: "🚪 Replay Gate",
-                galTag: "✨ Kala Darshan & Collection",
-                galTitle: `Har Creation Ki Ek <span class="text-sindoor italic">Pookie Kahani</span>`,
-                tabAll: "🌸 Sabhi Creations",
-                tabOrig: "👑 Studio Originals",
-                tabComm: "🤝 Community Karigars",
-                tabHome: "🪔 Home & Mandap Decor",
-                tabWear: "✨ Wearable Virasat",
-                sellBadge: "🤝 Open Creator & Karigar Initiative",
-                sellTitle: `Aapka Unique Product ya Idea, <span class="text-haldi italic">Customers Lana Hamari Zimmedari!</span>`,
-                sellDesc: "Apna product yahan list karein — aapki details seedha hamare Admin Approval, Google Sheet aur WhatsApp par pahunch jayengi!",
-                sellFormTitle: "Apni Creation List Karein ✨",
-                sellSubmitBtn: "📩 Team Review Ke Liye Bhejein",
-                bagTitle: "Aapki Pookie Potli 🛍️",
-                bagTotal: "Kul Yog (Total)",
-                bagCheckout: "Aage Badhein (Checkout) →",
-                readStoryBtn: "📖 Kahani Padhein",
-                addToBagBtn: "+ Potli Mein Rakhein"
-            }
+            en: { gateWelcome: "✨ Welcome to the Royal Artisan Boutique ✨", gateSub: "Step inside our curated heritage gallery — greeted with a royal temple chime and marigold petals.", gateBtn: "🚪 Enter the Royal Boutique", gateSkip: "Enter Silently (Mute)", navGallery: "Gallery", navSell: "Sell With Us", navAbout: "Our Story", navTrack: "📦 Track Order", navBag: "My Bag", badge1: "✨ 100% Handcrafted", badge2: "🪔 Ethically Sourced", badge3: "💳 Instant Checkout & Live Tracking", heroTitle: `Here You Don’t Just Shop, <br class="hidden sm:inline"><span class="text-sindoor italic">You Collect Stories.</span>`, heroDesc: `Welcome to <strong data-brand-name class="font-bold text-espresso">ARTISAN HAVELI</strong> — a curated boutique where master craftsmen pour heart, heritage, and hours of devotion into every piece.`, heroCta1: "🪔 Explore Collection →", heroCta2: "📦 Track Your Order", archQuote: `"Where Heritage Meets Modern Luxury"`, replayGate: "🚪 Replay Gate", galTag: "✨ Curated Gallery & Boutique", galTitle: `Every Creation Holds a <span class="text-sindoor italic">Timeless Story</span>`, tabAll: "🌸 All Creations", tabOrig: "👑 Studio Originals", tabComm: "🤝 Partner Artisans", tabHome: "🪔 Home & Sacred Decor", tabWear: "✨ Wearable Heritage", sellBadge: "🤝 Open Creator & Artisan Marketplace", sellTitle: `Your Unique Craft, <span class="text-haldi italic">Global Buyers Brought by Us!</span>`, sellDesc: "Submit your handcrafted piece below — your listing goes directly to our Admin Approval Queue, Seller Google Sheet, and WhatsApp.", sellFormTitle: "List Your Creation ✨", sellSubmitBtn: "📩 Submit for Curation Review", bagTitle: "Your Royal Bag 🛍️", bagTotal: "Subtotal", bagCheckout: "Proceed to Checkout →", readStoryBtn: "📖 Read Story", addToBagBtn: "+ Add to Bag" },
+            hi: { gateWelcome: "✨ Padharo Mhare Digital Haveli ✨", gateSub: "Darwaza kholne ke liye niche click karein — shahi ghanti aur phoolon ki varsha ke saath swagat hai.", gateBtn: "🚪 Haveli Ka Darwaza Kholein", gateSkip: "Seedha Andar Jayein (Mute)", navGallery: "Kala Darshan", navSell: "Apna Hunar Bechein", navAbout: "Hamari Kahani", navTrack: "📦 Track Order", navBag: "Meri Potli", badge1: "✨ 100% Haath Se Bana", badge2: "🪔 Dil Se Crafted", badge3: "💳 UPI / QR & Bank Transfer", heroTitle: `Yahan Kharidari Nahi, <br class="hidden sm:inline"><span class="text-sindoor italic">Kahaniyan</span> Milti Hain.`, heroDesc: `Swagat hai <strong data-brand-name class="font-bold text-espresso">ARTISAN HAVELI</strong> ki digital haveli mein — jahan har piece ek karigar ke dil aur parampara se banta hai.`, heroCta1: "🪔 Kala Darshan Karein →", heroCta2: "📦 Apna Order Track Karein", archQuote: `"Kala aur Parampara ka Naya Ghar"`, replayGate: "🚪 Replay Gate", galTag: "✨ Kala Darshan & Collection", galTitle: `Har Creation Ki Ek <span class="text-sindoor italic">Pookie Kahani</span>`, tabAll: "🌸 Sabhi Creations", tabOrig: "👑 Studio Originals", tabComm: "🤝 Community Karigars", tabHome: "🪔 Home & Mandap Decor", tabWear: "✨ Wearable Virasat", sellBadge: "🤝 Open Creator & Karigar Initiative", sellTitle: `Aapka Unique Product ya Idea, <span class="text-haldi italic">Customers Lana Hamari Zimmedari!</span>`, sellDesc: "Apna product yahan list karein — details seedha Admin Approval aur Google Sheet par pahunch jayengi!", sellFormTitle: "Apni Creation List Karein ✨", sellSubmitBtn: "📩 Team Review Ke Liye Bhejein", bagTitle: "Aapki Pookie Potli 🛍️", bagTotal: "Kul Yog", bagCheckout: "Aage Badhein (Checkout) →", readStoryBtn: "📖 Kahani Padhein", addToBagBtn: "+ Potli Mein Rakhein" }
         };
 
-        function toggleLanguage() {
-            currentLang = currentLang === 'en' ? 'hi' : 'en';
-            document.getElementById('lang-btn').textContent = currentLang === 'en' ? '🌐 EN' : '🪔 हिन्दी';
-            applyLanguage();
-            renderCreations();
-            showToast(currentLang === 'en' ? 'Language: Global English 🌐' : 'Bhasha: Royal Hinglish 🪔');
-        }
-
-        function applyLanguage() {
-            const dict = I18N[currentLang];
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (dict[key]) {
-                    el.innerHTML = dict[key];
-                    applyBrandAssets();
-                }
-            });
-        }
-
-        // ==========================================================
-        // CURATED LUXURY ARTISAN CATALOG (6 ITEMS)
-        // ==========================================================
         const DEFAULT_CREATIONS = [
-            { id: 'AH-101', title: 'Saffron & 24K Gold Leaf Resin Jharokha', type: 'GARUD_ORIGINAL', categoryTag: 'Home & Sacred Decor', filterCat: 'HOME_DECOR', artisan: 'Studio Original', city: 'Udaipur', hours: '16 Hours Handcrafted', price: 1899, image: 'https://images.unsplash.com/photo-1602872030219-ad2b9a54315c?auto=format&fit=crop&w=700&q=80', emotion: 'Brings timeless palace serenity and golden warmth to your sacred corner.', story: 'Hand-poured across 3 days in layered resin infused with real saffron petals and 24K gold leaf.', description: 'Dimensions: 10 x 7 inches • Material: Archival Resin & Brass • Care: Wipe with dry microfiber cloth.' },
-            { id: 'AH-102', title: 'Royal Peacock Hand-Painted Silk Potli', type: 'GARUD_ORIGINAL', categoryTag: 'Wearable Heritage', filterCat: 'WEARABLE_ART', artisan: 'Studio Original', city: 'Jaipur', hours: '14 Hours Embroidery', price: 1499, image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80', emotion: 'An heirloom evening clutch crafted for weddings and festive galas.', story: 'Pure raw silk painted with fine squirrel-hair brushes and finished with antique zari tassels.', description: 'Material: 100% Raw Mulberry Silk • Lining: Satin • Closure: Hand-braided Pearl Drawstring.' },
-            { id: 'AH-103', title: 'Madhubani Hand-Painted Terracotta Tea Set', type: 'COMMUNITY_KARIGAR', categoryTag: 'Partner Artisan', filterCat: 'HOME_DECOR', artisan: 'Meera Kumhar', city: 'Mithila', hours: '11 Hours Wheel & Brush', price: 899, image: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=700&q=80', emotion: 'Turns your evening chai ritual into an intimate celebration of folk art.', story: 'Wheel-thrown river clay sun-dried and hand-illustrated with natural mineral pigments.', description: 'Set of 4 Cups + Tray • Food-Safe Glaze • Microwave Safe.' },
-            { id: 'AH-104', title: 'Hand-Hammered Vintage Brass Diya Urli', type: 'GARUD_ORIGINAL', categoryTag: 'Home & Sacred Decor', filterCat: 'HOME_DECOR', artisan: 'Studio Original', city: 'Moradabad', hours: '20 Hours Metalwork', price: 2499, image: 'https://images.unsplash.com/photo-1605371924599-2d0365da1ae0?auto=format&fit=crop&w=700&q=80', emotion: 'Float fresh marigolds and tea-lights for a mesmerizing royal entryway.', story: 'Forged by third-generation Thathera metalsmiths using traditional hand-hammering techniques.', description: 'Diameter: 12 inches • Weight: 1.4 kg • Solid Pure Brass.' },
-            { id: 'AH-105', title: 'Kundan & Meenakari Heritage Jhumka Drops', type: 'COMMUNITY_KARIGAR', categoryTag: 'Wearable Heritage', filterCat: 'WEARABLE_ART', artisan: 'Aarav Soni', city: 'Bikaner', hours: '18 Hours Filigree', price: 1650, image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80', emotion: 'Feather-light royal elegance designed to frame your festive smile.', story: 'Hand-set uncut glass kundan stones with crimson enamel meenakari detailing on the reverse.', description: 'Base: Gold-Plated Brass • Weight: 18g per pair • Hypoallergenic Push Back.' },
-            { id: 'AH-106', title: 'Handloom Banarasi Brocade Cushion Covers', type: 'COMMUNITY_KARIGAR', categoryTag: 'Home & Sacred Decor', filterCat: 'HOME_DECOR', artisan: 'Zafar Bunkar', city: 'Varanasi', hours: '22 Hours Pit-Loom', price: 1399, image: 'https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=700&q=80', emotion: 'Drapes your living room in centuries-old Banarasi weaving heritage.', story: 'Woven on a traditional wooden pit-loom using metallic gold threads and crimson silk.', description: 'Set of 2 • Size: 16 x 16 inches • Concealed Zipper Closure.' }
+            { id: 'AH-101', title: 'Saffron & 24K Gold Leaf Resin Jharokha', type: 'GARUD_ORIGINAL', categoryTag: 'Home & Sacred Decor', filterCat: 'HOME_DECOR', artisan: 'Studio Original', city: 'Udaipur', hours: '16 Hours', price: 1899, image: 'https://images.unsplash.com/photo-1602872030219-ad2b9a54315c?auto=format&fit=crop&w=600&q=80', emotion: 'Brings timeless palace serenity to your sacred corner.', story: 'Hand-poured across 3 days in layered resin infused with saffron petals and 24K gold leaf.', description: '10 x 7 inches • Archival Resin & Brass' },
+            { id: 'AH-102', title: 'Royal Peacock Hand-Painted Silk Potli', type: 'GARUD_ORIGINAL', categoryTag: 'Wearable Heritage', filterCat: 'WEARABLE_ART', artisan: 'Studio Original', city: 'Jaipur', hours: '14 Hours', price: 1499, image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80', emotion: 'An heirloom evening clutch crafted for weddings.', story: 'Pure raw silk painted with fine brushes and finished with antique zari tassels.', description: '100% Raw Mulberry Silk • Pearl Drawstring' },
+            { id: 'AH-103', title: 'Madhubani Hand-Painted Terracotta Tea Set', type: 'COMMUNITY_KARIGAR', categoryTag: 'Partner Artisan', filterCat: 'HOME_DECOR', artisan: 'Meera Kumhar', city: 'Mithila', hours: '11 Hours', price: 899, image: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80', emotion: 'Turns your evening chai ritual into a celebration of folk art.', story: 'Wheel-thrown river clay illustrated with natural mineral pigments.', description: 'Set of 4 Cups + Tray • Microwave Safe' },
+            { id: 'AH-104', title: 'Hand-Hammered Vintage Brass Diya Urli', type: 'GARUD_ORIGINAL', categoryTag: 'Home & Sacred Decor', filterCat: 'HOME_DECOR', artisan: 'Studio Original', city: 'Moradabad', hours: '20 Hours', price: 2499, image: 'https://images.unsplash.com/photo-1605371924599-2d0365da1ae0?auto=format&fit=crop&w=600&q=80', emotion: 'Float fresh marigolds for a mesmerizing royal entryway.', story: 'Forged by third-generation Thathera metalsmiths.', description: 'Diameter: 12 inches • Pure Brass' },
+            { id: 'AH-105', title: 'Kundan & Meenakari Heritage Jhumka', type: 'COMMUNITY_KARIGAR', categoryTag: 'Wearable Heritage', filterCat: 'WEARABLE_ART', artisan: 'Aarav Soni', city: 'Bikaner', hours: '18 Hours', price: 1650, image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80', emotion: 'Feather-light royal elegance for festive occasions.', story: 'Hand-set uncut kundan stones with crimson meenakari enamel.', description: 'Gold-Plated Brass • Weight: 18g' },
+            { id: 'AH-106', title: 'Handloom Banarasi Brocade Cushion Covers', type: 'COMMUNITY_KARIGAR', categoryTag: 'Home & Sacred Decor', filterCat: 'HOME_DECOR', artisan: 'Zafar Bunkar', city: 'Varanasi', hours: '22 Hours', price: 1399, image: 'https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=600&q=80', emotion: 'Drapes your living room in Banarasi weaving heritage.', story: 'Woven on a wooden pit-loom using metallic gold threads.', description: 'Set of 2 • 16 x 16 inches' }
         ];
-
-        function escapeHTML(str) {
-            return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-        }
 
         const DEFAULT_PIN = 'GARUD08';
         let creations = JSON.parse(localStorage.getItem('haveli_creations_v3')) || DEFAULT_CREATIONS;
@@ -734,13 +541,13 @@
         let storeConfig = JSON.parse(localStorage.getItem('haveli_config_v3')) || {
             brandName: 'ARTISAN HAVELI', tagline: 'Handcrafted Luxury • Crafted with Soul', whatsappNumber: '919876543210',
             adminPin: DEFAULT_PIN, logoDataUrl: '', upiId: 'artisanhaveli@upi', qrDataUrl: '',
-            bankHolder: 'Artisan Haveli Studio', bankName: 'State Bank of India',
-            bankAcc: '00001234567890', bankIfsc: 'SBIN0001234', supportPhone: '919876543210', supportEmail: 'concierge@artisanhaveli.com', supportHours: '24×7 Live', customerSheetUrl: '', sellerSheetUrl: ''
+            bankHolder: 'Artisan Haveli Studio', bankName: 'State Bank of India', bankAcc: '00001234567890', bankIfsc: 'SBIN0001234',
+            supportPhone: '919876543210', supportEmail: 'concierge@artisanhaveli.com', supportHours: '24×7 Live', customerSheetUrl: '', sellerSheetUrl: ''
         };
 
-        let activeFilter = 'ALL', petalsRunning = true, soundEnabled = true, logoTapCount = 0;
-        let magicWandMode = false, lastWandSoundTime = 0;
+        let activeFilter = 'ALL', petalsRunning = true, soundEnabled = true, logoTapCount = 0, magicWandMode = false, magicParticles = [];
 
+        function escapeHTML(str) { return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
         function saveAll() {
             try {
                 localStorage.setItem('haveli_creations_v3', JSON.stringify(creations));
@@ -751,243 +558,21 @@
             } catch (e) {}
         }
 
-        // ==========================================================
-        // LEGAL & TRUST PAGES CONTENT (FLIPPA COMPLIANT)
-        // ==========================================================
-        const LEGAL_DOCS = {
-            about: {
-                title: '🏛️ About Artisan Haveli',
-                html: `<p><strong>Artisan Haveli</strong> is a curated digital boutique and multi-vendor heritage marketplace built to bridge the gap between master traditional craftsmen and discerning global collectors.</p>
-                <p>Every artifact listed in our gallery undergoes a strict curation review to verify authenticity, craftsmanship hours, and ethical sourcing. By eliminating middlemen, we ensure artisans receive fair value while collectors acquire museum-worthy pieces with verified provenance.</p>`
-            },
-            shipping: {
-                title: '🚚 Shipping & Return Policy',
-                html: `<p><strong>Handcrafted Dispatch Timeline:</strong> Because every piece is individually handcrafted or finished to order, dispatch typically takes <strong>3–5 business days</strong>. Standard tracked delivery takes 5–7 business days domestically and 7–14 days internationally.</p>
-                <p><strong>Damage-Free Guarantee & Returns:</strong> Every item is shipped in reinforced protective packaging. If your order arrives damaged in transit, please share an unboxing video within <strong>48 hours of delivery</strong> via our 24×7 Support Concierge for a free replacement or 100% refund.</p>`
-            },
-            privacy: {
-                title: '🔒 Privacy Policy',
-                html: `<p>Your privacy is paramount. We collect only the essential details required to fulfill and ship your orders—specifically your name, shipping address, contact number, and order preferences.</p>
-                <p>We never sell, rent, or trade customer personal information to third-party marketers. Payment references and order records are stored securely for customer service and order tracking purposes only.</p>`
-            },
-            terms: {
-                title: '📜 Terms & Conditions',
-                html: `<p>By accessing and placing orders on this storefront, you acknowledge that handcrafted products carry natural variations in texture, brushstroke, and finish—which are hallmarks of authentic handmade artistry rather than defects.</p>
-                <p>All listed prices are transparent and confirmed at checkout. Partner artisans submitting creations agree to our quality verification and authentic origin standards.</p>`
-            }
-        };
-
-        function openLegalModal(type) {
-            const doc = LEGAL_DOCS[type];
-            if (!doc) return;
-            document.getElementById('legal-modal-title').textContent = doc.title;
-            document.getElementById('legal-modal-content').innerHTML = doc.html;
-            document.getElementById('legal-modal').classList.remove('hidden');
-        }
-        function closeLegalModal() { document.getElementById('legal-modal').classList.add('hidden'); }
-
-        // ==========================================================
-        // ROYAL AUDIO & MAGIC CANVAS
-        // ==========================================================
         const RoyalAudio = {
             ctx: null,
-            init() {
-                if (!this.ctx) {
-                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                    if (AudioCtx) this.ctx = new AudioCtx();
-                }
-                if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
-            },
-            playTempleBell() {
-                if (!soundEnabled) return;
-                this.init();
-                const now = this.ctx.currentTime;
-                [523.25, 1046.5, 1567.98].forEach((freq, i) => {
-                    const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
-                    osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now);
-                    gain.gain.setValueAtTime(0.25 / (i + 1), now);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
-                    osc.connect(gain); gain.connect(this.ctx.destination);
-                    osc.start(now); osc.stop(now + 2.8);
-                });
-            },
-            playSparkleChime() {
-                if (!soundEnabled) return;
-                this.init();
-                const now = this.ctx.currentTime;
-                [880, 1174.66, 1318.5, 1760].forEach((freq, idx) => {
-                    const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
-                    osc.type = 'triangle'; osc.frequency.setValueAtTime(freq, now + idx * 0.06);
-                    gain.gain.setValueAtTime(0.12, now + idx * 0.06);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.06 + 0.5);
-                    osc.connect(gain); gain.connect(this.ctx.destination);
-                    osc.start(now + idx * 0.06); osc.stop(now + idx * 0.06 + 0.5);
-                });
-            },
-            playMagicWandSpell() {
-                if (!soundEnabled) return;
-                this.init();
-                const now = this.ctx.currentTime;
-                [1046.50, 1318.51, 1567.98, 2093.00, 2637.02, 3135.96].forEach((freq, idx) => {
-                    const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(freq, now + idx * 0.045);
-                    osc.frequency.exponentialRampToValueAtTime(freq * 1.06, now + idx * 0.045 + 0.35);
-                    gain.gain.setValueAtTime(0.14, now + idx * 0.045);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.045 + 0.45);
-                    osc.connect(gain); gain.connect(this.ctx.destination);
-                    osc.start(now + idx * 0.045); osc.stop(now + idx * 0.045 + 0.45);
-                });
-            },
-            playWandTrailTick() {
-                if (!soundEnabled) return;
-                const nowMs = Date.now();
-                if (nowMs - lastWandSoundTime < 140) return;
-                lastWandSoundTime = nowMs;
-                this.init();
-                const now = this.ctx.currentTime;
-                const pitches = [1567.98, 1760, 1975.53, 2093, 2349.32, 2637];
-                const freq = pitches[Math.floor(Math.random() * pitches.length)];
-                const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
-                osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now);
-                gain.gain.setValueAtTime(0.06, now);
-                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
-                osc.connect(gain); gain.connect(this.ctx.destination);
-                osc.start(now); osc.stop(now + 0.25);
-            }
+            init() { if (!this.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) this.ctx = new AC(); } if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {}); },
+            playTempleBell() { if (!soundEnabled) return; this.init(); const now = this.ctx.currentTime; [523.25, 1046.5].forEach((f, i) => { const o = this.ctx.createOscillator(), g = this.ctx.createGain(); o.frequency.setValueAtTime(f, now); g.gain.setValueAtTime(0.2/(i+1), now); g.gain.exponentialRampToValueAtTime(0.001, now+2); o.connect(g); g.connect(this.ctx.destination); o.start(now); o.stop(now+2); }); },
+            playSparkleChime() { if (!soundEnabled) return; this.init(); const now = this.ctx.currentTime; [880, 1318.5, 1760].forEach((f, idx) => { const o = this.ctx.createOscillator(), g = this.ctx.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(f, now+idx*0.05); g.gain.setValueAtTime(0.1, now+idx*0.05); g.gain.exponentialRampToValueAtTime(0.001, now+idx*0.05+0.4); o.connect(g); g.connect(this.ctx.destination); o.start(now+idx*0.05); o.stop(now+idx*0.05+0.4); }); }
         };
 
-        function toggleSound() {
-            soundEnabled = !soundEnabled;
-            document.getElementById('sound-btn').textContent = soundEnabled ? '🔔' : '🔇';
-            if (soundEnabled) RoyalAudio.playSparkleChime();
-            showToast(soundEnabled ? 'Royal Sound On 🔔' : 'Sound Muted 🔇');
-        }
-
-        function toggleMagicWand() {
-            magicWandMode = !magicWandMode;
-            const btn = document.getElementById('wand-btn');
-            const label = document.getElementById('wand-label');
-            if (magicWandMode) {
-                document.body.classList.add('magic-wand-active');
-                btn.classList.remove('bg-amber-100', 'text-amber-900');
-                btn.classList.add('bg-haldi', 'text-espresso', 'ring-2', 'ring-sindoor');
-                if (label) label.textContent = 'Magic On';
-                RoyalAudio.playMagicWandSpell();
-                triggerMagicBurst(window.innerWidth / 2, window.innerHeight / 3, 55, true);
-                showToast('🪄 Magic Wand Active! Move cursor or click anywhere ✨');
-            } else {
-                document.body.classList.remove('magic-wand-active');
-                btn.classList.add('bg-amber-100', 'text-amber-900');
-                btn.classList.remove('bg-haldi', 'text-espresso', 'ring-2', 'ring-sindoor');
-                if (label) label.textContent = 'Magic';
-                showToast('Magic Wand Off');
-            }
-        }
-
-        function openHaveliGate() {
-            RoyalAudio.playTempleBell();
-            triggerMagicBurst(window.innerWidth / 2, window.innerHeight / 2, 65, true);
-            document.getElementById('gate-center-badge').style.opacity = '0';
-            setTimeout(() => document.getElementById('haveli-gate-overlay').classList.add('gate-opened'), 300);
-        }
-
-        function skipHaveliGate() {
-            soundEnabled = false;
-            document.getElementById('sound-btn').textContent = '🔇';
-            document.getElementById('haveli-gate-overlay').classList.add('gate-opened');
-        }
-
-        function reopenHaveliGate() {
-            document.getElementById('gate-center-badge').style.opacity = '1';
-            document.getElementById('haveli-gate-overlay').classList.remove('gate-opened');
-        }
-
-        let magicParticles = [];
-        function triggerMagicBurst(x, y, count = 30, starMode = false) {
-            const colors = ['#FDE68A', '#F59E0B', '#D94E67', '#FFFBEB', '#38BDF8', '#F472B6'];
-            for (let i = 0; i < count; i++) {
-                const angle = Math.random() * Math.PI * 2;
-                const speed = Math.random() * (starMode ? 6 : 4) + 1;
-                magicParticles.push({
-                    x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 1.2,
-                    size: Math.random() * (starMode ? 6 : 4) + 2, alpha: 1,
-                    isStar: starMode || Math.random() > 0.45, rotation: Math.random() * Math.PI * 2,
-                    color: colors[Math.floor(Math.random() * colors.length)]
-                });
-            }
-        }
-
-        function drawStarShape(ctx, cx, cy, spikes, outerRadius, innerRadius) {
-            let rot = Math.PI / 2 * 3, step = Math.PI / spikes;
-            ctx.beginPath(); ctx.moveTo(cx, cy - outerRadius);
-            for (let i = 0; i < spikes; i++) {
-                ctx.lineTo(cx + Math.cos(rot) * outerRadius, cy + Math.sin(rot) * outerRadius); rot += step;
-                ctx.lineTo(cx + Math.cos(rot) * innerRadius, cy + Math.sin(rot) * innerRadius); rot += step;
-            }
-            ctx.closePath(); ctx.fill();
-        }
-
-        function initMagicCanvas() {
-            const canvas = document.getElementById('magic-canvas'), ctx = canvas.getContext('2d');
-            function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-            window.addEventListener('resize', resize); resize();
-
-            const spawnTrail = (x, y) => {
-                const count = magicWandMode ? 4 : 1;
-                if (!magicWandMode && Math.random() > 0.35) return;
-                const colors = ['#FDE68A', '#F59E0B', '#D94E67', '#FFFFFF'];
-                for (let i = 0; i < count; i++) {
-                    magicParticles.push({
-                        x: x + (Math.random() - 0.5) * 10, y: y + (Math.random() - 0.5) * 10,
-                        vx: (Math.random() - 0.5) * 2.2, vy: -Math.random() * 2.2 - 0.5,
-                        size: Math.random() * (magicWandMode ? 5 : 3) + 2, alpha: 1,
-                        isStar: magicWandMode ? true : Math.random() > 0.6, rotation: Math.random() * Math.PI,
-                        color: colors[Math.floor(Math.random() * colors.length)]
-                    });
-                }
-                if (magicWandMode) RoyalAudio.playWandTrailTick();
-            };
-
-            window.addEventListener('mousemove', (e) => spawnTrail(e.clientX, e.clientY));
-            window.addEventListener('touchmove', (e) => { if (e.touches[0]) spawnTrail(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-            window.addEventListener('click', (e) => {
-                triggerMagicBurst(e.clientX, e.clientY, magicWandMode ? 45 : 16, magicWandMode);
-                if (magicWandMode) RoyalAudio.playMagicWandSpell();
-            });
-
-            function animate() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                for (let i = magicParticles.length - 1; i >= 0; i--) {
-                    const p = magicParticles[i];
-                    p.x += p.vx; p.y += p.vy; p.vy += 0.03; p.rotation += 0.08; p.alpha -= 0.022;
-                    if (p.alpha <= 0) { magicParticles.splice(i, 1); continue; }
-                    ctx.save(); ctx.globalAlpha = p.alpha; ctx.fillStyle = p.color; ctx.shadowBlur = 10; ctx.shadowColor = p.color;
-                    if (p.isStar) { ctx.translate(p.x, p.y); ctx.rotate(p.rotation); drawStarShape(ctx, 0, 0, 4, p.size * 1.5, p.size * 0.55); }
-                    else { ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill(); }
-                    ctx.restore();
-                }
-                requestAnimationFrame(animate);
-            }
-            animate();
-        }
-
-        function handleSecretLogoTap() {
-            logoTapCount++;
-            if (logoTapCount >= 5) { logoTapCount = 0; promptAdminPin(); }
-            setTimeout(() => { logoTapCount = 0; }, 2500);
-        }
-
-        function promptAdminPin() {
-            const currentPin = storeConfig.adminPin || DEFAULT_PIN;
-            const entered = prompt('🔐 Enter Store Owner Admin PIN (Demo PIN: GARUD08):');
-            if (entered === null) return;
-            if (entered.trim().toUpperCase() === currentPin.toUpperCase()) {
-                openOwnerModal();
-            } else {
-                showToast('❌ Invalid Admin PIN!');
-            }
-        }
+        function toggleLanguage() { currentLang = currentLang === 'en' ? 'hi' : 'en'; document.getElementById('lang-btn').textContent = currentLang === 'en' ? '🌐 EN' : '🪔 हिन्दी'; applyLanguage(); renderCreations(); }
+        function applyLanguage() { const d = I18N[currentLang]; document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (d[k]) { el.innerHTML = d[k]; applyBrandAssets(); } }); }
+        function toggleSound() { soundEnabled = !soundEnabled; document.getElementById('sound-btn').textContent = soundEnabled ? '🔔' : '🔇'; showToast(soundEnabled ? 'Sound On 🔔' : 'Sound Muted 🔇'); }
+        function togglePetals() { petalsRunning = !petalsRunning; showToast(petalsRunning ? 'Petals On 🌼' : 'Petals Off'); }
+        function toggleMagicWand() { magicWandMode = !magicWandMode; document.body.classList.toggle('magic-wand-active', magicWandMode); showToast(magicWandMode ? '🪄 Magic Wand On' : 'Magic Wand Off'); }
+        function openHaveliGate() { RoyalAudio.playTempleBell(); document.getElementById('gate-center-badge').style.opacity = '0'; setTimeout(() => document.getElementById('haveli-gate-overlay').classList.add('gate-opened'), 250); }
+        function skipHaveliGate() { soundEnabled = false; document.getElementById('sound-btn').textContent = '🔇'; document.getElementById('haveli-gate-overlay').classList.add('gate-opened'); }
+        function reopenHaveliGate() { document.getElementById('gate-center-badge').style.opacity = '1'; document.getElementById('haveli-gate-overlay').classList.remove('gate-opened'); }
 
         function applyBrandAssets() {
             document.title = storeConfig.brandName + ' | Royal Handcrafted Marketplace';
@@ -995,72 +580,41 @@
             document.querySelectorAll('[data-brand-tagline]').forEach(el => el.textContent = storeConfig.tagline);
             document.querySelectorAll('[data-brand-short]').forEach(el => el.textContent = storeConfig.brandName.slice(0, 6));
             document.querySelectorAll('[data-brand-logo]').forEach(img => {
-                if (storeConfig.logoDataUrl) {
-                    img.src = storeConfig.logoDataUrl; img.style.display = 'block';
-                    if (img.nextElementSibling) img.nextElementSibling.style.display = 'none';
-                } else {
-                    img.style.display = 'none';
-                    if (img.nextElementSibling) img.nextElementSibling.style.display = 'flex';
-                }
+                if (storeConfig.logoDataUrl) { img.src = storeConfig.logoDataUrl; img.classList.remove('hidden'); if (img.nextElementSibling) img.nextElementSibling.classList.add('hidden'); }
+                else { img.classList.add('hidden'); if (img.nextElementSibling) img.nextElementSibling.classList.remove('hidden'); }
             });
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            document.getElementById('footer-year').textContent = new Date().getFullYear();
-            applyBrandAssets(); renderCreations(); updatePotliUI(); setupFilters(); initMarigoldPetals(); initMagicCanvas();
-        });
-
-        // ==========================================================
-        // GALLERY RENDERING WITH SEARCH & SORT
-        // ==========================================================
         function renderCreations() {
             const grid = document.getElementById('creations-grid');
             const query = (document.getElementById('gallery-search')?.value || '').trim().toLowerCase();
             const sortBy = document.getElementById('gallery-sort')?.value || 'DEFAULT';
-
             let list = creations.filter(item => {
-                const matchesCat = activeFilter === 'ALL' ? true :
-                    (activeFilter === 'GARUD_ORIGINAL' || activeFilter === 'COMMUNITY_KARIGAR') ? item.type === activeFilter :
-                    item.filterCat === activeFilter;
-
-                const matchesSearch = !query ||
-                    item.title.toLowerCase().includes(query) ||
-                    item.city.toLowerCase().includes(query) ||
-                    item.artisan.toLowerCase().includes(query) ||
-                    item.categoryTag.toLowerCase().includes(query);
-
-                return matchesCat && matchesSearch;
+                const mCat = activeFilter === 'ALL' ? true : (activeFilter === 'GARUD_ORIGINAL' || activeFilter === 'COMMUNITY_KARIGAR') ? item.type === activeFilter : item.filterCat === activeFilter;
+                const mSearch = !query || item.title.toLowerCase().includes(query) || item.city.toLowerCase().includes(query) || item.artisan.toLowerCase().includes(query);
+                return mCat && mSearch;
             });
-
             if (sortBy === 'LOW_HIGH') list = [...list].sort((a, b) => a.price - b.price);
             if (sortBy === 'HIGH_LOW') list = [...list].sort((a, b) => b.price - a.price);
-
-            if (list.length === 0) {
-                grid.innerHTML = `<div class="col-span-full text-center py-12"><p class="font-serif font-bold text-xl text-espresso">No matching creations found.</p><p class="text-xs text-espresso/60 mt-1">Try clearing your search or selecting another category.</p></div>`;
-                return;
-            }
-
             const dict = I18N[currentLang];
             grid.innerHTML = list.map(item => `
-                <div onclick="openKahaniModal('${escapeHTML(item.id)}')" class="haveli-card rounded-[28px] overflow-hidden cursor-pointer flex flex-col justify-between group">
+                <div onclick="openKahaniModal('${escapeHTML(item.id)}')" class="haveli-card rounded-[24px] overflow-hidden cursor-pointer flex flex-col justify-between group">
                     <div>
-                        <div class="relative h-64 bg-gradient-to-br from-rosepetal/70 via-cream to-amber-100/70 flex items-center justify-center overflow-hidden border-b border-haldi/25">
-                            <span class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full text-[10px] font-bold shadow-md ${item.type === 'COMMUNITY_KARIGAR' ? 'bg-peacock text-ivory' : 'bg-espresso text-haldi'}">
-                                ${item.type === 'COMMUNITY_KARIGAR' ? '🤝 ' + escapeHTML(item.artisan) : '👑 ' + escapeHTML(storeConfig.brandName)}
-                            </span>
+                        <div class="relative h-60 bg-cream flex items-center justify-center overflow-hidden border-b border-haldi/25">
+                            <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full text-[10px] font-bold ${item.type === 'COMMUNITY_KARIGAR' ? 'bg-peacock text-ivory' : 'bg-espresso text-haldi'}">${item.type === 'COMMUNITY_KARIGAR' ? '🤝 ' + escapeHTML(item.artisan) : '👑 ' + escapeHTML(storeConfig.brandName)}</span>
                             <span class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full bg-white/95 text-[10px] font-bold text-sindoor">⏳ ${escapeHTML(item.hours)}</span>
-                            ${item.image ? `<img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">` : `<div class="text-6xl">🪔</div>`}
-                            <span class="absolute bottom-3 z-10 px-3.5 py-1 rounded-full bg-white/95 text-[11px] font-bold text-espresso shadow-md">${dict.readStoryBtn}</span>
+                            ${item.image ? `<img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">` : `<span class="text-5xl">🪔</span>`}
+                            <span class="absolute bottom-3 z-10 px-3 py-1 rounded-full bg-white/95 text-[11px] font-bold text-espresso shadow">${dict.readStoryBtn}</span>
                         </div>
-                        <div class="p-6 space-y-2">
-                            <div class="flex items-center justify-between text-[11px] font-semibold text-peacock"><span>${escapeHTML(item.categoryTag)}</span><span>📍 ${escapeHTML(item.city)}</span></div>
-                            <h3 class="font-serif font-extrabold text-xl text-espresso">${escapeHTML(item.title)}</h3>
+                        <div class="p-5 space-y-1.5">
+                            <div class="flex justify-between text-[11px] font-semibold text-peacock"><span>${escapeHTML(item.categoryTag)}</span><span>📍 ${escapeHTML(item.city)}</span></div>
+                            <h3 class="font-serif font-extrabold text-lg text-espresso">${escapeHTML(item.title)}</h3>
                             <p class="text-xs text-espresso/70 italic">"${escapeHTML(item.emotion)}"</p>
                         </div>
                     </div>
-                    <div class="px-6 pb-6 pt-3 border-t border-haldi/20 flex items-center justify-between">
-                        <div><span class="block text-[10px] text-espresso/50 uppercase">Price</span><span class="font-serif font-extrabold text-xl">₹${Number(item.price).toLocaleString('en-IN')}</span></div>
-                        <button onclick="event.stopPropagation(); addToPotli('${escapeHTML(item.id)}', event)" class="px-4 py-2.5 rounded-full bg-rosepetal hover:bg-sindoor text-sindoor hover:text-white font-bold text-xs border border-sindoor/30 transition">${dict.addToBagBtn}</button>
+                    <div class="px-5 pb-5 pt-3 border-t border-haldi/20 flex items-center justify-between gap-2">
+                        <span class="font-serif font-extrabold text-lg">₹${Number(item.price).toLocaleString('en-IN')}</span>
+                        <button onclick="event.stopPropagation(); addToPotli('${escapeHTML(item.id)}')" class="px-3.5 py-2 rounded-full bg-rosepetal hover:bg-sindoor text-sindoor hover:text-white font-bold text-xs border border-sindoor/30 transition">${dict.addToBagBtn}</button>
                     </div>
                 </div>
             `).join('');
@@ -1077,159 +631,63 @@
         }
 
         function openKahaniModal(id) {
-            const item = creations.find(c => c.id === id);
-            if (!item) return;
+            const item = creations.find(c => c.id === id); if (!item) return;
             RoyalAudio.playSparkleChime();
             document.getElementById('kahani-modal-body').innerHTML = `
-                <button onclick="closeKahaniModal()" class="absolute top-5 right-5 z-20 w-9 h-9 rounded-full bg-cream border border-haldi/40 font-bold">✕</button>
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-                    <div class="md:col-span-5 h-64 rounded-3xl bg-cream border border-haldi/40 overflow-hidden flex items-center justify-center">
-                        ${item.image ? `<img src="${escapeHTML(item.image)}" class="w-full h-full object-cover">` : `<span class="text-6xl">🪔</span>`}
-                    </div>
-                    <div class="md:col-span-7 space-y-4">
+                <button onclick="closeKahaniModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-cream border border-haldi/40 font-bold">✕</button>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+                    <div class="md:col-span-5 h-56 rounded-2xl bg-cream overflow-hidden flex items-center justify-center">${item.image ? `<img src="${escapeHTML(item.image)}" class="w-full h-full object-cover">` : `<span class="text-5xl">🪔</span>`}</div>
+                    <div class="md:col-span-7 space-y-3">
                         <span class="px-3 py-1 rounded-full bg-espresso text-haldi text-[10px] font-bold">${escapeHTML(item.artisan)} (${escapeHTML(item.city)})</span>
-                        <h3 class="font-serif font-extrabold text-2xl sm:text-3xl text-espresso">${escapeHTML(item.title)}</h3>
-                        <div class="p-4 rounded-2xl bg-cream border border-haldi/35 space-y-1">
-                            <p class="text-[11px] font-bold text-peacock uppercase">📖 Craftsmanship Story</p>
-                            <p class="text-sm text-espresso/85">${escapeHTML(item.story)}</p>
-                        </div>
-                        <div class="p-4 rounded-2xl bg-white border border-sindoor/25 space-y-1">
-                            <p class="text-[11px] font-bold text-sindoor uppercase">📋 Specifications & Care</p>
-                            <p class="text-xs sm:text-sm text-espresso/85 whitespace-pre-line">${escapeHTML(item.description || 'Handcrafted Original Piece')}</p>
-                        </div>
-                        <div class="pt-3 border-t border-haldi/30 flex items-center justify-between">
-                            <span class="font-serif font-extrabold text-2xl text-sindoor">₹${Number(item.price).toLocaleString('en-IN')}</span>
-                            <button onclick="addToPotli('${escapeHTML(item.id)}', event); closeKahaniModal();" class="btn-pookie px-6 py-3.5 rounded-full font-bold text-xs">🛍️ Add to Bag</button>
+                        <h3 class="font-serif font-extrabold text-xl text-espresso">${escapeHTML(item.title)}</h3>
+                        <p class="text-xs text-espresso/85 bg-cream p-3 rounded-xl border border-haldi/30">${escapeHTML(item.story)}</p>
+                        <p class="text-xs text-espresso/75">${escapeHTML(item.description || '')}</p>
+                        <div class="pt-2 border-t border-haldi/30 flex items-center justify-between">
+                            <span class="font-serif font-extrabold text-xl text-sindoor">₹${Number(item.price).toLocaleString('en-IN')}</span>
+                            <button onclick="addToPotli('${escapeHTML(item.id)}'); closeKahaniModal();" class="btn-pookie px-5 py-2.5 rounded-full font-bold text-xs">🛍️ Add to Bag</button>
                         </div>
                     </div>
-                </div>
-            `;
+                </div>`;
             document.getElementById('kahani-modal').classList.remove('hidden');
         }
         function closeKahaniModal() { document.getElementById('kahani-modal').classList.add('hidden'); }
 
-        // ==========================================================
-        // CREATOR SUBMISSION, CART, CHECKOUT & ADMIN
-        // ==========================================================
-        function handleCreatorSubmit(e) {
-            e.preventDefault();
-            triggerProductMagicWand(window.innerWidth / 2, window.innerHeight / 2);
-            const artisan = document.getElementById('cr-name').value.trim();
-            const city = document.getElementById('cr-city').value.trim();
-            const title = document.getElementById('cr-title').value.trim();
-            const price = parseInt(document.getElementById('cr-price').value, 10) || 599;
-            const filterCat = document.getElementById('cr-category').value;
-            const phone = document.getElementById('cr-phone').value.trim();
-            const story = document.getElementById('cr-story').value.trim();
-            const description = document.getElementById('cr-desc').value.trim();
-            const imgUrlInput = document.getElementById('cr-img-url').value.trim();
-            const fileInput = document.getElementById('cr-img-file').files[0];
+        const LEGAL_DOCS = {
+            about: { title: '🏛️ About Us', html: '<p>Curated heritage marketplace connecting traditional master artisans directly with collectors worldwide.</p>' },
+            shipping: { title: '🚚 Shipping & Returns', html: '<p>Handcrafted items ship within 3–5 business days. 48-hour damage-free replacement guarantee with unboxing video.</p>' },
+            privacy: { title: '🔒 Privacy Policy', html: '<p>Customer details are used strictly for order fulfillment and shipping. We never sell personal data.</p>' },
+            terms: { title: '📜 Terms & Conditions', html: '<p>Natural variations in handcrafted items are hallmarks of authentic handmade artistry.</p>' }
+        };
+        function openLegalModal(t) { const d = LEGAL_DOCS[t]; if (!d) return; document.getElementById('legal-modal-title').textContent = d.title; document.getElementById('legal-modal-content').innerHTML = d.html; document.getElementById('legal-modal').classList.remove('hidden'); }
+        function closeLegalModal() { document.getElementById('legal-modal').classList.add('hidden'); }
 
-            if (!fileInput && !imgUrlInput) {
-                showToast('⚠️ Please upload a product photo or provide an image URL.');
-                return;
-            }
-            const now = new Date();
-            const reqId = 'REQ-' + Math.floor(1000 + Math.random() * 8999);
-
-            const finalizeSubmission = (finalImg) => {
-                pendingSubmissions.unshift({
-                    id: reqId, title, type: 'COMMUNITY_KARIGAR', categoryTag: 'Partner Artisan ✨',
-                    filterCat, artisan, city, phone, hours: 'Handcrafted by ' + artisan,
-                    price, image: finalImg || '',
-                    emotion: story.slice(0, 75) + (story.length > 75 ? '...' : ''),
-                    story, description, submittedAt: now.toLocaleDateString('en-IN')
-                });
-                saveAll();
-
-                if (storeConfig.sellerSheetUrl) {
-                    fetch(storeConfig.sellerSheetUrl, {
-                        method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            type: 'SELLER_LISTING', requestId: reqId,
-                            date: now.toLocaleDateString('en-IN'), time: now.toLocaleTimeString('en-IN'),
-                            karigarName: artisan, city, phone, productName: title,
-                            expectedPrice: price, category: filterCat, story, description,
-                            approvalStatus: 'Pending Review ⏳'
-                        })
-                    }).catch(() => {});
-                }
-
-                const waText = `🎨 *NEW ARTISAN LISTING — ${storeConfig.brandName}* 🎨\n*Artisan:* ${artisan} (${city})\n*Phone:* ${phone}\n*Product:* ${title}\n*Price:* ₹${price}\n*Story:* ${story}\n*Specs:* ${description}`;
-                document.getElementById('creator-wa-link').href = `https://wa.me/${storeConfig.whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(waText)}`;
-                document.getElementById('creator-wa-modal').classList.remove('hidden');
-                document.getElementById('creator-form').reset();
-                showToast('Submitted to Admin Queue for approval! ✨');
-            };
-
-            if (fileInput) {
-                const reader = new FileReader();
-                reader.onload = (ev) => finalizeSubmission(ev.target.result);
-                reader.readAsDataURL(fileInput);
-            } else {
-                finalizeSubmission(imgUrlInput);
-            }
-        }
-        function closeCreatorWaModal() { document.getElementById('creator-wa-modal').classList.add('hidden'); }
-
-        function triggerProductMagicWand(x, y) {
-            RoyalAudio.playMagicWandSpell();
-            triggerMagicBurst(x || window.innerWidth / 2, y || window.innerHeight / 2, 55, true);
-            const overlay = document.getElementById('magic-wand-celebration');
-            const wand = document.getElementById('wand-sprite');
-            if (overlay && wand) {
-                overlay.classList.remove('hidden');
-                requestAnimationFrame(() => { wand.classList.remove('scale-0', '-rotate-45'); wand.classList.add('scale-125', 'rotate-12'); });
-                setTimeout(() => {
-                    wand.classList.remove('scale-125', 'rotate-12'); wand.classList.add('scale-0', '-rotate-45');
-                    setTimeout(() => overlay.classList.add('hidden'), 400);
-                }, 850);
-            }
-        }
-
-        function addToPotli(id, ev) {
-            const item = creations.find(c => c.id === id);
-            if (!item) return;
-            triggerProductMagicWand(ev?.clientX, ev?.clientY);
+        function addToPotli(id) {
+            const item = creations.find(c => c.id === id); if (!item) return;
+            RoyalAudio.playSparkleChime();
             const found = potli.find(p => p.id === id);
             if (found) found.qty += 1; else potli.push({ ...item, qty: 1 });
-            saveAll(); updatePotliUI(); showToast(`🪄 "${item.title}" added to bag! ✨`);
+            saveAll(); updatePotliUI(); showToast(`"${item.title}" added to bag! 🛍️`);
         }
-
-        function changePotliQty(id, delta) {
-            const idx = potli.findIndex(p => p.id === id);
-            if (idx > -1) { potli[idx].qty += delta; if (potli[idx].qty <= 0) potli.splice(idx, 1); }
-            saveAll(); updatePotliUI();
-        }
-
+        function changePotliQty(id, delta) { const idx = potli.findIndex(p => p.id === id); if (idx > -1) { potli[idx].qty += delta; if (potli[idx].qty <= 0) potli.splice(idx, 1); } saveAll(); updatePotliUI(); }
         function updatePotliUI() {
             const totalItems = potli.reduce((s, i) => s + i.qty, 0), totalCost = potli.reduce((s, i) => s + (i.price * i.qty), 0);
             document.getElementById('potli-count').textContent = totalItems;
             document.getElementById('potli-total').textContent = `₹${totalCost.toLocaleString('en-IN')}`;
             document.getElementById('potli-checkout-btn').disabled = potli.length === 0;
             const listEl = document.getElementById('potli-items');
-            if (potli.length === 0) { listEl.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center py-12"><span class="text-4xl">🛍️</span><p class="font-serif font-bold text-lg mt-2">Your Bag is Empty</p></div>`; return; }
+            if (potli.length === 0) { listEl.innerHTML = '<p class="text-center text-sm text-espresso/60 py-10">Your bag is empty 🛍️</p>'; return; }
             listEl.innerHTML = potli.map(item => `
-                <div class="p-4 rounded-2xl bg-white border border-haldi/35 flex items-center justify-between gap-3 shadow-sm">
-                    <div class="flex-1"><h4 class="font-serif font-bold text-sm">${escapeHTML(item.title)}</h4><p class="text-xs font-bold text-sindoor">₹${Number(item.price).toLocaleString('en-IN')}</p></div>
-                    <div class="flex items-center gap-2 bg-cream rounded-full px-2 py-1 border border-haldi/40">
-                        <button onclick="changePotliQty('${escapeHTML(item.id)}', -1)" class="w-6 h-6 font-bold text-xs">-</button>
-                        <span class="text-xs font-bold px-1">${item.qty}</span>
-                        <button onclick="changePotliQty('${escapeHTML(item.id)}', 1)" class="w-6 h-6 font-bold text-xs">+</button>
+                <div class="p-3 rounded-2xl bg-white border border-haldi/35 flex items-center justify-between gap-2">
+                    <div class="flex-1 min-w-0"><h4 class="font-serif font-bold text-sm truncate">${escapeHTML(item.title)}</h4><p class="text-xs font-bold text-sindoor">₹${Number(item.price).toLocaleString('en-IN')}</p></div>
+                    <div class="flex items-center gap-2 bg-cream rounded-full px-2 py-1 border border-haldi/40 shrink-0">
+                        <button onclick="changePotliQty('${escapeHTML(item.id)}', -1)" class="w-5 h-5 font-bold text-xs">-</button>
+                        <span class="text-xs font-bold">${item.qty}</span>
+                        <button onclick="changePotliQty('${escapeHTML(item.id)}', 1)" class="w-5 h-5 font-bold text-xs">+</button>
                     </div>
-                </div>
-            `).join('');
+                </div>`).join('');
         }
-
-        function togglePotli(open) {
-            const drawer = document.getElementById('potli-drawer');
-            if (open) { updatePotliUI(); drawer.classList.remove('hidden'); } else drawer.classList.add('hidden');
-        }
-
-        function togglePaymentDetails(mode) {
-            document.getElementById('pay-box-upi').classList.toggle('hidden', mode !== 'upi');
-            document.getElementById('pay-box-bank').classList.toggle('hidden', mode === 'upi');
-        }
+        function togglePotli(open) { const d = document.getElementById('potli-drawer'); if (open) { updatePotliUI(); d.classList.remove('hidden'); } else d.classList.add('hidden'); }
+        function togglePaymentDetails(mode) { document.getElementById('pay-box-upi').classList.toggle('hidden', mode !== 'upi'); document.getElementById('pay-box-bank').classList.toggle('hidden', mode === 'upi'); }
 
         function openCheckoutModal() {
             togglePotli(false);
@@ -1240,11 +698,9 @@
             document.getElementById('checkout-bank-name').textContent = storeConfig.bankName;
             document.getElementById('checkout-bank-acc').textContent = storeConfig.bankAcc;
             document.getElementById('checkout-bank-ifsc').textContent = storeConfig.bankIfsc;
-
             const upiUri = `upi://pay?pa=${encodeURIComponent(storeConfig.upiId)}&pn=${encodeURIComponent(storeConfig.brandName)}&am=${totalCost}&cu=INR`;
             document.getElementById('upi-deep-link').href = upiUri;
-            document.getElementById('checkout-qr-img').src = storeConfig.qrDataUrl || `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(upiUri)}`;
-
+            document.getElementById('checkout-qr-img').src = storeConfig.qrDataUrl || `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(upiUri)}`;
             document.getElementById('checkout-form-step').classList.remove('hidden');
             document.getElementById('checkout-receipt-step').classList.add('hidden');
             document.getElementById('checkout-modal').classList.remove('hidden');
@@ -1252,91 +708,71 @@
         function closeCheckoutModal() { document.getElementById('checkout-modal').classList.add('hidden'); }
 
         function submitOrderToWhatsApp(e) {
-            e.preventDefault();
-            RoyalAudio.playTempleBell();
-            const name = document.getElementById('ord-name').value.trim();
-            const phone = document.getElementById('ord-phone').value.trim();
-            const addr = document.getElementById('ord-address').value.trim();
-            const pin = document.getElementById('ord-pin').value.trim();
-            const utr = document.getElementById('ord-utr').value.trim() || 'Pending Verification';
-            const payMode = document.querySelector('input[name="pay-mode"]:checked').value;
-            const giftNote = document.getElementById('gift-note').value.trim();
-
-            const now = new Date();
-            const dateWithYear = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
-            const purchaseTime = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
-            const orderNo = 'ORD-' + Math.floor(1000 + Math.random() * 9000);
-            const totalCost = potli.reduce((s, i) => s + (i.price * i.qty), 0);
-            const totalQty = potli.reduce((s, i) => s + i.qty, 0);
-
-            const itemsSummary = potli.map((item, idx) => `${idx + 1}. ${item.title} (x${item.qty}) = ₹${(item.price * item.qty).toLocaleString('en-IN')}`).join(' | ');
-            const itemsMultiline = potli.map((item, idx) => `${idx + 1}. ${item.title} x${item.qty} = ₹${(item.price * item.qty).toLocaleString('en-IN')}`).join('\n');
-
-            ordersHistory.unshift({ orderId: orderNo, customerName: name, phone, address: `${addr} - ${pin}`, date: dateWithYear, time: purchaseTime, items: itemsSummary, totalItems: totalQty, amount: totalCost, paymentMode: payMode, utr, status: 'Order Confirmed & Crafting Started 🪔' });
-
+            e.preventDefault(); RoyalAudio.playTempleBell();
+            const name = document.getElementById('ord-name').value.trim(), phone = document.getElementById('ord-phone').value.trim();
+            const addr = document.getElementById('ord-address').value.trim(), pin = document.getElementById('ord-pin').value.trim();
+            const utr = document.getElementById('ord-utr').value.trim() || 'Pending', payMode = document.querySelector('input[name="pay-mode"]:checked').value;
+            const giftNote = document.getElementById('gift-note').value.trim(), now = new Date();
+            const orderNo = 'ORD-' + Math.floor(1000 + Math.random() * 9000), totalCost = potli.reduce((s, i) => s + (i.price * i.qty), 0);
+            const itemsSummary = potli.map((item, idx) => `${idx + 1}. ${item.title} (x${item.qty}) = ₹${item.price * item.qty}`).join(' | ');
+            ordersHistory.unshift({ orderId: orderNo, customerName: name, phone, address: `${addr} - ${pin}`, date: now.toLocaleDateString('en-IN'), time: now.toLocaleTimeString('en-IN'), items: itemsSummary, amount: totalCost, paymentMode: payMode, utr, status: 'Order Confirmed 🪔' });
             if (storeConfig.customerSheetUrl) {
-                fetch(storeConfig.customerSheetUrl, {
-                    method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        type: 'CUSTOMER_ORDER', orderId: orderNo, customerName: name, phone,
-                        address: `${addr} - ${pin}`, purchaseDateWithYear: dateWithYear,
-                        purchaseTime, itemsList: itemsSummary, totalItemsCount: totalQty,
-                        totalAmount: totalCost, paymentMode: payMode, utrNumber: utr, giftNote
-                    })
-                }).catch(() => {});
+                fetch(storeConfig.customerSheetUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'CUSTOMER_ORDER', orderId: orderNo, customerName: name, phone, address: `${addr} - ${pin}`, itemsList: itemsSummary, totalAmount: totalCost, paymentMode: payMode, utrNumber: utr }) }).catch(() => {});
             }
-
-            const receipt = `🪔 *NEW ORDER — ${storeConfig.brandName}* 🪔\n━━━━━━━━━━━━━━━━━━━━\n*Tracking ID:* #${orderNo}\n*Date & Time:* ${dateWithYear}, ${purchaseTime}\n*Customer:* ${name}\n*Phone:* ${phone}\n*Address:* ${addr} - ${pin}\n*Payment:* ${payMode} (Ref: ${utr})\n${giftNote ? `*Gift Note:* "${giftNote}"\n` : ''}━━━━━━━━━━━━━━━━━━━━\n*ITEMS (${totalQty}):*\n${itemsMultiline}\n━━━━━━━━━━━━━━━━━━━━\n*TOTAL AMOUNT:* ₹${totalCost.toLocaleString('en-IN')}`;
-
+            const receipt = `🪔 *NEW ORDER — ${storeConfig.brandName}*\n*ID:* #${orderNo}\n*Name:* ${name} (${phone})\n*Address:* ${addr} - ${pin}\n*Items:* ${itemsSummary}\n*Total:* ₹${totalCost}\n*Payment:* ${payMode} (${utr})`;
             document.getElementById('generated-track-id').textContent = `#${orderNo}`;
             document.getElementById('wa-receipt-box').textContent = receipt;
             document.getElementById('wa-direct-btn').href = `https://wa.me/${storeConfig.whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(receipt)}`;
-
             document.getElementById('checkout-form-step').classList.add('hidden');
             document.getElementById('checkout-receipt-step').classList.remove('hidden');
             potli = []; saveAll(); updatePotliUI();
         }
 
-        function copyTextValue(elId, msg) {
-            const text = document.getElementById(elId).textContent;
-            if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => showToast(msg));
-        }
-        function copyOrderReceipt() { copyTextValue('wa-receipt-box', 'Order receipt copied! 📋'); }
+        function copyTextValue(id, msg) { const t = document.getElementById(id).textContent; if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => showToast(msg)); }
+        function copyOrderReceipt() { copyTextValue('wa-receipt-box', 'Receipt copied! 📋'); }
 
-        function openTrackerModal() {
-            document.getElementById('tracker-modal').classList.remove('hidden');
-            if (ordersHistory.length > 0) { document.getElementById('track-input').value = ordersHistory[0].orderId; searchOrderTracking(); }
-        }
+        function openTrackerModal() { document.getElementById('tracker-modal').classList.remove('hidden'); if (ordersHistory.length > 0) { document.getElementById('track-input').value = ordersHistory[0].orderId; searchOrderTracking(); } }
         function closeTrackerModal() { document.getElementById('tracker-modal').classList.add('hidden'); }
-
         function searchOrderTracking() {
             const q = document.getElementById('track-input').value.trim().replace('#', '').toUpperCase();
-            const resBox = document.getElementById('tracker-result');
-            if (!q) return;
+            const res = document.getElementById('tracker-result');
             const found = ordersHistory.find(o => o.orderId.toUpperCase() === q || o.phone.includes(q));
-            if (!found) { resBox.innerHTML = `<div class="p-4 rounded-2xl bg-rosepetal/50 text-center text-xs text-sindoor font-bold">❌ No order found. Please check your Order ID or phone number.</div>`; return; }
-            resBox.innerHTML = `
-                <div class="p-4 rounded-2xl bg-white border-2 border-peacock/40 space-y-2 text-xs">
-                    <div class="flex items-center justify-between border-b border-haldi/30 pb-2">
-                        <span class="font-mono font-extrabold text-sm text-peacock">#${escapeHTML(found.orderId)}</span>
-                        <span class="px-2.5 py-1 rounded-full bg-green-100 text-green-800 font-bold text-[11px]">${escapeHTML(found.status)}</span>
-                    </div>
-                    <p><strong>Customer:</strong> ${escapeHTML(found.customerName)}</p>
-                    <p><strong>Placed On:</strong> ${escapeHTML(found.date)} at ${escapeHTML(found.time)}</p>
-                    <p><strong>Items:</strong> ${escapeHTML(found.items)}</p>
-                    <p><strong>Total:</strong> <span class="font-bold text-sindoor">₹${Number(found.amount).toLocaleString('en-IN')}</span></p>
-                </div>
-            `;
+            res.innerHTML = found ? `<div class="p-3.5 rounded-2xl bg-white border-2 border-peacock/40 text-xs space-y-1"><p class="font-bold text-peacock">#${escapeHTML(found.orderId)} — ${escapeHTML(found.status)}</p><p><strong>Customer:</strong> ${escapeHTML(found.customerName)}</p><p><strong>Items:</strong> ${escapeHTML(found.items)}</p><p><strong>Total:</strong> ₹${found.amount}</p></div>` : `<p class="text-xs text-sindoor text-center font-bold py-2">No order found.</p>`;
         }
 
+        function handleCreatorSubmit(e) {
+            e.preventDefault();
+            const artisan = document.getElementById('cr-name').value.trim(), city = document.getElementById('cr-city').value.trim();
+            const title = document.getElementById('cr-title').value.trim(), price = parseInt(document.getElementById('cr-price').value, 10) || 599;
+            const filterCat = document.getElementById('cr-category').value, phone = document.getElementById('cr-phone').value.trim();
+            const story = document.getElementById('cr-story').value.trim(), description = document.getElementById('cr-desc').value.trim();
+            const imgUrl = document.getElementById('cr-img-url').value.trim(), file = document.getElementById('cr-img-file').files[0];
+            if (!file && !imgUrl) { showToast('⚠️ Photo is required!'); return; }
+            const reqId = 'REQ-' + Math.floor(1000 + Math.random() * 8999);
+            const done = (img) => {
+                pendingSubmissions.unshift({ id: reqId, title, type: 'COMMUNITY_KARIGAR', categoryTag: 'Partner Artisan ✨', filterCat, artisan, city, phone, hours: 'Handcrafted', price, image: img, emotion: story.slice(0, 70), story, description });
+                saveAll();
+                if (storeConfig.sellerSheetUrl) {
+                    fetch(storeConfig.sellerSheetUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'SELLER_LISTING', requestId: reqId, karigarName: artisan, city, phone, productName: title, expectedPrice: price, approvalStatus: 'Pending Review' }) }).catch(() => {});
+                }
+                document.getElementById('creator-wa-link').href = `https://wa.me/${storeConfig.whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(`🎨 New Listing: ${title} by ${artisan} (₹${price})`)}`;
+                document.getElementById('creator-wa-modal').classList.remove('hidden');
+                document.getElementById('creator-form').reset();
+            };
+            if (file) { const r = new FileReader(); r.onload = (ev) => done(ev.target.result); r.readAsDataURL(file); } else done(imgUrl);
+        }
+        function closeCreatorWaModal() { document.getElementById('creator-wa-modal').classList.add('hidden'); }
+
+        function handleSecretLogoTap() { logoTapCount++; if (logoTapCount >= 5) { logoTapCount = 0; promptAdminPin(); } setTimeout(() => { logoTapCount = 0; }, 2500); }
+        function promptAdminPin() { const entered = prompt('🔐 Enter Admin PIN (Demo: GARUD08):'); if (entered && entered.trim().toUpperCase() === (storeConfig.adminPin || DEFAULT_PIN).toUpperCase()) openOwnerModal(); else if (entered !== null) showToast('❌ Wrong PIN!'); }
         function openOwnerModal() {
             document.getElementById('set-brand-name').value = storeConfig.brandName;
             document.getElementById('set-brand-tagline').value = storeConfig.tagline;
             document.getElementById('owner-phone-input').value = storeConfig.whatsappNumber;
             document.getElementById('set-admin-pin').value = storeConfig.adminPin;
-            document.getElementById('set-support-phone').value = storeConfig.supportPhone || storeConfig.whatsappNumber;
-            document.getElementById('set-support-email').value = storeConfig.supportEmail || 'concierge@artisanhaveli.com';
-            document.getElementById('set-support-hours').value = storeConfig.supportHours || '24×7 Live';
+            document.getElementById('set-support-phone').value = storeConfig.supportPhone || '';
+            document.getElementById('set-support-email').value = storeConfig.supportEmail || '';
+            document.getElementById('set-support-hours').value = storeConfig.supportHours || '';
             document.getElementById('set-upi-id').value = storeConfig.upiId;
             document.getElementById('set-bank-holder').value = storeConfig.bankHolder;
             document.getElementById('set-bank-name').value = storeConfig.bankName;
@@ -1348,332 +784,87 @@
             document.getElementById('owner-modal').classList.remove('hidden');
         }
         function closeOwnerModal() { document.getElementById('owner-modal').classList.add('hidden'); }
-
         function switchAdminTab(tab) {
-            ['brand', 'payment', 'sheets', 'orders', 'products'].forEach(t => {
-                document.getElementById(`admin-panel-${t}`).classList.add('hidden');
-                const btn = document.getElementById(`admin-tab-${t}`);
-                btn.classList.remove('bg-espresso', 'text-haldi'); btn.classList.add('bg-cream', 'text-espresso');
-            });
+            ['brand', 'payment', 'sheets', 'orders', 'products'].forEach(t => { document.getElementById(`admin-panel-${t}`).classList.add('hidden'); document.getElementById(`admin-tab-${t}`).className = 'px-3 py-1.5 rounded-full text-xs font-bold bg-cream text-espresso'; });
             document.getElementById(`admin-panel-${tab}`).classList.remove('hidden');
-            const activeBtn = document.getElementById(`admin-tab-${tab}`);
-            activeBtn.classList.remove('bg-cream', 'text-espresso'); activeBtn.classList.add('bg-espresso', 'text-haldi');
+            document.getElementById(`admin-tab-${tab}`).className = 'px-3 py-1.5 rounded-full text-xs font-bold bg-espresso text-haldi';
         }
-
-        function handleLogoUpload(e) {
-            const file = e.target.files[0]; if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => { storeConfig.logoDataUrl = ev.target.result; saveAll(); applyBrandAssets(); showToast('Brand Logo Updated! ✨'); };
-            reader.readAsDataURL(file);
-        }
-        function handleQrUpload(e) {
-            const file = e.target.files[0]; if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (ev) => { storeConfig.qrDataUrl = ev.target.result; saveAll(); showToast('Custom QR Uploaded! 📱'); };
-            reader.readAsDataURL(file);
-        }
-
+        function handleLogoUpload(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = (ev) => { storeConfig.logoDataUrl = ev.target.result; saveAll(); applyBrandAssets(); showToast('Logo Updated!'); }; r.readAsDataURL(f); }
+        function handleQrUpload(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = (ev) => { storeConfig.qrDataUrl = ev.target.result; saveAll(); showToast('QR Updated!'); }; r.readAsDataURL(f); }
         function saveOwnerSettings() {
             storeConfig.brandName = document.getElementById('set-brand-name').value.trim() || storeConfig.brandName;
             storeConfig.tagline = document.getElementById('set-brand-tagline').value.trim() || storeConfig.tagline;
-            const rawPhone = document.getElementById('owner-phone-input').value.trim().replace(/\D/g, '');
-            if (rawPhone.length >= 10) storeConfig.whatsappNumber = rawPhone;
+            storeConfig.whatsappNumber = document.getElementById('owner-phone-input').value.trim().replace(/\D/g, '') || storeConfig.whatsappNumber;
             storeConfig.adminPin = document.getElementById('set-admin-pin').value.trim() || DEFAULT_PIN;
-            storeConfig.supportPhone = document.getElementById('set-support-phone').value.trim() || storeConfig.whatsappNumber;
-            storeConfig.supportEmail = document.getElementById('set-support-email').value.trim() || 'concierge@artisanhaveli.com';
-            storeConfig.supportHours = document.getElementById('set-support-hours').value.trim() || '24×7 Live';
+            storeConfig.supportPhone = document.getElementById('set-support-phone').value.trim();
+            storeConfig.supportEmail = document.getElementById('set-support-email').value.trim();
+            storeConfig.supportHours = document.getElementById('set-support-hours').value.trim();
             storeConfig.upiId = document.getElementById('set-upi-id').value.trim() || storeConfig.upiId;
-            storeConfig.bankHolder = document.getElementById('set-bank-holder').value.trim() || storeConfig.bankHolder;
-            storeConfig.bankName = document.getElementById('set-bank-name').value.trim() || storeConfig.bankName;
-            storeConfig.bankAcc = document.getElementById('set-bank-acc').value.trim() || storeConfig.bankAcc;
-            storeConfig.bankIfsc = document.getElementById('set-bank-ifsc').value.trim() || storeConfig.bankIfsc;
+            storeConfig.bankHolder = document.getElementById('set-bank-holder').value.trim();
+            storeConfig.bankName = document.getElementById('set-bank-name').value.trim();
+            storeConfig.bankAcc = document.getElementById('set-bank-acc').value.trim();
+            storeConfig.bankIfsc = document.getElementById('set-bank-ifsc').value.trim();
             storeConfig.customerSheetUrl = document.getElementById('set-customer-sheet').value.trim();
             storeConfig.sellerSheetUrl = document.getElementById('set-seller-sheet').value.trim();
-            saveAll(); applyBrandAssets(); renderCreations(); showToast('All Store Settings Saved! ✅');
+            saveAll(); applyBrandAssets(); renderCreations(); showToast('Settings Saved! ✅');
         }
-
         function renderAdminOrdersList() {
             const box = document.getElementById('admin-orders-list');
-            if (ordersHistory.length === 0) { box.innerHTML = `<p class="text-xs text-espresso/60 text-center py-4">No orders placed yet.</p>`; return; }
-            box.innerHTML = ordersHistory.map((o, idx) => `
-                <div class="p-3 rounded-xl bg-white border border-haldi/40 text-xs space-y-1.5">
-                    <div class="flex justify-between font-bold"><span class="text-peacock">#${escapeHTML(o.orderId)} — ${escapeHTML(o.customerName)}</span><span class="text-sindoor">₹${o.amount}</span></div>
-                    <select onchange="updateOrderStatus(${idx}, this.value)" class="w-full px-2.5 py-1.5 rounded-lg bg-cream border border-haldi/40 text-xs font-bold">
-                        <option ${o.status.includes('Confirmed') ? 'selected' : ''}>Order Confirmed & Crafting Started 🪔</option>
-                        <option ${o.status.includes('Packed') ? 'selected' : ''}>Packed with Care 🎁</option>
-                        <option ${o.status.includes('Shipped') ? 'selected' : ''}>Shipped / In Transit 🚚</option>
-                        <option ${o.status.includes('Delivered') ? 'selected' : ''}>Delivered Successfully ✅</option>
-                    </select>
-                </div>
-            `).join('');
+            box.innerHTML = ordersHistory.length ? ordersHistory.map((o, i) => `<div class="p-2.5 rounded-xl bg-white border border-haldi/40 text-xs space-y-1"><div class="flex justify-between font-bold"><span>#${escapeHTML(o.orderId)} (${escapeHTML(o.customerName)})</span><span>₹${o.amount}</span></div><select onchange="ordersHistory[${i}].status=this.value;saveAll();showToast('Updated!');" class="w-full p-1 rounded bg-cream text-xs font-bold"><option ${o.status.includes('Confirmed')?'selected':''}>Order Confirmed 🪔</option><option ${o.status.includes('Shipped')?'selected':''}>Shipped 🚚</option><option ${o.status.includes('Delivered')?'selected':''}>Delivered ✅</option></select></div>`).join('') : '<p class="text-xs text-center py-4">No orders yet.</p>';
         }
-        function updateOrderStatus(idx, newStatus) { ordersHistory[idx].status = newStatus; saveAll(); showToast('Order Status Updated! 📦'); }
-
         function adminAddProduct(e) {
             e.preventDefault();
             const title = document.getElementById('adm-title').value.trim(), price = parseInt(document.getElementById('adm-price').value, 10) || 499;
-            const filterCat = document.getElementById('adm-cat').value, hours = document.getElementById('adm-hours').value.trim() || 'Handcrafted';
-            const story = document.getElementById('adm-story').value.trim(), fileInput = document.getElementById('adm-img-file').files[0];
-            const finish = (img) => {
-                creations.unshift({ id: 'PRD-' + Math.floor(100 + Math.random() * 899), title, type: 'GARUD_ORIGINAL', categoryTag: filterCat === 'HOME_DECOR' ? 'Home & Sacred Decor' : 'Wearable Heritage', filterCat, artisan: storeConfig.brandName, city: 'India', hours, price, image: img, emotion: story.slice(0, 75) + '...', story });
-                saveAll(); renderCreations(); renderAdminProductList(); e.target.reset(); triggerProductMagicWand(window.innerWidth / 2, window.innerHeight / 2); showToast('🪄 Product Published Live! 🎉');
-            };
-            if (fileInput) { const reader = new FileReader(); reader.onload = (ev) => finish(ev.target.result); reader.readAsDataURL(fileInput); } else finish('');
+            const filterCat = document.getElementById('adm-cat').value, hours = document.getElementById('adm-hours').value.trim() || '12 Hours';
+            const story = document.getElementById('adm-story').value.trim(), f = document.getElementById('adm-img-file').files[0];
+            const done = (img) => { creations.unshift({ id: 'PRD-' + Math.floor(100+Math.random()*899), title, type: 'GARUD_ORIGINAL', categoryTag: 'Studio Original', filterCat, artisan: storeConfig.brandName, city: 'India', hours, price, image: img, emotion: story.slice(0, 70), story }); saveAll(); renderCreations(); renderAdminProductList(); e.target.reset(); showToast('Published! 🚀'); };
+            if (f) { const r = new FileReader(); r.onload = (ev) => done(ev.target.result); r.readAsDataURL(f); } else done('');
         }
-
         function renderAdminProductList() {
-            const pendingBox = document.getElementById('admin-pending-box');
-            const pendingList = document.getElementById('admin-pending-list');
-            const badge = document.getElementById('pending-badge');
-
-            if (pendingSubmissions.length > 0) {
-                pendingBox.classList.remove('hidden');
-                badge.textContent = pendingSubmissions.length;
-                badge.classList.remove('hidden');
-                pendingList.innerHTML = pendingSubmissions.map(req => `
-                    <div class="p-3 rounded-2xl bg-white border border-sindoor/35 text-xs space-y-2 shadow-sm">
-                        <div class="flex items-center justify-between gap-2 border-b border-haldi/25 pb-1.5">
-                            <div class="flex items-center gap-2 min-w-0">
-                                ${req.image ? `<img src="${escapeHTML(req.image)}" class="w-11 h-11 rounded-lg object-cover border border-haldi/40 shrink-0">` : `<div class="w-11 h-11 rounded-lg bg-cream flex items-center justify-center">🖼️</div>`}
-                                <div class="truncate">
-                                    <p class="font-bold text-espresso truncate">${escapeHTML(req.title)} <span class="text-sindoor">(₹${req.price})</span></p>
-                                    <p class="text-[10px] text-peacock font-semibold">${escapeHTML(req.artisan)} • ${escapeHTML(req.city)}</p>
-                                </div>
-                            </div>
-                        </div>
-                        <textarea id="edit-kahani-${escapeHTML(req.id)}" rows="2" class="w-full px-2.5 py-1.5 rounded-lg bg-cream/70 border border-haldi/40 text-[11px]">${escapeHTML(req.story || '')}</textarea>
-                        <input type="text" id="approver-name-${escapeHTML(req.id)}" placeholder="Reviewer Name *" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-peacock/40 text-[11px] font-semibold">
-                        <div class="flex gap-2">
-                            <button onclick="approvePendingProduct('${escapeHTML(req.id)}')" class="flex-1 py-1.5 rounded-lg bg-green-600 text-white font-bold">✅ Approve Live</button>
-                            <button onclick="rejectPendingProduct('${escapeHTML(req.id)}')" class="px-3 py-1.5 rounded-lg bg-red-600 text-white font-bold">❌ Reject</button>
-                        </div>
-                    </div>
-                `).join('');
-            } else {
-                pendingBox.classList.add('hidden');
-                badge.classList.add('hidden');
-            }
-
-            document.getElementById('admin-product-list').innerHTML = creations.map(p => `
-                <div class="flex items-center justify-between p-2 rounded-xl bg-white border border-haldi/30 text-xs">
-                    <span class="font-bold truncate pr-2">${escapeHTML(p.title)} (₹${p.price})</span>
-                    <button onclick="adminDeleteProduct('${escapeHTML(p.id)}')" class="px-2 py-1 rounded bg-red-100 text-red-700 font-bold">Delete</button>
-                </div>
-            `).join('');
+            const pBox = document.getElementById('admin-pending-box'), pList = document.getElementById('admin-pending-list'), badge = document.getElementById('pending-badge');
+            if (pendingSubmissions.length) {
+                pBox.classList.remove('hidden'); badge.textContent = pendingSubmissions.length; badge.classList.remove('hidden');
+                pList.innerHTML = pendingSubmissions.map(r => `<div class="p-2.5 rounded-xl bg-white border border-sindoor/30 text-xs space-y-1.5"><p class="font-bold">${escapeHTML(r.title)} (₹${r.price}) - ${escapeHTML(r.artisan)}</p><div class="flex gap-2"><button onclick="approvePending('${escapeHTML(r.id)}')" class="flex-1 py-1 rounded bg-green-600 text-white font-bold">✅ Approve</button><button onclick="rejectPending('${escapeHTML(r.id)}')" class="px-3 py-1 rounded bg-red-600 text-white font-bold">❌</button></div></div>`).join('');
+            } else { pBox.classList.add('hidden'); badge.classList.add('hidden'); }
+            document.getElementById('admin-product-list').innerHTML = creations.map(p => `<div class="flex justify-between items-center p-2 rounded-xl bg-white border border-haldi/30 text-xs"><span class="truncate pr-2 font-bold">${escapeHTML(p.title)} (₹${p.price})</span><button onclick="creations=creations.filter(c=>c.id!=='${escapeHTML(p.id)}');saveAll();renderCreations();renderAdminProductList();" class="px-2 py-0.5 rounded bg-red-100 text-red-700 font-bold">Delete</button></div>`).join('');
         }
+        function approvePending(id) { const idx = pendingSubmissions.findIndex(r => r.id === id); if (idx > -1) { const item = pendingSubmissions.splice(idx, 1)[0]; item.id = 'AH-' + Math.floor(300+Math.random()*699); creations.unshift(item); saveAll(); renderCreations(); renderAdminProductList(); showToast('Approved & Live! ✅'); } }
+        function rejectPending(id) { pendingSubmissions = pendingSubmissions.filter(r => r.id !== id); saveAll(); renderAdminProductList(); showToast('Rejected'); }
 
-        function approvePendingProduct(id) {
-            const agentName = document.getElementById('approver-name-' + id)?.value.trim() || 'Admin';
-            const idx = pendingSubmissions.findIndex(r => r.id === id);
-            if (idx === -1) return;
-            const approved = pendingSubmissions.splice(idx, 1)[0];
-            approved.id = 'AH-' + Math.floor(300 + Math.random() * 699);
-            approved.approvedBy = agentName;
-            creations.unshift(approved);
-            saveAll(); renderCreations(); renderAdminProductList();
-            showToast(`✅ Approved by ${agentName}! Live in gallery.`);
-        }
-
-        function rejectPendingProduct(id) {
-            pendingSubmissions = pendingSubmissions.filter(r => r.id !== id);
-            saveAll(); renderAdminProductList(); showToast('❌ Submission Rejected.');
-        }
-
-        function adminDeleteProduct(id) { creations = creations.filter(c => c.id !== id); saveAll(); renderCreations(); renderAdminProductList(); showToast('Deleted.'); }
-
-        function showToast(msg) {
-            const t = document.getElementById('pookie-toast'); document.getElementById('toast-text').textContent = msg;
-            t.classList.remove('opacity-0', 'translate-y-4'); setTimeout(() => t.classList.add('opacity-0', 'translate-y-4'), 2800);
-        }
-
-        function initMarigoldPetals() {
-            const canvas = document.getElementById('petal-canvas'), ctx = canvas.getContext('2d'); let petals = [];
-            function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-            window.addEventListener('resize', resize); resize();
-            const colors = ['#F59E0B', '#FBBF24', '#D94E67', '#F97316'];
-            for (let i = 0; i < 22; i++) petals.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, size: Math.random() * 5 + 4, speedY: Math.random() * 0.8 + 0.35, speedX: (Math.random() - 0.5) * 0.6, angle: Math.random() * Math.PI * 2, spin: (Math.random() - 0.5) * 0.03, color: colors[Math.floor(Math.random() * colors.length)] });
-            function draw() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                if (petalsRunning) {
-                    petals.forEach(p => {
-                        p.y += p.speedY; p.x += p.speedX + Math.sin(p.angle) * 0.3; p.angle += p.spin;
-                        if (p.y > canvas.height) { p.y = -10; p.x = Math.random() * canvas.width; }
-                        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.angle); ctx.beginPath();
-                        ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
-                        ctx.fillStyle = p.color; ctx.globalAlpha = 0.5; ctx.fill(); ctx.restore();
-                    });
-                }
-                requestAnimationFrame(draw);
-            }
-            draw();
-        }
-
-        // ==========================================================
-        // 24*7 HELP WIDGET (AI CONCIERGE + HUMAN SUPPORT)
-        // ==========================================================
-        function toggleHelpWidget() {
-            const panel = document.getElementById('help-widget-panel');
-            panel.classList.toggle('hidden');
-            if (!panel.classList.contains('hidden')) { RoyalAudio.playSparkleChime(); syncSupportContactLinks(); }
-        }
-
-        function switchHelpTab(tab) {
-            const aiBody = document.getElementById('help-body-ai'), humanBody = document.getElementById('help-body-human');
-            const aiBtn = document.getElementById('help-tab-ai'), humanBtn = document.getElementById('help-tab-human');
-            if (tab === 'ai') {
-                aiBody.classList.remove('hidden'); humanBody.classList.add('hidden');
-                aiBtn.className = 'py-2 rounded-xl text-xs font-bold bg-sindoor text-white shadow-sm transition';
-                humanBtn.className = 'py-2 rounded-xl text-xs font-bold bg-white text-espresso border border-haldi/30 transition';
-            } else {
-                aiBody.classList.add('hidden'); humanBody.classList.remove('hidden');
-                humanBtn.className = 'py-2 rounded-xl text-xs font-bold bg-peacock text-white shadow-sm transition';
-                aiBtn.className = 'py-2 rounded-xl text-xs font-bold bg-white text-espresso border border-haldi/30 transition';
-            }
-        }
-
-        function appendBotMessage(sender, htmlText) {
+        function toggleHelpWidget() { document.getElementById('help-widget-panel').classList.toggle('hidden'); }
+        function switchHelpTab(t) { document.getElementById('help-body-ai').classList.toggle('hidden', t !== 'ai'); document.getElementById('help-body-human').classList.toggle('hidden', t === 'ai'); }
+        function askQuickBot(q) {
             const box = document.getElementById('ai-chat-messages');
-            const div = document.createElement('div');
-            if (sender === 'user') {
-                div.className = 'p-2.5 rounded-2xl rounded-tr-none bg-sindoor text-white ml-8 shadow-sm';
-                div.textContent = htmlText;
-            } else {
-                div.className = 'p-3 rounded-2xl rounded-tl-none bg-white border border-haldi/35 text-espresso mr-4 shadow-sm leading-relaxed';
-                div.innerHTML = htmlText;
+            box.innerHTML += `<div class="p-2 rounded-xl bg-sindoor text-white ml-8">${escapeHTML(q)}</div>`;
+            const reply = q.toLowerCase().includes('track') ? 'Click "Track Order" at the top and enter your Order ID!' : q.toLowerCase().includes('pay') ? 'We accept UPI/QR and Bank Transfer at checkout.' : 'Orders ship within 3–5 business days!';
+            setTimeout(() => { box.innerHTML += `<div class="p-2 rounded-xl bg-white border border-haldi/35 mr-4">${reply}</div>`; box.scrollTop = box.scrollHeight; }, 250);
+        }
+        function handleAiChatSubmit(e) { e.preventDefault(); const inp = document.getElementById('ai-chat-input'); if (inp.value.trim()) { askQuickBot(inp.value.trim()); inp.value = ''; } }
+        function openSupportModal(t) { document.getElementById('help-widget-panel').classList.remove('hidden'); switchHelpTab(t); }
+        function connectHumanWhatsApp() { const n = document.getElementById('human-help-name').value, iss = document.getElementById('human-help-issue').value; window.open(`https://wa.me/${storeConfig.whatsappNumber.replace(/\D/g,'')}?text=${encodeURIComponent(`Support Request from ${n}: ${iss}`)}`, '_blank'); }
+        function showToast(msg) { const t = document.getElementById('pookie-toast'); document.getElementById('toast-text').textContent = msg; t.classList.remove('opacity-0', 'translate-y-4'); setTimeout(() => t.classList.add('opacity-0', 'translate-y-4'), 2500); }
+
+        function initVisualEffects() {
+            const pCanvas = document.getElementById('petal-canvas'), pCtx = pCanvas.getContext('2d');
+            const mCanvas = document.getElementById('magic-canvas'), mCtx = mCanvas.getContext('2d');
+            function resize() { pCanvas.width = mCanvas.width = window.innerWidth; pCanvas.height = mCanvas.height = window.innerHeight; }
+            window.addEventListener('resize', resize); resize();
+            const petals = Array.from({ length: 18 }, () => ({ x: Math.random() * pCanvas.width, y: Math.random() * pCanvas.height, s: Math.random() * 4 + 4, vy: Math.random() * 0.7 + 0.3, a: Math.random() * 6, c: ['#F59E0B', '#D94E67'][Math.floor(Math.random() * 2)] }));
+            window.addEventListener('click', (e) => { for (let i = 0; i < 14; i++) magicParticles.push({ x: e.clientX, y: e.clientY, vx: (Math.random()-0.5)*5, vy: (Math.random()-0.5)*5, a: 1 }); });
+            function loop() {
+                pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+                if (petalsRunning) petals.forEach(p => { p.y += p.vy; p.a += 0.02; if (p.y > pCanvas.height) p.y = -10; pCtx.save(); pCtx.translate(p.x, p.y); pCtx.rotate(p.a); pCtx.fillStyle = p.c; pCtx.globalAlpha = 0.45; pCtx.beginPath(); pCtx.ellipse(0, 0, p.s, p.s*0.5, 0, 0, Math.PI*2); pCtx.fill(); pCtx.restore(); });
+                mCtx.clearRect(0, 0, mCanvas.width, mCanvas.height);
+                for (let i = magicParticles.length - 1; i >= 0; i--) { const m = magicParticles[i]; m.x += m.vx; m.y += m.vy; m.a -= 0.03; if (m.a <= 0) { magicParticles.splice(i, 1); continue; } mCtx.fillStyle = `rgba(245, 158, 11, ${m.a})`; mCtx.beginPath(); mCtx.arc(m.x, m.y, 3, 0, Math.PI*2); mCtx.fill(); }
+                requestAnimationFrame(loop);
             }
-            box.appendChild(div); box.scrollTop = box.scrollHeight;
+            loop();
         }
 
-        function generateSmartAiReply(query) {
-            const q = query.toLowerCase();
-            const ordMatch = query.match(/ord[-\s]?(\d{3,5})/i);
-            if (ordMatch) {
-                const searchId = 'ORD-' + ordMatch[1];
-                const found = ordersHistory.find(o => o.orderId.toUpperCase() === searchId);
-                if (found) return `📦 <strong>Order #${escapeHTML(found.orderId)} Found!</strong><br>• <strong>Status:</strong> ${escapeHTML(found.status)}<br>• <strong>Items:</strong> ${escapeHTML(found.items)}<br>• <strong>Total:</strong> ₹${found.amount}`;
-                return `🔍 Order <strong>#${searchId}</strong> was not found on this browser. Click <strong>"Track Order"</strong> at the top or connect with Human Support.`;
-            }
-            if (q.includes('track') || q.includes('status') || q.includes('order')) return `📦 Click <strong>"Track Order"</strong> in the top menu and enter your <strong>Order ID (e.g., ORD-4521)</strong> or mobile number for live updates.`;
-            if (q.includes('pay') || q.includes('upi') || q.includes('qr') || q.includes('bank')) return `💳 We support instant <strong>UPI / QR Scan</strong> (<code>${escapeHTML(storeConfig.upiId)}</code>) and <strong>Direct Bank Transfer</strong> at checkout.`;
-            if (q.includes('deliver') || q.includes('shipping') || q.includes('time')) return `🚚 Each item is handcrafted to order! Dispatch takes <strong>3–5 business days</strong>, with tracked delivery in <strong>5–7 days</strong>.`;
-            if (q.includes('sell') || q.includes('artisan') || q.includes('list')) return `🎨 Artisans can list creations with zero upfront fee! Fill out the <strong>"List Your Creation"</strong> form below for curation approval.`;
-            if (q.includes('return') || q.includes('refund') || q.includes('damage')) return `🛡️ Every parcel includes a 48-hour Damage-Free Guarantee. Message <strong>Human Support</strong> with an unboxing video for free replacement.`;
-            return `🪔 I can help you with <strong>Order Tracking (type ORD-XXXX)</strong>, <strong>Payments</strong>, <strong>Shipping</strong>, or <strong>Selling With Us</strong> — or switch to the <strong>Human Support</strong> tab anytime!`;
-        }
-
-        function askQuickBot(question) {
-            appendBotMessage('user', question);
-            RoyalAudio.playSparkleChime();
-            setTimeout(() => appendBotMessage('bot', generateSmartAiReply(question)), 300);
-        }
-
-        function handleAiChatSubmit(e) {
-            e.preventDefault();
-            const input = document.getElementById('ai-chat-input');
-            const text = input.value.trim();
-            if (!text) return;
-            input.value = '';
-            askQuickBot(text);
-        }
-
-        function openSupportModal(tabMode = 'human') {
-            document.getElementById('help-widget-panel').classList.remove('hidden');
-            syncSupportContactLinks();
-            switchHelpTab(tabMode);
-            RoyalAudio.playSparkleChime();
-        }
-
-        function syncSupportContactLinks() {
-            const cleanPhone = (storeConfig.supportPhone || storeConfig.whatsappNumber).replace(/\D/g, '');
-            const callEl = document.getElementById('human-call-link');
-            const emailEl = document.getElementById('human-email-link');
-            const hoursEl = document.getElementById('support-hours-badge');
-            if (callEl) callEl.href = 'tel:+' + cleanPhone;
-            if (emailEl) emailEl.href = 'mailto:' + (storeConfig.supportEmail || 'concierge@artisanhaveli.com');
-            if (hoursEl) hoursEl.textContent = storeConfig.supportHours || '24×7 Live';
-        }
-
-        function connectHumanWhatsApp() {
-            const name = document.getElementById('human-help-name').value.trim() || 'Guest';
-            const ordId = document.getElementById('human-help-order')?.value.trim() || '';
-            const issue = document.getElementById('human-help-issue').value.trim() || 'Need assistance.';
-            const cleanOwner = (storeConfig.supportPhone || storeConfig.whatsappNumber).replace(/\D/g, '');
-            const msg = `🎧 *CONCIERGE SUPPORT — ${storeConfig.brandName}* 🎧\n*Name:* ${name}\n${ordId ? `*Order ID:* ${ordId}\n` : ''}*Message:* ${issue}`;
-            window.open(`https://wa.me/${cleanOwner}?text=${encodeURIComponent(msg)}`, '_blank');
-        }
-
-        function togglePetals() { petalsRunning = !petalsRunning; showToast(petalsRunning ? 'Petals On 🌼' : 'Petals Off'); }
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('footer-year').textContent = new Date().getFullYear();
+            applyBrandAssets(); renderCreations(); updatePotliUI(); setupFilters(); initVisualEffects();
+        });
     </script>
-
-    <!-- MAGIC WAND CELEBRATION OVERLAY -->
-    <div id="magic-wand-celebration" class="fixed inset-0 pointer-events-none z-50 hidden flex items-center justify-center">
-        <div id="wand-sprite" class="text-6xl sm:text-7xl drop-shadow-[0_0_25px_rgba(245,158,11,0.9)] transition-all duration-700 transform scale-0 -rotate-45">🪄</div>
-    </div>
-
-    <!-- 24*7 HELP & CONCIERGE WIDGET -->
-    <button onclick="toggleHelpWidget()" id="help-float-btn" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center gap-1.5 sm:gap-2 px-3.5 py-3 sm:px-4 sm:py-3.5 rounded-full bg-gradient-to-r from-peacock to-espresso text-ivory border-2 border-haldi shadow-2xl hover:scale-105 transition cursor-pointer">
-        <span class="text-lg">🎧</span>
-        <span class="font-bold text-xs sm:text-sm tracking-wide">24×7 Help</span>
-        <span class="w-2.5 h-2.5 rounded-full bg-green-400 animate-ping"></span>
-    </button>
-
-    <div id="help-widget-panel" class="fixed bottom-20 sm:bottom-24 right-3 left-3 sm:left-auto sm:right-6 z-50 hidden w-auto sm:w-full sm:max-w-sm bg-ivory border-2 border-haldi rounded-[24px] sm:rounded-[28px] shadow-2xl overflow-hidden flex flex-col max-h-[78dvh]">
-        <div class="p-4 bg-gradient-to-r from-peacock to-espresso text-ivory flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-full bg-haldi text-espresso font-extrabold flex items-center justify-center text-base">🪔</div>
-                <div>
-                    <h4 class="font-serif font-extrabold text-sm leading-tight"><span data-brand-name>ARTISAN HAVELI</span> Concierge</h4>
-                    <p class="text-[10px] text-haldi font-semibold">Instant AI Bot • Live Human Support</p>
-                </div>
-            </div>
-            <button onclick="toggleHelpWidget()" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-bold">✕</button>
-        </div>
-
-        <div class="grid grid-cols-2 bg-cream border-b border-haldi/30 p-1.5 gap-1.5">
-            <button onclick="switchHelpTab('ai')" id="help-tab-ai" class="py-2 rounded-xl text-xs font-bold bg-sindoor text-white shadow-sm transition">🤖 AI Concierge</button>
-            <button onclick="switchHelpTab('human')" id="help-tab-human" class="py-2 rounded-xl text-xs font-bold bg-white text-espresso border border-haldi/30 transition">👨‍💼 Human Team</button>
-        </div>
-
-        <div id="help-body-ai" class="flex flex-col h-80">
-            <div id="ai-chat-messages" class="flex-1 p-3.5 overflow-y-auto space-y-2.5 text-xs bg-ivory/70">
-                <div class="p-3 rounded-2xl rounded-tl-none bg-white border border-haldi/35 text-espresso shadow-sm">
-                    Welcome! I am the <strong data-brand-name>ARTISAN HAVELI</strong> 24×7 AI Concierge ✨<br>
-                    Ask me about <strong>Order Tracking, Payments, Shipping</strong>, or <strong>Selling Your Craft</strong>!
-                </div>
-            </div>
-            <div class="px-3 py-2 bg-cream/80 border-t border-haldi/25 flex gap-1.5 overflow-x-auto no-scrollbar">
-                <button onclick="askQuickBot('How do I track my order?')" class="shrink-0 px-2.5 py-1 rounded-full bg-white border border-haldi/40 text-[10px] font-bold text-peacock hover:bg-peacock hover:text-white transition">📦 Track Order</button>
-                <button onclick="askQuickBot('What payment methods are accepted?')" class="shrink-0 px-2.5 py-1 rounded-full bg-white border border-haldi/40 text-[10px] font-bold text-sindoor hover:bg-sindoor hover:text-white transition">💳 Payments</button>
-                <button onclick="askQuickBot('What is the shipping time?')" class="shrink-0 px-2.5 py-1 rounded-full bg-white border border-haldi/40 text-[10px] font-bold text-espresso hover:bg-espresso hover:text-haldi transition">🚚 Shipping</button>
-            </div>
-            <form onsubmit="handleAiChatSubmit(event)" class="p-2.5 bg-white border-t border-haldi/30 flex gap-2">
-                <input type="text" id="ai-chat-input" placeholder="Ask a question..." class="flex-1 px-3 py-2 rounded-xl bg-cream/60 border border-haldi/40 text-xs focus:outline-none focus:border-sindoor">
-                <button type="submit" class="px-3.5 py-2 rounded-xl bg-sindoor text-white font-bold text-xs">Send</button>
-            </form>
-        </div>
-
-        <div id="help-body-human" class="hidden p-4 space-y-3 bg-ivory h-80 overflow-y-auto">
-            <div class="p-3 rounded-2xl bg-cream border border-haldi/40 space-y-1">
-                <div class="flex items-center justify-between">
-                    <p class="text-xs font-extrabold text-espresso">👨‍💼 Direct Concierge Desk</p>
-                    <span id="support-hours-badge" class="px-2 py-0.5 rounded-full bg-green-100 text-green-800 text-[10px] font-bold">24×7 Live</span>
-                </div>
-                <p class="text-[11px] text-espresso/75 leading-relaxed">Reach our support specialists directly for custom orders, tracking, or returns.</p>
-            </div>
-            <form onsubmit="event.preventDefault(); connectHumanWhatsApp();" class="space-y-2">
-                <input type="text" id="human-help-name" required placeholder="Your Name *" class="w-full px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs">
-                <input type="text" id="human-help-order" placeholder="Order ID (Optional)" class="w-full px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs">
-                <textarea id="human-help-issue" rows="2" required placeholder="How can we assist you? *" class="w-full px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs"></textarea>
-                <button type="submit" class="w-full py-2.5 px-4 rounded-full bg-[#25D366] hover:bg-[#1fb858] text-white font-bold text-xs shadow-md flex items-center justify-center gap-2 transition">
-                    <span>💬 Chat on WhatsApp</span><span>↗</span>
-                </button>
-            </form>
-            <div class="pt-2 border-t border-haldi/30 grid grid-cols-2 gap-2 text-xs">
-                <a id="human-call-link" href="tel:+919876543210" class="py-2 px-3 rounded-full bg-espresso text-haldi font-bold text-[11px] text-center">📞 Call Desk</a>
-                <a id="human-email-link" href="mailto:concierge@artisanhaveli.com" class="py-2 px-3 rounded-full bg-white border border-haldi/50 text-espresso font-bold text-[11px] text-center">✉️ Email Us</a>
-            </div>
-        </div>
-    </div>
-
 </body>
 </html>
