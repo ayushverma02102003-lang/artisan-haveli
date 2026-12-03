@@ -389,14 +389,18 @@
         </div>
     </div>
 
-    <!-- ADMIN STUDIO -->
+    <!-- NO-CODE ADMIN STUDIO -->
     <div id="owner-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
         <div onclick="closeOwnerModal()" class="absolute inset-0 bg-espresso/80 backdrop-blur-sm"></div>
         <div class="relative w-full max-w-2xl bg-ivory border-2 border-haldi rounded-[28px] p-5 sm:p-7 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-haldi/30 pb-3">
-                <h3 class="font-serif font-extrabold text-xl text-espresso">Store Admin Studio ⚙️</h3>
+                <div>
+                    <h3 class="font-serif font-extrabold text-xl text-espresso">Store Admin Studio ⚙️</h3>
+                    <p class="text-[11px] text-peacock font-semibold">Zero-Coding Customization • Save directly to local index.html</p>
+                </div>
                 <button onclick="closeOwnerModal()" class="w-8 h-8 rounded-full bg-cream border border-haldi/40 font-bold">✕</button>
             </div>
+
             <div class="flex flex-wrap gap-1.5 border-b border-haldi/30 pb-3">
                 <button onclick="switchAdminTab('brand')" id="admin-tab-brand" class="px-3 py-1.5 rounded-full text-xs font-bold bg-espresso text-haldi">1. Brand & PIN</button>
                 <button onclick="switchAdminTab('payment')" id="admin-tab-payment" class="px-3 py-1.5 rounded-full text-xs font-bold bg-cream text-espresso">2. UPI & Bank</button>
@@ -404,12 +408,13 @@
                 <button onclick="switchAdminTab('orders')" id="admin-tab-orders" class="px-3 py-1.5 rounded-full text-xs font-bold bg-cream text-espresso">4. Orders</button>
                 <button onclick="switchAdminTab('products')" id="admin-tab-products" class="px-3 py-1.5 rounded-full text-xs font-bold bg-cream text-espresso">5. Products <span id="pending-badge" class="ml-1 px-1.5 rounded-full bg-sindoor text-white text-[10px] hidden">0</span></button>
             </div>
+
             <div id="admin-panel-brand" class="space-y-3">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <input type="text" id="set-brand-name" placeholder="Brand Name" class="px-3.5 py-2 rounded-xl bg-white border border-haldi/50 text-sm font-semibold">
                     <input type="text" id="owner-phone-input" placeholder="Owner WhatsApp (91...)" class="px-3.5 py-2 rounded-xl bg-white border border-haldi/50 text-sm font-semibold">
                     <input type="text" id="set-brand-tagline" placeholder="Tagline" class="px-3.5 py-2 rounded-xl bg-white border border-haldi/50 text-sm">
-                    <input type="text" id="set-admin-pin" maxlength="10" placeholder="Admin PIN (GARUD08)" class="px-3.5 py-2 rounded-xl bg-white border border-haldi/50 text-sm font-bold">
+                    <input type="text" id="set-admin-pin" maxlength="10" placeholder="New Admin PIN" class="px-3.5 py-2 rounded-xl bg-white border border-haldi/50 text-sm font-bold">
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     <input type="text" id="set-support-phone" placeholder="Support Call No." class="px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs">
@@ -417,8 +422,9 @@
                     <input type="text" id="set-support-hours" placeholder="Hours (24×7 Live)" class="px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs">
                 </div>
                 <div class="p-3 rounded-xl bg-cream border border-haldi/40"><label class="block text-xs font-bold mb-1">Upload Brand Logo</label><input type="file" accept="image/*" onchange="handleLogoUpload(event)" class="block w-full text-xs"></div>
-                <button onclick="saveOwnerSettings()" class="w-full btn-pookie font-bold text-xs py-3 rounded-full">Save Settings ✅</button>
+                <button onclick="saveOwnerSettings()" class="w-full btn-pookie font-bold text-xs py-3 rounded-full">Preview Changes in Browser ✅</button>
             </div>
+
             <div id="admin-panel-payment" class="hidden space-y-3">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <input type="text" id="set-upi-id" placeholder="UPI ID" class="px-3.5 py-2 rounded-xl bg-white border border-haldi/50 text-sm font-bold">
@@ -428,16 +434,19 @@
                     <input type="text" id="set-bank-acc" placeholder="Account No." class="px-3.5 py-2 rounded-xl bg-white border border-haldi/50 text-xs">
                     <input type="text" id="set-bank-ifsc" placeholder="IFSC / Swift" class="px-3.5 py-2 rounded-xl bg-white border border-haldi/50 text-xs">
                 </div>
-                <button onclick="saveOwnerSettings()" class="w-full btn-pookie font-bold text-xs py-3 rounded-full">Save Payment Details ✅</button>
+                <button onclick="saveOwnerSettings()" class="w-full btn-pookie font-bold text-xs py-3 rounded-full">Preview Payment Details ✅</button>
             </div>
+
             <div id="admin-panel-sheets" class="hidden space-y-3">
                 <div class="p-3.5 rounded-2xl bg-cream border border-haldi/40 space-y-3">
                     <div><label class="block text-xs font-bold mb-1">1️⃣ Customer Orders Google Sheet WebApp URL</label><input type="url" id="set-customer-sheet" placeholder="https://script.google.com/macros/s/..." class="w-full px-3 py-2 rounded-xl bg-white border border-haldi/50 text-xs"></div>
                     <div><label class="block text-xs font-bold mb-1">2️⃣ Artisan / Seller Listings Google Sheet WebApp URL</label><input type="url" id="set-seller-sheet" placeholder="https://script.google.com/macros/s/..." class="w-full px-3 py-2 rounded-xl bg-white border border-haldi/50 text-xs"></div>
                 </div>
-                <button onclick="saveOwnerSettings()" class="w-full btn-pookie font-bold text-xs py-3 rounded-full">Save Sheet URLs ✅</button>
+                <button onclick="saveOwnerSettings()" class="w-full btn-pookie font-bold text-xs py-3 rounded-full">Preview Sheet URLs ✅</button>
             </div>
+
             <div id="admin-panel-orders" class="hidden"><div id="admin-orders-list" class="space-y-2 max-h-60 overflow-y-auto"></div></div>
+
             <div id="admin-panel-products" class="hidden space-y-3">
                 <div id="admin-pending-box" class="p-3 rounded-2xl bg-rosepetal/50 border border-sindoor/30 space-y-2 hidden">
                     <h4 class="font-serif font-bold text-xs text-sindoor">⏳ Pending Artisan Approvals</h4>
@@ -453,9 +462,17 @@
                     </div>
                     <input type="file" id="adm-img-file" accept="image/*" class="block w-full text-xs">
                     <textarea id="adm-story" rows="2" required placeholder="Product Story *" class="w-full px-3 py-2 rounded-xl bg-white border border-haldi/40 text-xs"></textarea>
-                    <button type="submit" class="w-full btn-pookie font-bold text-xs py-2.5 rounded-full">Publish Product 🚀</button>
+                    <button type="submit" class="w-full btn-pookie font-bold text-xs py-2.5 rounded-full">Add Product 🚀</button>
                 </form>
                 <div id="admin-product-list" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
+            </div>
+
+            <!-- PERMANENT LOCAL FILE OVERWRITE BAR -->
+            <div class="pt-3 border-t-2 border-haldi/40 space-y-1.5">
+                <button onclick="saveDirectlyToLocalFile()" class="w-full py-3.5 rounded-full bg-peacock hover:bg-espresso text-ivory font-extrabold text-xs shadow-lg transition flex items-center justify-center gap-2">
+                    <span>💾 Save Permanently to Local index.html (For Live Website)</span>
+                </button>
+                <p class="text-[10px] text-center text-espresso/65">Select your local <strong>index.html</strong> file when prompted — all changes (PIN, Brand, UPI, Sheets & Products) will be permanently saved inside it.</p>
             </div>
         </div>
     </div>
@@ -524,26 +541,14 @@
             hi: { gateWelcome: "✨ Padharo Mhare Digital Haveli ✨", gateSub: "Darwaza kholne ke liye niche click karein — shahi ghanti aur phoolon ki varsha ke saath swagat hai.", gateBtn: "🚪 Haveli Ka Darwaza Kholein", gateSkip: "Seedha Andar Jayein (Mute)", navGallery: "Kala Darshan", navSell: "Apna Hunar Bechein", navAbout: "Hamari Kahani", navTrack: "📦 Track Order", navBag: "Meri Potli", badge1: "✨ 100% Haath Se Bana", badge2: "🪔 Dil Se Crafted", badge3: "💳 UPI / QR & Bank Transfer", heroTitle: `Yahan Kharidari Nahi, <br class="hidden sm:inline"><span class="text-sindoor italic">Kahaniyan</span> Milti Hain.`, heroDesc: `Swagat hai <strong data-brand-name class="font-bold text-espresso">ARTISAN HAVELI</strong> ki digital haveli mein — jahan har piece ek karigar ke dil aur parampara se banta hai.`, heroCta1: "🪔 Kala Darshan Karein →", heroCta2: "📦 Apna Order Track Karein", archQuote: `"Kala aur Parampara ka Naya Ghar"`, replayGate: "🚪 Replay Gate", galTag: "✨ Kala Darshan & Collection", galTitle: `Har Creation Ki Ek <span class="text-sindoor italic">Pookie Kahani</span>`, tabAll: "🌸 Sabhi Creations", tabOrig: "👑 Studio Originals", tabComm: "🤝 Community Karigars", tabHome: "🪔 Home & Mandap Decor", tabWear: "✨ Wearable Virasat", sellBadge: "🤝 Open Creator & Karigar Initiative", sellTitle: `Aapka Unique Product ya Idea, <span class="text-haldi italic">Customers Lana Hamari Zimmedari!</span>`, sellDesc: "Apna product yahan list karein — details seedha Admin Approval aur Google Sheet par pahunch jayengi!", sellFormTitle: "Apni Creation List Karein ✨", sellSubmitBtn: "📩 Team Review Ke Liye Bhejein", bagTitle: "Aapki Pookie Potli 🛍️", bagTotal: "Kul Yog", bagCheckout: "Aage Badhein (Checkout) →", readStoryBtn: "📖 Kahani Padhein", addToBagBtn: "+ Potli Mein Rakhein" }
         };
 
-        const DEFAULT_CREATIONS = [
-            { id: 'AH-101', title: 'Saffron & 24K Gold Leaf Resin Jharokha', type: 'GARUD_ORIGINAL', categoryTag: 'Home & Sacred Decor', filterCat: 'HOME_DECOR', artisan: 'Studio Original', city: 'Udaipur', hours: '16 Hours', price: 1899, image: 'https://images.unsplash.com/photo-1602872030219-ad2b9a54315c?auto=format&fit=crop&w=600&q=80', emotion: 'Brings timeless palace serenity to your sacred corner.', story: 'Hand-poured across 3 days in layered resin infused with saffron petals and 24K gold leaf.', description: '10 x 7 inches • Archival Resin & Brass' },
-            { id: 'AH-102', title: 'Royal Peacock Hand-Painted Silk Potli', type: 'GARUD_ORIGINAL', categoryTag: 'Wearable Heritage', filterCat: 'WEARABLE_ART', artisan: 'Studio Original', city: 'Jaipur', hours: '14 Hours', price: 1499, image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80', emotion: 'An heirloom evening clutch crafted for weddings.', story: 'Pure raw silk painted with fine brushes and finished with antique zari tassels.', description: '100% Raw Mulberry Silk • Pearl Drawstring' },
-            { id: 'AH-103', title: 'Madhubani Hand-Painted Terracotta Tea Set', type: 'COMMUNITY_KARIGAR', categoryTag: 'Partner Artisan', filterCat: 'HOME_DECOR', artisan: 'Meera Kumhar', city: 'Mithila', hours: '11 Hours', price: 899, image: 'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80', emotion: 'Turns your evening chai ritual into a celebration of folk art.', story: 'Wheel-thrown river clay illustrated with natural mineral pigments.', description: 'Set of 4 Cups + Tray • Microwave Safe' },
-            { id: 'AH-104', title: 'Hand-Hammered Vintage Brass Diya Urli', type: 'GARUD_ORIGINAL', categoryTag: 'Home & Sacred Decor', filterCat: 'HOME_DECOR', artisan: 'Studio Original', city: 'Moradabad', hours: '20 Hours', price: 2499, image: 'https://images.unsplash.com/photo-1605371924599-2d0365da1ae0?auto=format&fit=crop&w=600&q=80', emotion: 'Float fresh marigolds for a mesmerizing royal entryway.', story: 'Forged by third-generation Thathera metalsmiths.', description: 'Diameter: 12 inches • Pure Brass' },
-            { id: 'AH-105', title: 'Kundan & Meenakari Heritage Jhumka', type: 'COMMUNITY_KARIGAR', categoryTag: 'Wearable Heritage', filterCat: 'WEARABLE_ART', artisan: 'Aarav Soni', city: 'Bikaner', hours: '18 Hours', price: 1650, image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80', emotion: 'Feather-light royal elegance for festive occasions.', story: 'Hand-set uncut kundan stones with crimson meenakari enamel.', description: 'Gold-Plated Brass • Weight: 18g' },
-            { id: 'AH-106', title: 'Handloom Banarasi Brocade Cushion Covers', type: 'COMMUNITY_KARIGAR', categoryTag: 'Home & Sacred Decor', filterCat: 'HOME_DECOR', artisan: 'Zafar Bunkar', city: 'Varanasi', hours: '22 Hours', price: 1399, image: 'https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=600&q=80', emotion: 'Drapes your living room in Banarasi weaving heritage.', story: 'Woven on a wooden pit-loom using metallic gold threads.', description: 'Set of 2 • 16 x 16 inches' }
-        ];
+        const DEFAULT_CREATIONS = [{"id":"AH-101","title":"Saffron & 24K Gold Leaf Resin Jharokha","type":"GARUD_ORIGINAL","categoryTag":"Home & Sacred Decor","filterCat":"HOME_DECOR","artisan":"Studio Original","city":"Udaipur","hours":"16 Hours","price":1899,"image":"https://images.unsplash.com/photo-1602872030219-ad2b9a54315c?auto=format&fit=crop&w=600&q=80","emotion":"Brings timeless palace serenity to your sacred corner.","story":"Hand-poured across 3 days in layered resin infused with saffron petals and 24K gold leaf.","description":"10 x 7 inches • Archival Resin & Brass"},{"id":"AH-102","title":"Royal Peacock Hand-Painted Silk Potli","type":"GARUD_ORIGINAL","categoryTag":"Wearable Heritage","filterCat":"WEARABLE_ART","artisan":"Studio Original","city":"Jaipur","hours":"14 Hours","price":1499,"image":"https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=600&q=80","emotion":"An heirloom evening clutch crafted for weddings.","story":"Pure raw silk painted with fine brushes and finished with antique zari tassels.","description":"100% Raw Mulberry Silk • Pearl Drawstring"},{"id":"AH-103","title":"Madhubani Hand-Painted Terracotta Tea Set","type":"COMMUNITY_KARIGAR","categoryTag":"Partner Artisan","filterCat":"HOME_DECOR","artisan":"Meera Kumhar","city":"Mithila","hours":"11 Hours","price":899,"image":"https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80","emotion":"Turns your evening chai ritual into a celebration of folk art.","story":"Wheel-thrown river clay illustrated with natural mineral pigments.","description":"Set of 4 Cups + Tray • Microwave Safe"},{"id":"AH-104","title":"Hand-Hammered Vintage Brass Diya Urli","type":"GARUD_ORIGINAL","categoryTag":"Home & Sacred Decor","filterCat":"HOME_DECOR","artisan":"Studio Original","city":"Moradabad","hours":"20 Hours","price":2499,"image":"https://images.unsplash.com/photo-1605371924599-2d0365da1ae0?auto=format&fit=crop&w=600&q=80","emotion":"Float fresh marigolds for a mesmerizing royal entryway.","story":"Forged by third-generation Thathera metalsmiths.","description":"Diameter: 12 inches • Pure Brass"},{"id":"AH-105","title":"Kundan & Meenakari Heritage Jhumka","type":"COMMUNITY_KARIGAR","categoryTag":"Wearable Heritage","filterCat":"WEARABLE_ART","artisan":"Aarav Soni","city":"Bikaner","hours":"18 Hours","price":1650,"image":"https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=600&q=80","emotion":"Feather-light royal elegance for festive occasions.","story":"Hand-set uncut kundan stones with crimson meenakari enamel.","description":"Gold-Plated Brass • Weight: 18g"},{"id":"AH-106","title":"Handloom Banarasi Brocade Cushion Covers","type":"COMMUNITY_KARIGAR","categoryTag":"Home & Sacred Decor","filterCat":"HOME_DECOR","artisan":"Zafar Bunkar","city":"Varanasi","hours":"22 Hours","price":1399,"image":"https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=600&q=80","emotion":"Drapes your living room in Banarasi weaving heritage.","story":"Woven on a wooden pit-loom using metallic gold threads.","description":"Set of 2 • 16 x 16 inches"}];
 
         const DEFAULT_PIN = 'GARUD08';
         let creations = JSON.parse(localStorage.getItem('haveli_creations_v3')) || DEFAULT_CREATIONS;
         let pendingSubmissions = JSON.parse(localStorage.getItem('haveli_pending_sellers')) || [];
         let potli = JSON.parse(localStorage.getItem('haveli_potli')) || [];
         let ordersHistory = JSON.parse(localStorage.getItem('haveli_orders')) || [];
-        let storeConfig = JSON.parse(localStorage.getItem('haveli_config_v3')) || {
-            brandName: 'ARTISAN HAVELI', tagline: 'Handcrafted Luxury • Crafted with Soul', whatsappNumber: '919876543210',
-            adminPin: DEFAULT_PIN, logoDataUrl: '', upiId: 'artisanhaveli@upi', qrDataUrl: '',
-            bankHolder: 'Artisan Haveli Studio', bankName: 'State Bank of India', bankAcc: '00001234567890', bankIfsc: 'SBIN0001234',
-            supportPhone: '919876543210', supportEmail: 'concierge@artisanhaveli.com', supportHours: '24×7 Live', customerSheetUrl: '', sellerSheetUrl: ''
-        };
+        let storeConfig = JSON.parse(localStorage.getItem('haveli_config_v3')) || {"brandName":"ARTISAN HAVELI","tagline":"Handcrafted Luxury • Crafted with Soul","whatsappNumber":"919876543210","adminPin":"GARUD08","logoDataUrl":"","upiId":"artisanhaveli@upi","qrDataUrl":"","bankHolder":"Artisan Haveli Studio","bankName":"State Bank of India","bankAcc":"00001234567890","bankIfsc":"SBIN0001234","supportPhone":"919876543210","supportEmail":"concierge@artisanhaveli.com","supportHours":"24×7 Live","customerSheetUrl":"","sellerSheetUrl":""};
 
         let activeFilter = 'ALL', petalsRunning = true, soundEnabled = true, logoTapCount = 0, magicWandMode = false, magicParticles = [];
 
@@ -712,7 +717,7 @@
             const name = document.getElementById('ord-name').value.trim(), phone = document.getElementById('ord-phone').value.trim();
             const addr = document.getElementById('ord-address').value.trim(), pin = document.getElementById('ord-pin').value.trim();
             const utr = document.getElementById('ord-utr').value.trim() || 'Pending', payMode = document.querySelector('input[name="pay-mode"]:checked').value;
-            const giftNote = document.getElementById('gift-note').value.trim(), now = new Date();
+            const now = new Date();
             const orderNo = 'ORD-' + Math.floor(1000 + Math.random() * 9000), totalCost = potli.reduce((s, i) => s + (i.price * i.qty), 0);
             const itemsSummary = potli.map((item, idx) => `${idx + 1}. ${item.title} (x${item.qty}) = ₹${item.price * item.qty}`).join(' | ');
             ordersHistory.unshift({ orderId: orderNo, customerName: name, phone, address: `${addr} - ${pin}`, date: now.toLocaleDateString('en-IN'), time: now.toLocaleTimeString('en-IN'), items: itemsSummary, amount: totalCost, paymentMode: payMode, utr, status: 'Order Confirmed 🪔' });
@@ -806,8 +811,67 @@
             storeConfig.bankIfsc = document.getElementById('set-bank-ifsc').value.trim();
             storeConfig.customerSheetUrl = document.getElementById('set-customer-sheet').value.trim();
             storeConfig.sellerSheetUrl = document.getElementById('set-seller-sheet').value.trim();
-            saveAll(); applyBrandAssets(); renderCreations(); showToast('Settings Saved! ✅');
+            saveAll(); applyBrandAssets(); renderCreations(); showToast('Preview updated! Click Save Permanently below to bake into file.');
         }
+
+        async function saveDirectlyToLocalFile() {
+            saveOwnerSettings();
+            const cloneDoc = document.documentElement.cloneNode(true);
+            ['legal-modal', 'kahani-modal', 'potli-drawer', 'checkout-modal', 'tracker-modal', 'owner-modal', 'creator-wa-modal', 'help-widget-panel'].forEach(id => {
+                const el = cloneDoc.querySelector('#' + id);
+                if (el) el.classList.add('hidden');
+            });
+            const gate = cloneDoc.querySelector('#haveli-gate-overlay');
+            if (gate) gate.classList.remove('gate-opened');
+            const badge = cloneDoc.querySelector('#gate-center-badge');
+            if (badge) badge.style.opacity = '1';
+            const grid = cloneDoc.querySelector('#creations-grid');
+            if (grid) grid.innerHTML = '';
+
+            let updatedHtml = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+            const safePin = (storeConfig.adminPin || DEFAULT_PIN).replace(/'/g, "\\'");
+            updatedHtml = updatedHtml.replace(/const DEFAULT_PIN = '[^']*';/, `const DEFAULT_PIN = '${safePin}';`);
+
+            const cleanConfig = JSON.stringify(storeConfig);
+            updatedHtml = updatedHtml.replace(
+                /let storeConfig = JSON\.parse\(localStorage\.getItem\('haveli_config_v3'\)\) \|\| \{[\s\S]*?\};/,
+                `let storeConfig = JSON.parse(localStorage.getItem('haveli_config_v3')) || ${cleanConfig};`
+            );
+
+            const cleanCreations = JSON.stringify(creations);
+            updatedHtml = updatedHtml.replace(
+                /const DEFAULT_CREATIONS = \[[\s\S]*?\];/,
+                `const DEFAULT_CREATIONS = ${cleanCreations};`
+            );
+
+            if (window.showSaveFilePicker) {
+                try {
+                    const fileHandle = await window.showSaveFilePicker({
+                        suggestedName: 'index.html',
+                        types: [{ description: 'HTML Website File', accept: { 'text/html': ['.html'] } }]
+                    });
+                    const writable = await fileHandle.createWritable();
+                    await writable.write(updatedHtml);
+                    await writable.close();
+                    showToast('✅ Saved permanently to local index.html!');
+                    return;
+                } catch (err) {
+                    if (err.name === 'AbortError') return;
+                }
+            }
+
+            const blob = new Blob([updatedHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('💾 Updated index.html downloaded! Upload it to go live.');
+        }
+
         function renderAdminOrdersList() {
             const box = document.getElementById('admin-orders-list');
             box.innerHTML = ordersHistory.length ? ordersHistory.map((o, i) => `<div class="p-2.5 rounded-xl bg-white border border-haldi/40 text-xs space-y-1"><div class="flex justify-between font-bold"><span>#${escapeHTML(o.orderId)} (${escapeHTML(o.customerName)})</span><span>₹${o.amount}</span></div><select onchange="ordersHistory[${i}].status=this.value;saveAll();showToast('Updated!');" class="w-full p-1 rounded bg-cream text-xs font-bold"><option ${o.status.includes('Confirmed')?'selected':''}>Order Confirmed 🪔</option><option ${o.status.includes('Shipped')?'selected':''}>Shipped 🚚</option><option ${o.status.includes('Delivered')?'selected':''}>Delivered ✅</option></select></div>`).join('') : '<p class="text-xs text-center py-4">No orders yet.</p>';
@@ -817,7 +881,7 @@
             const title = document.getElementById('adm-title').value.trim(), price = parseInt(document.getElementById('adm-price').value, 10) || 499;
             const filterCat = document.getElementById('adm-cat').value, hours = document.getElementById('adm-hours').value.trim() || '12 Hours';
             const story = document.getElementById('adm-story').value.trim(), f = document.getElementById('adm-img-file').files[0];
-            const done = (img) => { creations.unshift({ id: 'PRD-' + Math.floor(100+Math.random()*899), title, type: 'GARUD_ORIGINAL', categoryTag: 'Studio Original', filterCat, artisan: storeConfig.brandName, city: 'India', hours, price, image: img, emotion: story.slice(0, 70), story }); saveAll(); renderCreations(); renderAdminProductList(); e.target.reset(); showToast('Published! 🚀'); };
+            const done = (img) => { creations.unshift({ id: 'PRD-' + Math.floor(100+Math.random()*899), title, type: 'GARUD_ORIGINAL', categoryTag: 'Studio Original', filterCat, artisan: storeConfig.brandName, city: 'India', hours, price, image: img, emotion: story.slice(0, 70), story }); saveAll(); renderCreations(); renderAdminProductList(); e.target.reset(); showToast('Added! Click Save Permanently below to keep forever.'); };
             if (f) { const r = new FileReader(); r.onload = (ev) => done(ev.target.result); r.readAsDataURL(f); } else done('');
         }
         function renderAdminProductList() {
@@ -828,7 +892,7 @@
             } else { pBox.classList.add('hidden'); badge.classList.add('hidden'); }
             document.getElementById('admin-product-list').innerHTML = creations.map(p => `<div class="flex justify-between items-center p-2 rounded-xl bg-white border border-haldi/30 text-xs"><span class="truncate pr-2 font-bold">${escapeHTML(p.title)} (₹${p.price})</span><button onclick="creations=creations.filter(c=>c.id!=='${escapeHTML(p.id)}');saveAll();renderCreations();renderAdminProductList();" class="px-2 py-0.5 rounded bg-red-100 text-red-700 font-bold">Delete</button></div>`).join('');
         }
-        function approvePending(id) { const idx = pendingSubmissions.findIndex(r => r.id === id); if (idx > -1) { const item = pendingSubmissions.splice(idx, 1)[0]; item.id = 'AH-' + Math.floor(300+Math.random()*699); creations.unshift(item); saveAll(); renderCreations(); renderAdminProductList(); showToast('Approved & Live! ✅'); } }
+        function approvePending(id) { const idx = pendingSubmissions.findIndex(r => r.id === id); if (idx > -1) { const item = pendingSubmissions.splice(idx, 1)[0]; item.id = 'AH-' + Math.floor(300+Math.random()*699); creations.unshift(item); saveAll(); renderCreations(); renderAdminProductList(); showToast('Approved! Click Save Permanently below.'); } }
         function rejectPending(id) { pendingSubmissions = pendingSubmissions.filter(r => r.id !== id); saveAll(); renderAdminProductList(); showToast('Rejected'); }
 
         function toggleHelpWidget() { document.getElementById('help-widget-panel').classList.toggle('hidden'); }
@@ -842,7 +906,7 @@
         function handleAiChatSubmit(e) { e.preventDefault(); const inp = document.getElementById('ai-chat-input'); if (inp.value.trim()) { askQuickBot(inp.value.trim()); inp.value = ''; } }
         function openSupportModal(t) { document.getElementById('help-widget-panel').classList.remove('hidden'); switchHelpTab(t); }
         function connectHumanWhatsApp() { const n = document.getElementById('human-help-name').value, iss = document.getElementById('human-help-issue').value; window.open(`https://wa.me/${storeConfig.whatsappNumber.replace(/\D/g,'')}?text=${encodeURIComponent(`Support Request from ${n}: ${iss}`)}`, '_blank'); }
-        function showToast(msg) { const t = document.getElementById('pookie-toast'); document.getElementById('toast-text').textContent = msg; t.classList.remove('opacity-0', 'translate-y-4'); setTimeout(() => t.classList.add('opacity-0', 'translate-y-4'), 2500); }
+        function showToast(msg) { const t = document.getElementById('pookie-toast'); document.getElementById('toast-text').textContent = msg; t.classList.remove('opacity-0', 'translate-y-4'); setTimeout(() => t.classList.add('opacity-0', 'translate-y-4'), 2800); }
 
         function initVisualEffects() {
             const pCanvas = document.getElementById('petal-canvas'), pCtx = pCanvas.getContext('2d');
